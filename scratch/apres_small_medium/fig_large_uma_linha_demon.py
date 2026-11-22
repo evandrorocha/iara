@@ -14,7 +14,7 @@ from eval_ship_split_5x2cv import metadata  # noqa: E402
 
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
 OUT = "presentation/20261116-eda-iara-dados/figuras/"
-COL = {"acertada": "#1baf7a", "errada": "#d62728", "SMALL": "#2a78d6"}
+COL = {"acertada": "#1baf7a", "errada": "#d62728", "SMALL": "#2a78d6", "MEDIUM": "#e08a00", "LARGE": "#7a4fb0"}
 FD = (np.arange(253) + 4) * 50 / 512
 PK = FD >= 1
 
@@ -42,13 +42,14 @@ print(f"n acertadas {len(A)}, erradas {len(E)}, SMALL {len(small)}")
 print(f"SMALL típico (força da linha) {ref:.1f} dB | acertadas mediana {pico.loc[A].median():.1f}, acima {100 * (pico.loc[A] > ref).mean():.0f}% | "
       f"erradas mediana {pico.loc[E].median():.1f}, acima {100 * (pico.loc[E] > ref).mean():.0f}% | AUC acertada>errada {u.statistic / len(A) / len(E):.2f} p {u.pvalue:.1g}")
 print(f"freq da linha: acertadas mediana {freq.loc[A].median():.1f} Hz, erradas {freq.loc[E].median():.1f} Hz; AUC acertada>errada {uf.statistic / len(A) / len(E):.2f} p {uf.pvalue:.1g}")
+print(f"n MEDIUM {len(S.index.intersection(m.index[m.Target == 1]))}, LARGE {len(S.index.intersection(m.index[m.Target == 2]))}")
 print(f"LARGE todas força mediana {pico.loc[S.index.intersection(m.index[m.Target == 2])].median():.1f}; MEDIUM {pico.loc[S.index.intersection(m.index[m.Target == 1])].median():.1f}")
 
 ESC = {"acertada": "#0b5e3f", "errada": "#7f1010"}   # média em tom escuro, para aparecer sobre as linhas finas
 # mesmo padrão das figuras LOFAR e MEL (dois painéis de linhas) + um painel com a força da linha mais forte, onde a
 # diferença do DEMON aparece (na média as linhas de cada navio se apagam)
-fig = plt.figure(figsize=(12, 3.8))
-gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 0.62])
+fig = plt.figure(figsize=(13, 3.8))
+gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 0.95])
 axs = [fig.add_subplot(gs[0])]; axs.append(fig.add_subplot(gs[1], sharey=axs[0])); axb = fig.add_subplot(gs[2])
 for ax, grp, idx in zip(axs, ["acertada", "errada"], [A, E]):
     X = S.loc[idx]
@@ -62,12 +63,14 @@ for ax, grp, idx in zip(axs, ["acertada", "errada"], [A, E]):
             fontsize=7.5, color="#444")
     ax.set_xlabel("frequência de modulação (Hz)"); ax.grid(alpha=.25, lw=.6); ax.set_ylim(-4, 22); ax.set_xlim(0, 25)
 axs[0].set_ylabel("DEMON (dB acima do fundo)")
-vals = [pico.loc[A].values, pico.loc[E].values, pico.loc[small.index].values]
+med_i = S.index.intersection(m.index[m.Target == 1]); lar_i = S.index.intersection(m.index[m.Target == 2])
+vals = [pico.loc[A].values, pico.loc[E].values, pico.loc[small.index].values, pico.loc[med_i].values, pico.loc[lar_i].values]
 bp = axb.boxplot(vals, widths=.55, showfliers=False, patch_artist=True, medianprops=dict(color="k"))
-for b, c in zip(bp["boxes"], [COL["acertada"], COL["errada"], COL["SMALL"]]):
+for b, c in zip(bp["boxes"], [COL["acertada"], COL["errada"], COL["SMALL"], COL["MEDIUM"], COL["LARGE"]]):
     b.set_facecolor(c); b.set_alpha(.55)
 axb.axhline(ref, color=COL["SMALL"], ls=":", lw=1.2)
-axb.set_xticks([1, 2, 3]); axb.set_xticklabels(["LARGE\nacertadas", "LARGE\nerradas", "SMALL\n(todas)"], fontsize=8)
+axb.axvline(3.5, color="#999", lw=.6, ls="--")
+axb.set_xticks([1, 2, 3, 4, 5]); axb.set_xticklabels(["LARGE\nacert.", "LARGE\nerradas", "SMALL\n(todas)", "MEDIUM\n(todas)", "LARGE\n(todas)"], fontsize=7.5)
 axb.set_ylabel("dB acima do fundo"); axb.set_ylim(0, 22); axb.grid(axis="y", alpha=.25, lw=.6)
 axb.set_title("Força da linha mais forte (1–25 Hz)\npor gravação", fontsize=9.5)
 axb.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))

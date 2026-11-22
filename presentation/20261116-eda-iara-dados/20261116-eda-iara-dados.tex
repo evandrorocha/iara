@@ -778,19 +778,19 @@
 
 \begin{frame}{LARGE: Uma Linha por Gravação}
     \centering
-    \includegraphics[width=0.80\textwidth]{large_uma_linha.png}
+    \includegraphics[width=0.92\textwidth]{large_uma_linha.png}
 
-    {\tiny Mesmos grupos do slide anterior (CNN LOFAR do artigo; acertada = acerta em todos os testes, errada = erra em todos; as 109 que oscilam ficam de fora). Cada linha fina é uma gravação; a grossa é a média. Faixa cinza = 31--86 Hz.\par}
+    {\tiny Mesmos grupos do slide anterior (CNN LOFAR do artigo; acertada = acerta em todos os testes, errada = erra em todos; as 109 que oscilam ficam de fora). Cada linha fina é uma gravação; a grossa é a média. Faixa cinza = 31--86 Hz. Boxplot: linha preta = mediana; caixa = metade central; pontilhado azul = SMALL típico.\par}
     \vspace{0.05cm}
     \begin{alertblock}{Leitura}
         \scriptsize
-        \textbf{Acertadas:} \textbf{89\%} têm o grave de 31--86 Hz acima do SMALL típico (mediana 8,4 dB), mas variam muito, de $\sim$2 a 20 dB. \textbf{Erradas:} a média fica quase em cima da do SMALL (mediana 4,2 dB); ainda assim, 40\% têm grave acima do SMALL típico. A média do slide anterior resume bem a tendência, mas \textbf{não é uma regra}: há LARGE acertadas sem corcova e erradas com ela.
+        \textbf{Acertadas:} \textbf{89\%} têm o grave de 31--86 Hz acima do SMALL típico (mediana 8,4 dB), mas variam muito, de $\sim$2 a 20 dB. \textbf{Erradas:} a média fica quase em cima da do SMALL (mediana 4,2 dB); ainda assim, 40\% têm grave acima do SMALL típico. A média do slide anterior resume bem a tendência, mas \textbf{não é uma regra}: há LARGE acertadas sem corcova e erradas com ela. No boxplot, o LARGE como um todo (7,2 dB) fica acima do SMALL e do MEDIUM (4,8 e 4,9 dB, praticamente iguais).
     \end{alertblock}
 \end{frame}
 
 \begin{frame}{LARGE no MEL: Uma Linha por Gravação}
     \centering
-    \includegraphics[width=0.66\textwidth]{large_uma_linha_mel.png}
+    \includegraphics[width=0.80\textwidth]{large_uma_linha_mel.png}
 
     {\tiny Mesmos grupos do slide anterior (CNN LOFAR). MEL sem normalização (dB relativo ao ponto mais forte da gravação; sem TPSW). \textbf{Grave $-$ agudo} = média de 31--86 Hz menos média de 1--6 kHz: quanto o grave domina o agudo. SMALL típico = mediana das gravações SMALL (18,1 dB).\par}
     \vspace{0.02cm}
@@ -799,7 +799,7 @@
         \begin{itemize}
             \setlength{\itemsep}{1pt}
             \item \textbf{Acertadas:} um pouco mais de grave e \textbf{bem menos agudo} que as erradas. Em \textbf{87\% dos pares}, a acertada tem o grave mais dominante; 91\% ficam acima do SMALL típico.
-            \item \textbf{Erradas:} a média fica quase em cima da do SMALL, como no LOFAR. Só 39\% ficam acima do SMALL típico.
+            \item \textbf{Erradas:} a média fica quase em cima da do SMALL, como no LOFAR. Só 39\% ficam acima do SMALL típico. No boxplot, o LARGE como um todo (24,6 dB) fica acima do MEDIUM (19,8) e do SMALL (18,1).
             \item O MEL é uma medida que a CNN LOFAR nunca viu e \textbf{reforça o LOFAR}: a LARGE errada tende a soar como SMALL.
         \end{itemize}
     \end{alertblock}
@@ -807,7 +807,7 @@
 
 \begin{frame}{LARGE no DEMON: Uma Linha por Gravação}
     \centering
-    \includegraphics[width=0.70\textwidth]{large_uma_linha_demon.png}
+    \includegraphics[width=0.76\textwidth]{large_uma_linha_demon.png}
 
     {\tiny Mesmos grupos dos slides anteriores (CNN LOFAR). DEMON da banda de 1--2 kHz, em dB acima do fundo: a hélice gera \textbf{picos (``linhas'')} no ritmo do eixo e das pás.\\
     \textbf{Força da linha mais forte} = altura do \textbf{pico mais alto} de cada linha fina, entre 1 e 25 Hz. Pico alto = ritmo da hélice bem marcado. Boxplot: linha preta = mediana; caixa = metade central das gravações; pontilhado azul = SMALL típico (7,1 dB).\par}
@@ -817,7 +817,7 @@
         \begin{itemize}
             \setlength{\itemsep}{1pt}
             \item \textbf{Nas linhas, os dois grupos parecem iguais}: cada navio tem o ritmo numa frequência diferente, e as médias ficam planas.
-            \item \textbf{No boxplot aparece a diferença}: as acertadas têm a linha mais forte (11,1 dB típico, contra 7,2 dB); as erradas ficam iguais ao SMALL.
+            \item \textbf{No boxplot aparece a diferença}: as acertadas têm a linha mais forte (11,1 dB típico, contra 7,2 dB); as erradas ficam iguais ao SMALL. O LARGE como um todo (9,8 dB) fica acima do MEDIUM (7,8) e do SMALL (7,1).
             \item \textbf{É uma diferença moderada}: a acertada tem a linha mais forte em 73\% dos pares (no LOFAR e no MEL, 87--89\%), e as caixas se sobrepõem.
         \end{itemize}
     \end{alertblock}
