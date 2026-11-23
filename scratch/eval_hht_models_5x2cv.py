@@ -34,6 +34,8 @@ from torch.utils.data import TensorDataset, DataLoader
 
 from results_writer import ResultsWriter
 
+REP_TAG = "hht"  # trocado por --tag (ex.: hhtmod_vmd) para rodar a HHT modificada
+
 
 # Cálculo oficial do Índice SP (Standardized Performance)
 def compute_sp_index(targets, preds, num_classes=4):
@@ -520,7 +522,7 @@ def evaluate_cnn(feature_cache, folds, num_classes=4, epochs=25, batch_size=32, 
     print(f"AVALIAÇÃO HHT: CNN 2D PyTorch [64, 32] (Imagens 32x256) [{problem_name}]")
     print("=" * 80)
     writer = ResultsWriter(
-        f"cnn2d_hht_w32_b{batch_size}_e{epochs}_{num_classes}c", script=__file__,
+        f"cnn2d_{REP_TAG}_w32_b{batch_size}_e{epochs}_{num_classes}c", script=__file__,
         params={"model": "PyTorchHHTCNN [64, 32]", "representation": "HHT", "dim": 256, "image_windows": 32,
                 "epochs": epochs, "batch_size": batch_size, "lr": lr, "weight_decay": 1e-3,
                 "early_stopping": False, "normalization": "z-score escalar global (treino)",
@@ -617,14 +619,18 @@ def main():
     parser = argparse.ArgumentParser(description="Avaliação dos 4 modelos em HHT (5x2cv)")
     parser.add_argument("--model", type=str, default="all", choices=["all", "svm", "rf", "mlp", "cnn"])
     parser.add_argument("--num_classes", type=int, default=0, choices=[0, 3, 4], help="0 for both 4 and 3 classes")
+    parser.add_argument("--cache", default="data/iara_processed/cache_hht.pkl", help="cache unificado {file_id: (N, 256)}")
+    parser.add_argument("--tag", default="hht", help="nome da representação nos experimentos (ex.: hhtmod_vmd)")
     args = parser.parse_args()
+    global REP_TAG
+    REP_TAG = args.tag
 
-    feature_cache = load_all_hht_features()
+    feature_cache = load_all_hht_features(cache_path=args.cache)
     folds = get_official_folds()
     print(f"Partições dos 10 folds carregadas com sucesso.")
 
     tasks = [4, 3] if args.num_classes == 0 else [args.num_classes]
-    out_pkl = "data/iara_processed/hht_benchmark_results.pkl"
+    out_pkl = "data/iara_processed/hht_benchmark_results.pkl" if REP_TAG == "hht" else f"data/iara_processed/{REP_TAG}_benchmark_results.pkl"
     if os.path.exists(out_pkl):
         try:
             with open(out_pkl, "rb") as f:

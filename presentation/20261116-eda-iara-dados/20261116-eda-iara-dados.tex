@@ -823,6 +823,131 @@
     \end{alertblock}
 \end{frame}
 
+\begin{frame}{LARGE na HHT: Uma Linha por Gravação}
+    \centering
+    \includegraphics[width=0.76\textwidth]{large_uma_linha_hht.png}
+
+    {\tiny Mesmos grupos dos slides anteriores (CNN LOFAR). HHT da seção de extrações (EMD + Hilbert, energia de 1--1000 Hz), em dB relativo ao ponto mais forte de cada janela. Faixa cinza = 31--86 Hz. Boxplot: linha preta = mediana; caixa = metade central; pontilhado azul = SMALL típico ($-$4,9 dB).\par}
+    \vspace{0.02cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Acertadas:} a corcova em $\sim$50 Hz aparece também na HHT, e o resto do espectro cai mais rápido que no SMALL. 73\% ficam acima do SMALL típico.
+            \item \textbf{Erradas:} de novo, a média fica quase em cima da do SMALL; só 44\% acima do SMALL típico.
+            \item \textbf{A diferença é menor que no LOFAR e no MEL}: a acertada tem mais grave em 69\% dos pares (87--89\% no LOFAR e no MEL). Uma explicação provável é que a EMD simples tende a espalhar as linhas, mas ainda \textbf{reforça o mesmo padrão}. O LARGE como um todo ($-$4,0 dB) fica acima do MEDIUM ($-$5,3) e do SMALL ($-$4,9).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: SVM}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_svm.png}
+
+    {\tiny Por gravação (voto das janelas), somando os 10 testes do 5x2cv com split por gravação. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.} SP calculado na matriz somada (pode diferir $\sim$1 ponto da média por fold).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{LARGE é a classe que o SVM mais acerta entre os navios} em MEL, LOFAR e HHT (68--71\%); no DEMON cai para 55\%.
+            \item \textbf{O erro do LARGE vai sobretudo para SMALL} (15--16\%; 27\% no DEMON), não para MEDIUM, que é a classe vizinha em tamanho. Na HHT, um pouco mais vai para MEDIUM (16\%).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: RF}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_rf.png}
+
+    {\tiny Por gravação (voto das janelas), somando os 10 testes do 5x2cv com split por gravação. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.} SP calculado na matriz somada (pode diferir $\sim$1 ponto da média por fold).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O RF é o modelo que mais acerta LARGE}: 81\% no LOFAR, 69--74\% nas outras extrações.
+            \item \textbf{Mas paga em MEDIUM e BACKGROUND} (MEDIUM 35--52\%; BACKGROUND só 28\% no DEMON).
+            \item De novo, \textbf{o LARGE errado vai mais para SMALL} (14--25\%) do que para MEDIUM (5--9\%).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: MLP}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_mlp.png}
+
+    {\tiny Por gravação (voto das janelas), somando os 10 testes do 5x2cv com split por gravação. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.} SP calculado na matriz somada (pode diferir $\sim$1 ponto da média por fold).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{LARGE fica estável nas 4 extrações} (67--71\%), mesmo com SP bem diferente (54--67).
+            \item O erro do LARGE se divide entre SMALL (12--17\%) e MEDIUM (7--16\%); em DEMON e HHT, $\sim$9\% vai para BACKGROUND.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: CNN}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_cnn.png}
+
+    {\tiny Por gravação (voto das janelas), somando os 10 testes do 5x2cv com split por gravação. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.} SP calculado na matriz somada (pode diferir $\sim$1 ponto da média por fold). CNN MEL e CNN LOFAR = CNN do artigo; CNN DEMON e CNN HHT = CNN 2D do repositório (outra arquitetura).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{MEL e LOFAR:} LARGE 67--72\%, com o erro dividido entre SMALL e MEDIUM.
+            \item \textbf{DEMON e HHT:} a CNN 2D quase não separa SMALL (9--16\%). Na HHT, \textbf{24\% do LARGE vira BACKGROUND}: o pior caso entre todos os modelos.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: BiGRU}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_bigru.png}
+
+    {\tiny Por gravação (voto das janelas), somando os 10 testes do 5x2cv com split por gravação. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.} SP calculado na matriz somada (pode diferir $\sim$1 ponto da média por fold).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{LARGE varia pouco} (63--69\%); as extrações MEL e LOFAR ficam um pouco à frente.
+            \item No LOFAR, \textbf{21\% do LARGE vai para SMALL}, o maior desvio para SMALL depois do SVM DEMON e do RF DEMON.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: O Que se Repete no LARGE}
+    \centering
+    \scriptsize
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Acerto de LARGE} & \textbf{MEL} & \textbf{LOFAR} & \textbf{DEMON} & \textbf{HHT} \\
+        \midrule
+        SVM   & 71\% & 68\% & 55\% & 69\% \\
+        RF    & 72\% & \textbf{81\%} & 69\% & 74\% \\
+        MLP   & 69\% & 71\% & 67\% & 68\% \\
+        CNN   & 67\% & 72\% & 60\% & 54\% \\
+        BiGRU & 69\% & 68\% & 63\% & 65\% \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{2pt}
+            \item \textbf{LARGE fica entre 54 e 81\% em todas as combinações}: depende pouco do modelo e da extração; DEMON e a CNN 2D na HHT ficam na parte de baixo.
+            \item \textbf{Quando erra, o LARGE vai mais para SMALL do que para MEDIUM} em 15 das 20 combinações. Isso é coerente com os slides anteriores: a LARGE errada tende a soar como SMALL (sem o grave forte).
+            \item \textbf{Quase nunca vira BACKGROUND} (0--4\% em MEL e LOFAR); só DEMON e HHT levam alguns LARGE para BG.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
 \begin{frame}{Exemplos de Espectrogramas LOFAR (LARGE)}
     \centering
     \includegraphics[width=0.95\textwidth]{lofar_large_exemplos.png}
@@ -865,9 +990,9 @@
         \end{block}
     \end{columns}
     \vspace{0.1cm}
-    \begin{block}{\small Para onde vão os erros (split por navio)}
+    \begin{block}{\small Para onde vão os erros (split por navio; os 3 modelos da tabela)}
         \scriptsize
-        SMALL errada $\to$ LARGE 45--56\%, MEDIUM 38--45\%, BG 5--10\%. \quad MEDIUM errada $\to$ \textbf{SMALL 65--75\%}, LARGE 23--33\%.
+        SMALL errada $\to$ LARGE 45--56\%, MEDIUM 38--45\%, BG 5--10\%. \quad MEDIUM errada $\to$ \textbf{SMALL 65--75\%}, LARGE 23--33\%. \quad LARGE errada $\to$ \textbf{SMALL 63--66\%}, MEDIUM 30--32\%, BG 5--6\%.
     \end{block}
     \vspace{0.05cm}
     \begin{alertblock}{Leitura}
@@ -1206,7 +1331,7 @@
     \includegraphics[width=0.62\textwidth]{lanchas_lofar_demon_rfmel.png}
 
     \vspace{-0.05cm}
-    {\tiny \textbf{8 lanchas diferentes, um painel para cada}; cada ponto é \textbf{uma gravação daquela lancha}. Cor = o que a \textbf{RF MEL} fez com a gravação (o modelo com mais acerto de SMALL; \textbf{não usa o LOFAR}). \textbf{Eixo x:} LOFAR em 31--86 Hz, o ``grave'' típico dos LARGE. \textbf{Eixo y:} frequência da linha mais forte do DEMON (slide 41).\par}
+    {\tiny \textbf{8 lanchas diferentes, um painel para cada}; cada ponto é \textbf{uma gravação daquela lancha}. Cor = o que a \textbf{RF MEL} fez com a gravação (o modelo com mais acerto de SMALL; \textbf{não usa o LOFAR}). \textbf{Eixo x:} LOFAR em 31--86 Hz, o ``grave'' típico dos LARGE. \textbf{Eixo y:} frequência da linha mais forte do DEMON (slide 48).\par}
     \begin{alertblock}{Leitura}
         \scriptsize
         Em quase todas as lanchas, os pontos verdes (tomadas por LARGE) ficam \textbf{à direita}: grave forte no LOFAR, que a RF MEL nunca viu. Na vertical (DEMON), as cores se misturam mais; os verdes só tendem a ficar um pouco mais embaixo ($\sim$5 Hz).

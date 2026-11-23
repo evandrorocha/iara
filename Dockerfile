@@ -15,13 +15,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Diretório de trabalho dentro do container
 WORKDIR /workspace/IARA
 
-# Copia e instala as dependências
-COPY requirements.txt .
+# Copia e instala as dependências.
+# REQUIREMENTS=requirements.txt (padrão): versões mais recentes, funciona em x86_64 e arm64.
+# REQUIREMENTS=requirements-lock.txt: versões exatas do container de 22/11/2026 (só Linux x86_64 com CUDA 13).
+ARG REQUIREMENTS=requirements.txt
+COPY requirements.txt requirements-lock.txt ./
 
-# O pip install torch vai baixar a versão com CUDA no Linux x86 (para Nvidia) 
+# O pip install torch vai baixar a versão com CUDA no Linux x86 (para Nvidia)
 # e a versão MPS/CPU nativa no Mac M1 automaticamente graças ao suporte multi-arch do PyTorch.
 RUN pip install --upgrade pip && \
-    pip install -r requirements.txt
+    pip install -r ${REQUIREMENTS}
 
 # O container vai iniciar em modo ocioso. A instalação do módulo "iara" 
 # será feita dinamicamente via docker-compose para refletir mudanças locais.

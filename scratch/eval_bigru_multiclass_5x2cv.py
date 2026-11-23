@@ -333,6 +333,8 @@ def main():
     parser.add_argument('--rep', type=str, default='all', choices=['demon', 'hht', 'mel', 'mel_demon', 'mel_hht', 'all'])
     parser.add_argument('--classes', type=int, default=0, choices=[0, 3, 4], help="0 for both 3 and 4 classes")
     parser.add_argument('--epochs', type=int, default=20)
+    parser.add_argument('--hht_cache', default='data/iara_processed/cache_hht.pkl', help='cache HHT {file_id: (N, 256)}')
+    parser.add_argument('--hht_tag', default='hht', help='nome da HHT nos experimentos (ex.: hhtmod_vmd)')
     args = parser.parse_args()
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -342,7 +344,7 @@ def main():
     # Load caches
     print("\nCarregando caches de features...")
     cache_fusion = pickle.load(open('data/iara_processed/cache_fusion_mel_demon.pkl', 'rb'))
-    cache_hht_raw = pickle.load(open('data/iara_processed/cache_hht.pkl', 'rb'))
+    cache_hht_raw = pickle.load(open(args.hht_cache, 'rb'))
 
     mel_cache = cache_fusion['mel']
     demon_cache = cache_fusion['demon']
@@ -383,8 +385,8 @@ def main():
         for rep_name, cache_dict in representations.items():
             print(f"\n>>> Avaliando {rep_name} ({n_cls} Classes)...")
             t0 = time.time()
-            rep_tag = {'DEMON (253-D)': 'demon', 'HHT (256-D)': 'hht', 'MEL (256-D)': 'mel5s',
-                       'FUSÃO MEL + DEMON (509-D)': 'mel5s-demon', 'FUSÃO MEL + HHT (512-D)': 'mel5s-hht'}[rep_name]
+            rep_tag = {'DEMON (253-D)': 'demon', 'HHT (256-D)': args.hht_tag, 'MEL (256-D)': 'mel5s',
+                       'FUSÃO MEL + DEMON (509-D)': 'mel5s-demon', 'FUSÃO MEL + HHT (512-D)': f'mel5s-{args.hht_tag}'}[rep_name]
             summary, df_m = train_and_eval_bigru(cache_dict, num_classes=n_cls, epochs=args.epochs, device=device,
                                                  rep_tag=rep_tag)
             elapsed = time.time() - t0

@@ -7,10 +7,24 @@ librosa
 tqdm
 scikit-learn
 psutil
-matplotlib<3.8.0
+# matplotlib sem teto: o container usa 3.10 com numpy 2. O tikzplotlib não importa com matplotlib >= 3.8,
+# mas o import em src/iara/processing/manager.py é opcional (try/except).
+matplotlib
 tikzplotlib
 Pillow
 overrides
 dill
 jsonpickle
 torchvision
+# HHT pura (PyEMD) e HHT modificada (VMD)
+EMD-signal
+vmdpy
+# análises, notebooks e paralelismo dos scripts em scratch/
+seaborn
+pyarrow
+pathos
+nbformat
+nbclient
+ipykernel
+# leitura dos .wv (WavPack) da UniqueShip: o PyAV traz o ffmpeg embutido
+av

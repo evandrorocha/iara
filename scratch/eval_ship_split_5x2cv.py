@@ -15,7 +15,8 @@ Modelos (mesmos hiperparâmetros dos scripts de origem, sobre os caches de 5 s /
   * RF: 100 árvores, sem max_depth, class_weight='balanced', random_state=42 (generate_rf_predictions_and_analysis.py)
   * SVM: StandardScaler + Nyström RBF (m=2000, gamma = 1/(d·var)) + SGD hinge elasticnet (C=2, l1_ratio=0.15)
          (save_svm_all_representations.py)
-Representações: MEL (cache_fusion_mel_demon['mel']), LOFAR (cache_lofar.pkl), HHT (cache_hht.pkl).
+Representações: MEL (cache_fusion_mel_demon['mel']), LOFAR (cache_lofar.pkl), HHT (cache_hht.pkl),
+HHT modificada VMD/EMD (cache_hht_modificada_{vmd,emd}.pkl).
 
 Os folds das duas condições são diferentes, então o F-test 5x2cv pareado NÃO se aplica entre condições; a comparação
 entre condições é a diferença de médias, com o desvio entre folds de cada uma.
@@ -45,7 +46,10 @@ META = "src/iara/dataset_info/iara.csv"
 FOLDS_CSV = "reports/split_navio/folds.csv"
 CACHES = {"mel": ("data/iara_processed/cache_fusion_mel_demon.pkl", "mel"),
           "lofar": ("data/iara_processed/cache_lofar.pkl", None),
-          "hht": ("data/iara_processed/cache_hht.pkl", None)}
+          "hht": ("data/iara_processed/cache_hht.pkl", None),
+          # HHT modificada (porte do MATLAB de Sarno Filho et al.; scratch/extract_all_hht_modificada.py), mesmo formato
+          "hhtmod_vmd": ("data/iara_processed/cache_hht_modificada_vmd.pkl", None),
+          "hhtmod_emd": ("data/iara_processed/cache_hht_modificada_emd.pkl", None)}
 
 
 def metadata():

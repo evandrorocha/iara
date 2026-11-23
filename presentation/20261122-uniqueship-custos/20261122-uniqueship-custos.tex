@@ -1,0 +1,389 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{colortbl}
+
+% logos em presentation/imgs
+\graphicspath{{../}}
+
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{frametitle}[default][center]
+
+\mode<presentation>{
+\usetheme{Dresden}
+\usecolortheme{seagull}
+}
+
+\setbeamertemplate{headline}{}
+
+\definecolor{peeblue}{RGB}{1,123,165}
+\definecolor{darkblue}{RGB}{0,65,115}
+\definecolor{greenwin}{RGB}{0,130,50}
+
+\setbeamercolor*{palette primary}{fg=black,bg=peeblue!80}
+\setbeamercolor*{palette secondary}{fg=black,bg=peeblue!80!gray!80}
+\setbeamercolor*{palette tertiary}{fg=black,bg=peeblue!100}
+\setbeamercolor*{palette quaternary}{fg=black,bg=peeblue!110}
+
+\usebackgroundtemplate
+{%
+    \begin{picture}(210,40)(-5,2)
+    \includegraphics[width=0.07\paperwidth,keepaspectratio]{imgs/pee-logo-short.png}
+    \end{picture}%
+}
+
+\title{Reconhecimento Acústico de Alvos Submarinos no Dataset IARA}
+\subtitle{UniqueShip: o Que Ela Pode Responder e Quanto Custa Usá-la}
+\author{Evandro Rocha}
+\date{Novembro de 2026}
+
+\institute
+{
+  Universidade Federal do Rio de Janeiro\\
+  UFRJ / COPPE / PEE
+}
+
+\newcommand{\cahi}[1]{\cellcolor{green!30}\textbf{#1}}
+\newcommand{\calo}[1]{\cellcolor{red!20}#1}
+
+\begin{document}
+
+%===========================================
+% CAPA
+%===========================================
+{
+\usebackgroundtemplate{
+    \begin{picture}(210,55)(-5,0)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/pee-logo.png}
+    \end{picture}%
+    \begin{picture}(210,55)(-28,2)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/coppe-logo.pdf}
+    \end{picture}
+}
+\begin{frame}
+  \bigskip\bigskip\bigskip\bigskip
+  \titlepage
+\end{frame}
+}
+
+%===========================================
+\begin{frame}{Resumo}
+    \footnotesize
+    \begin{block}{\small Pergunta: vale a pena trazer a UniqueShip para o trabalho? Onde e a que custo?}
+        \scriptsize
+        \begin{enumerate}
+            \setlength{\itemsep}{2pt}
+            \item \textbf{A UniqueShip pode responder perguntas que o IARA não responde:} se a corcova de 31--86 Hz do LARGE é do navio ou da gravação (ela tem a distância do AIS), e se o limite do IARA é falta de navios (ela tem milhares).
+            \item \textbf{Ela não ajuda em SMALL $\times$ MEDIUM:} tem só 69 navios de 50--100 m.
+            \item \textbf{Os áudios não cabem no disco} (693 GB compactados; 99 GB livres). Dá para processar \textbf{um zip por vez} e guardar só os espectros.
+            \item \textbf{Retreinar a CNN com a base inteira no 5x2cv levaria $\sim$2 meses} na RTX 5060 Ti. Com um recorte e um só treino, $\sim$1 dia.
+            \item \textbf{Na CNN LOFAR, o gargalo é a GPU.} Uma GPU de nuvem mais forte reduz o tempo em 3--10$\times$, mas custa dezenas a centenas de dólares por treino; a energia em casa custa bem menos.
+            \item \textbf{Proposta:} piloto de $\sim$85 GB em casa; decidir sobre nuvem só depois, se o piloto justificar.
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+%===========================================
+\section{A Base}
+%===========================================
+\begin{frame}{UniqueShip $\times$ IARA}
+    \centering
+    \scriptsize
+    \begin{tabular}{lll}
+        \toprule
+        & \textbf{IARA} & \textbf{UniqueShip (ONC, Canadá)} \\
+        \midrule
+        Navios & $\sim$400 & \textbf{4.218} \\
+        Horas de áudio & $\sim$120 h & \textbf{$\sim$3.500 h} ($\sim$1.040 h de background) \\
+        SMALL ($<$50 m) & $\sim$85 navios & \textbf{1.280} \\
+        MEDIUM (50--100 m) & $\sim$85 navios & \calo{69} \\
+        LARGE ($\geq$100 m) & 214 navios & \textbf{2.859} \\
+        Local & Brasil & Estreito da Geórgia (Canadá) \\
+        Áudio & subconjuntos A--D & 32 kHz, 2 hidrofones, formato WavPack (.wv) \\
+        Metadados & tipo, tamanho, alguns CPA & \textbf{AIS por passagem: comprimento, distância, velocidade} \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.25cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Cerca de 30$\times$ mais horas e 10$\times$ mais navios} que o IARA, mas \textbf{quase sem MEDIUM}: a distribuição de tamanho tem dois picos.
+            \item \textbf{A grande vantagem é a distância do AIS em cada trecho}: no IARA, só parte das gravações tem CPA.
+            \item Os navios pequenos de lá são sobretudo \textbf{rebocadores, recreio, veleiros e pesqueiros}.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\begin{frame}{O Que a UniqueShip Pode Responder}
+    \scriptsize
+    \begin{block}{\small 1. A corcova de 31--86 Hz é do navio grande ou da gravação?}
+        No IARA, as LARGE erradas soam como SMALL em todas as medidas (AUC 0,44--0,49) e se concentram no subconjunto D. Com a distância do AIS, dá para ver se \textbf{a corcova some quando o navio está longe}.
+    \end{block}
+    \begin{block}{\small 2. O limite do IARA é falta de navios ou falta de padrão acústico?}
+        SMALL e MEDIUM do IARA equivalem a $\sim$12 navios efetivos. Na UniqueShip dá para medir o recall com 50, 100, 300, 1.000 navios: \textbf{se continuar subindo, faltam navios; se estabilizar cedo, falta informação no som}.
+    \end{block}
+    \begin{block}{\small 3. O tamanho aparece no espectro quando o tipo é o mesmo?}
+        No IARA, tamanho e tipo andam juntos. Lá há \textbf{rebocadores de 10 a 50 m} (286 navios), pesqueiros e barcos de recreio de vários tamanhos.
+    \end{block}
+    \begin{alertblock}{\small Onde esperar pouco}
+        \textbf{SMALL $\times$ MEDIUM} (quase não há MEDIUM) e \textbf{ganho direto no SP do IARA} só juntando as bases: outro mar e outro hidrofone podem atrapalhar. O caminho mais promissor seria pré-treinar na UniqueShip e ajustar no IARA, mas só depois das perguntas 1 e 2.
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\section{Disco}
+%===========================================
+\begin{frame}{Quanto Espaço em Disco}
+    \centering
+    \scriptsize
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Parte da UniqueShip} & \textbf{Compactado (.wv)} & \textbf{Descompactado (WAV)} \\
+        \midrule
+        Navios $<$50 m & 307 GB & \\
+        Navios 50--100 m & 6 GB & \\
+        Navios $\geq$100 m & 192 GB & \\
+        Background ($\sim$1.040 h) & 188 GB & \\
+        \midrule
+        \textbf{Total} & \textbf{693 GB} & \textbf{$\sim$1,26 TB} \\
+        \midrule
+        Disco C: livre hoje & \multicolumn{2}{c}{\calo{99 GB} (de 930 GB)} \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.25cm}
+    \begin{alertblock}{Como fazer sem comprar disco}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item A base vem em 77 zips de $\sim$9 GB, cada um com navios misturados.
+            \item \textbf{Processar um zip por vez}: baixar, extrair LOFAR, MEL e DEMON, guardar só os espectros e apagar o zip. O pico de uso fica em $\sim$20 GB.
+            \item O custo passa a ser o \textbf{tempo de download}: 693 GB levam $\sim$15 h a 100 Mbit/s, se o servidor da ONC acompanhar.
+            \item Para guardar os áudios, um HD externo de 2 TB resolve.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\section{Tempo de Treino}
+%===========================================
+\begin{frame}{Quanto Custa Treinar Hoje (RTX 5060 Ti, 16 GB)}
+    \centering
+    \scriptsize
+    \begin{tabular}{lrr}
+        \toprule
+        \textbf{Modelo (no IARA, 5x2cv)} & \textbf{Por fold} & \textbf{10 folds} \\
+        \midrule
+        CNN LOFAR do artigo & $\sim$5,5--6 h & $\sim$66 h ($\sim$2,7 dias) \\
+        CNN MEL do artigo & $\sim$2,5 h & $\sim$26 h \\
+        MLP, RF, SVM & minutos & $<$1 h \\
+        \bottomrule
+    \end{tabular}
+
+    {\tiny Tempos medidos pelos horários dos arquivos de cada fold (out/2026).\par}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Por que a CNN LOFAR demora: o gargalo é a GPU}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{A segunda convolução é pesada}: 512 $\rightarrow$ 128 canais com filtro 5$\times$5 sobre um mapa de 15$\times$511. Isso dá $\sim$78 bilhões de operações por imagem no treino.
+            \item Por época: $\sim$11 mil imagens $\rightarrow$ $\sim$0,9 PFLOP em $\sim$110 s, ou seja, \textbf{$\sim$8,5 TFLOPS: $\sim$36\% do máximo da GPU em FP32}. É um uso típico de GPU ocupada.
+            \item A receita do artigo também pesa: \textbf{taxa de aprendizado 10$^{-6}$}, que leva $\sim$180 épocas até parar; FP32 sem precisão mista; batch 32.
+            \item \textbf{MLP, RF, SVM e as extrações (LOFAR, MEL, DEMON, HHT) dependem da CPU}, não da GPU.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\begin{frame}{Tempo Estimado na UniqueShip (CNN LOFAR, em Casa)}
+    \centering
+    \scriptsize
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Cenário} & \textbf{Áudio} & \textbf{1 treino (1 fold)} & \textbf{5x2cv (10 folds)} \\
+        \midrule
+        IARA (medido) & $\sim$120 h & $\sim$6 h & $\sim$2,7 dias \\
+        Piloto ($\sim$1.350 LARGE + $\sim$400 SMALL + BG) & $\sim$360 h (3$\times$) & \cahi{$\sim$18 h} & $\sim$7,5 dias \\
+        Navios todos + 100 h de BG & $\sim$2.560 h (21$\times$) & $\sim$5 dias & \calo{$\sim$52 dias} \\
+        Base inteira & $\sim$3.500 h (29$\times$) & $\sim$7 dias & \calo{$\sim$73 dias} \\
+        \bottomrule
+    \end{tabular}
+
+    {\tiny Regra de três sobre o tempo medido no IARA, mesma receita do artigo. Tende a ser um teto: com mais dados por época, o modelo costuma parar em menos épocas.\par}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O 5x2cv na base inteira não é viável em casa} ($\sim$2 meses de GPU).
+            \item \textbf{Com milhares de navios, um só split por navio já dá uma estimativa estável}: os 10 folds servem para bases pequenas como o IARA.
+            \item \textbf{Background não precisa ser todo}: 1.040 h é 8$\times$ o IARA inteiro; 100 h bastam.
+            \item MLP, RF e SVM continuam em minutos. A HHT modificada fica de fora (seriam semanas de CPU).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\section{Nuvem}
+%===========================================
+\begin{frame}{Opções de GPU na AWS}
+    \centering
+    \scriptsize
+    \begin{tabular}{llrrr}
+        \toprule
+        \textbf{Instância} & \textbf{GPU} & \textbf{US\$/h} & \textbf{TFLOPS FP32} & \textbf{Ganho sobre a 5060 Ti} \\
+        \midrule
+        (sua máquina) & RTX 5060 Ti 16 GB & -- & 24 & 1$\times$ \\
+        g5.xlarge & A10G 24 GB & 1,01 & 31 & \calo{$\sim$1,3$\times$} \\
+        g6.xlarge & L4 24 GB & $\sim$0,80 & 30 & \calo{$\sim$1,3$\times$} \\
+        g6e.xlarge & L40S 48 GB & 1,86 & 92 & \cahi{$\sim$3$\times$ (FP32), $\sim$6$\times$ (BF16)} \\
+        p5.4xlarge & H100 80 GB & $\sim$6,88 & 67 & $\sim$4$\times$ (FP32), $\sim$10$\times$ (BF16) \\
+        \bottomrule
+    \end{tabular}
+
+    {\tiny Preços sob demanda em us-east-1 (nov/2026, sites agregadores; conferir na calculadora da AWS). Em São Paulo (sa-east-1), $\sim$70\% mais caro. Ganho estimado pela especificação da GPU, a confirmar com 1 época. BF16 = precisão mista, exige mudar o treino.\par}
+
+    \vspace{0.15cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{As GPUs baratas da AWS (A10G, L4) são parecidas com a sua}: pagar por elas não acelera nada.
+            \item \textbf{A L40S (g6e) é a de melhor custo-benefício} para este tipo de CNN; a H100 só compensa com precisão mista.
+            \item \textbf{Spot custa 60--70\% menos}, mas pode ser interrompida; o treino do repositório salva o estado a cada época e retoma.
+            \item A g6e.xlarge tem só 4 núcleos: extrair os espectros antes, em casa.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\begin{frame}{Quanto Custaria na AWS (CNN LOFAR)}
+    \centering
+    \scriptsize
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Cenário} & \textbf{RTX 5060 Ti (casa)} & \textbf{g6e.xlarge (L40S)} & \textbf{p5.4xlarge (H100)} \\
+        \midrule
+        Piloto, 1 treino & 18 h & 6 h $\cdot$ US\$ 11 & 4,5 h $\cdot$ US\$ 31 \\
+        Navios + 100 h BG, 1 treino & 5 dias & 42 h $\cdot$ US\$ 78 & 31 h $\cdot$ US\$ 215 \\
+        Navios + 100 h BG, 5x2cv & 52 dias & 17 dias $\cdot$ US\$ 780 & 13 dias $\cdot$ US\$ 2.150 \\
+        \midrule
+        \multicolumn{4}{l}{\textbf{Com precisão mista (BF16), aproximadamente metade do tempo e do custo na nuvem:}} \\
+        Navios + 100 h BG, 5x2cv & -- & 9 dias $\cdot$ US\$ 390 & 5 dias $\cdot$ US\$ 860 \\
+        \bottomrule
+    \end{tabular}
+
+    {\tiny FP32, sob demanda, us-east-1. Somar o disco (EBS gp3 $\sim$US\$ 0,08/GB$\cdot$mês: 1 TB $\approx$ US\$ 80/mês). Baixar dados para a AWS é grátis; os resultados são pequenos.\par}
+
+    \vspace{0.15cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Um treino em nuvem custa dezenas de dólares; o 5x2cv completo, centenas a milhares.}
+            \item \textbf{A nuvem compra tempo, não resultado}: o mesmo modelo, na mesma base, dá o mesmo SP.
+            \item Faz sentido \textbf{se o piloto mostrar algo que valha o treino grande} e o prazo apertar.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\begin{frame}{E a Energia de Treinar em Casa?}
+    \centering
+    \scriptsize
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Cenário (CNN LOFAR, PC a $\sim$300 W)} & \textbf{Tempo} & \textbf{Energia} & \textbf{Custo} \\
+        \midrule
+        Piloto, 1 treino & 18 h & 5 kWh & R\$ 8 \\
+        Navios + 100 h BG, 1 treino & 5 dias & 36 kWh & R\$ 50 \\
+        Base inteira, 1 treino & 7 dias & 50 kWh & R\$ 70 \\
+        1 mês contínuo & 30 dias & 216 kWh & R\$ 300 \\
+        Navios + 100 h BG, 5x2cv & 52 dias & 375 kWh & R\$ 525 \\
+        Base inteira, 5x2cv & 73 dias & 525 kWh & R\$ 735 \\
+        \bottomrule
+    \end{tabular}
+
+    {\tiny Tarifa de R\$ 1,40/kWh com impostos. Potência do sistema estimada (GPU 180 W + CPU e resto), não medida na tomada.\par}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Um mês de GPU em casa custa cerca de R\$ 300 de energia}: é bem menos que o aluguel equivalente na AWS.
+            \item \textbf{Por treino, a nuvem gasta um pouco menos energia} (uma H100 de 700 W termina $\sim$4--10$\times$ mais rápido), mas essa economia não aparece na sua conta: aparece no preço da hora.
+            \item \textbf{O custo real de treinar em casa é o tempo}: a máquina fica ocupada e você espera semanas.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\begin{frame}{Antes de Alugar: Acelerar em Casa}
+    \scriptsize
+    \begin{block}{\small Mudanças que podem reduzir o tempo na própria RTX 5060 Ti}
+        \begin{itemize}
+            \setlength{\itemsep}{2pt}
+            \item \textbf{Precisão mista (BF16):} a 5060 Ti tem núcleos tensoriais que o treino atual não usa (FP32). Ganho esperado de $\sim$2--3$\times$ nas convoluções.
+            \item \textbf{Batch maior} (64--128) e carregamento de dados em paralelo (\texttt{num\_workers}, \texttt{pin\_memory}).
+            \item \textbf{Não salvar modelo + otimizador ($\sim$300 MB) e refazer o gráfico a cada época}: salvar a cada 10 épocas.
+            \item \textbf{Taxa de aprendizado maior com agenda de redução} (a do artigo é 10$^{-6}$): menos épocas até parar. Muda a receita do artigo, então serve para a UniqueShip, não para reproduzir o artigo.
+        \end{itemize}
+    \end{block}
+    \begin{alertblock}{\small Proposta}
+        Medir 1 época antes e depois dessas mudanças. Se o ganho for de 3--5$\times$, o cenário ``navios + 100 h BG, 1 treino'' cai de $\sim$5 dias para $\sim$1--2 dias em casa, e a nuvem deixa de ser necessária.
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\section{Plano}
+%===========================================
+\begin{frame}{Plano em Etapas}
+    \centering
+    \scriptsize
+    \begin{tabular}{p{0.20\textwidth}p{0.50\textwidth}p{0.20\textwidth}}
+        \toprule
+        \textbf{Etapa} & \textbf{O que faz} & \textbf{Custo} \\
+        \midrule
+        \textbf{1. Piloto} ($\sim$85 GB, um zip por vez) & 4 zips de LARGE ($\sim$1.350 navios), 4 de SMALL ($\sim$400), 1 de background. Extrai LOFAR, MEL e DEMON. Análise de faixas e energia por distância (igual aos slides do IARA). Roda os modelos do IARA já treinados, sem retreino, e gera as matrizes de confusão. & download + algumas horas \\
+        \midrule
+        \textbf{2. Só UniqueShip} & MLP, RF e CNN com 1 split por navio. Matrizes de confusão. Curva de recall por número de navios. & $\sim$1--2 dias em casa \\
+        \midrule
+        \textbf{3. Cruzado} & Treinar na UniqueShip e testar no IARA. Pré-treino na UniqueShip com ajuste no IARA, avaliado no 5x2cv por navio. & $\sim$3 dias em casa; nuvem se quiser a base inteira \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.2cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        Cada etapa decide se vale a próxima. Os pesos dos 10 folds da CNN LOFAR e da CNN MEL do artigo já estão salvos, então o teste sem retreino da etapa 1 é barato. Se o piloto mostrar que a corcova não aparece lá, ou que tudo cai por causa do outro hidrofone, paramos com $\sim$85 GB baixados.
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+\begin{frame}{Para Discutir}
+    \scriptsize
+    \begin{enumerate}
+        \setlength{\itemsep}{4pt}
+        \item \textbf{Vale começar pelo piloto de $\sim$85 GB} (LARGE, SMALL e background) antes de baixar o resto?
+        \item \textbf{Classes na UniqueShip:} SMALL $\times$ LARGE $\times$ BACKGROUND, deixando MEDIUM de fora (só 69 navios)?
+        \item \textbf{Avaliação:} um só split por navio na UniqueShip, em vez do 5x2cv?
+        \item \textbf{Mudar a receita da CNN} (precisão mista, taxa de aprendizado maior) para os experimentos na UniqueShip, mantendo a do artigo no IARA?
+        \item \textbf{Nuvem:} há verba ou crédito acadêmico (AWS, Google, Azure) caso a etapa 3 precise da base inteira?
+        \item \textbf{Disco:} um HD externo de 2 TB, se quisermos guardar os áudios em vez de só os espectros?
+    \end{enumerate}
+\end{frame}
+
+\end{document}
