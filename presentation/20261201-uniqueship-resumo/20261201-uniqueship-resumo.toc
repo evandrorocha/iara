@@ -1,10 +1,10 @@
 \babel@toc {brazil}{}\relax 
-\beamer@sectionintoc {1}{A Base UniqueShip}{6}{0}{1}
-\beamer@sectionintoc {2}{O Piloto}{11}{0}{2}
-\beamer@sectionintoc {3}{Como Foram Realizados os Treinamentos}{21}{0}{3}
-\beamer@sectionintoc {4}{Resultados com 4 Classes}{25}{0}{4}
-\beamer@sectionintoc {5}{Por Navio e por Gravação (Passagem)}{32}{0}{5}
-\beamer@sectionintoc {6}{Juntando SMALL e MEDIUM}{41}{0}{6}
-\beamer@sectionintoc {7}{Os Fundos}{45}{0}{7}
-\beamer@sectionintoc {8}{Padrões e Transferência}{53}{0}{8}
-\beamer@sectionintoc {9}{Conclusões e Pistas para o IARA}{58}{0}{9}
+\beamer@sectionintoc {1}{A Base UniqueShip}{5}{0}{1}
+\beamer@sectionintoc {2}{O Piloto}{10}{0}{2}
+\beamer@sectionintoc {3}{Como Foram Realizados os Treinamentos}{20}{0}{3}
+\beamer@sectionintoc {4}{Resultados com 4 Classes}{24}{0}{4}
+\beamer@sectionintoc {5}{Por Navio e por Gravação (Passagem)}{31}{0}{5}
+\beamer@sectionintoc {6}{Juntando SMALL e MEDIUM}{40}{0}{6}
+\beamer@sectionintoc {7}{Os Fundos}{44}{0}{7}
+\beamer@sectionintoc {8}{Padrões e Transferência}{52}{0}{8}
+\beamer@sectionintoc {9}{Conclusões e Pistas para o IARA}{57}{0}{9}
