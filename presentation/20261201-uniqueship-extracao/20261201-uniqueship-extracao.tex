@@ -1,0 +1,666 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,decorations.pathreplacing}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{colortbl}
+
+% logos em presentation/imgs; figuras desta apresentação em ./figuras
+% números, tabelas e figuras: scratch/apres_uniqueship_extracao/figuras.py (validação:
+% scratch/apres_uniqueship_resumo/validar_extracoes.py e validar_demon_detalhe.py)
+\graphicspath{{../}{figuras/}}
+
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{frametitle}[default][center]
+
+\mode<presentation>{
+\usetheme{Dresden}
+\usecolortheme{seagull}
+}
+
+\setbeamertemplate{headline}{}
+
+\definecolor{peeblue}{RGB}{1,123,165}
+\definecolor{darkblue}{RGB}{0,65,115}
+\definecolor{greenwin}{RGB}{0,130,50}
+
+\setbeamercolor*{palette primary}{fg=black,bg=peeblue!80}
+\setbeamercolor*{palette secondary}{fg=black,bg=peeblue!80!gray!80}
+\setbeamercolor*{palette tertiary}{fg=black,bg=peeblue!100}
+\setbeamercolor*{palette quaternary}{fg=black,bg=peeblue!110}
+
+\usebackgroundtemplate
+{%
+    \begin{picture}(210,40)(-5,2)
+    \includegraphics[width=0.07\paperwidth,keepaspectratio]{imgs/pee-logo-short.png}
+    \end{picture}%
+}
+
+\title{Reconhecimento Acústico de Alvos Submarinos no Dataset IARA}
+\subtitle{Extração de Características na Base UniqueShip}
+\author{Evandro Rocha}
+\date{Dezembro de 2026}
+
+\institute
+{
+  Universidade Federal do Rio de Janeiro\\
+  UFRJ / COPPE / PEE
+}
+
+\newcommand{\tabin}[1]{\csname @@input\endcsname figuras/#1.tex}
+\input{figuras/nums.tex}
+
+\tikzset{
+  etapa/.style={draw=peeblue, fill=peeblue!8, rounded corners=2pt, align=center, font=\tiny, minimum height=0.9cm,
+                text width=1.6cm, inner sep=2pt},
+  etapaus/.style={etapa, draw=orange!80!black, fill=orange!10},
+  seta/.style={-{Stealth[length=4pt]}, thick, darkblue},
+}
+
+\begin{document}
+
+%===========================================
+% CAPA
+%===========================================
+{
+\usebackgroundtemplate{
+    \begin{picture}(210,55)(-5,0)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/pee-logo.png}
+    \end{picture}%
+    \begin{picture}(210,55)(-28,2)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/coppe-logo.pdf}
+    \end{picture}
+}
+\begin{frame}
+  \bigskip\bigskip\bigskip\bigskip
+  \titlepage
+\end{frame}
+}
+
+%===========================================
+% AGENDA
+%===========================================
+\begin{frame}{Agenda da Apresentação}
+  \footnotesize
+  \setbeamercolor{block title}{bg=darkblue,fg=white}
+  \setbeamercolor{block body}{bg=peeblue!8,fg=black}
+  \setbeamertemplate{section in toc}{%
+    \vspace{0.14cm}%
+    \leavevmode%
+    \tikz[baseline=-0.65ex]\node[circle,fill=peeblue,text=white,inner sep=0pt,font=\tiny\bfseries,minimum size=1.35em]{\inserttocsectionnumber};%
+    \hspace{0.35em}%
+    \inserttocsection\par%
+  }
+  \begin{columns}[t]
+      \begin{column}{0.48\textwidth}
+          \begin{block}{\small\textbf{I. Como Foi Extraído}}
+              \tableofcontents[sections={1-2}]
+          \end{block}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+          \begin{block}{\small\textbf{II. A Extração Confere com a do IARA?}}
+              \tableofcontents[sections={3-4}]
+          \end{block}
+      \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Por Que Detalhar a Extração?}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que se quer comparar}
+                \scriptsize
+                Os modelos da UniqueShip usam as \textbf{mesmas quatro representações} do IARA: LOFAR, MEL, DEMON e HHT modificada. Para comparar as bases, e para testar um modelo de uma base na outra, as representações precisam ser \textbf{as mesmas}: mesma grade de frequência, mesma duração de janela, mesma normalização.
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que muda entre as bases}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Taxa de amostragem: \textbf{48 kHz} no IARA, \textbf{\nFsUs\ kHz} na UniqueShip.
+                    \item Unidade gravada: gravação inteira no IARA; trechos de 5 s na UniqueShip, que precisam ser emendados.
+                    \item Duração: passagens de até \nPilDurMaxH\ h, que não cabem inteiras na memória.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.2cm}
+    \begin{alertblock}{O que esta apresentação mostra}
+        \scriptsize
+        (1) como o áudio da UniqueShip vira passagens; (2) como cada uma das quatro extrações foi adaptada para chegar à grade do IARA; (3) a validação: a mesma gravação do IARA, processada pelos dois caminhos, dá o mesmo resultado?
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+% SEÇÃO 1 - DO ÁUDIO ÀS PASSAGENS
+%===========================================
+\section{Do Áudio às Passagens}
+
+\begin{frame}
+    \centering
+    \huge Do Áudio às Passagens
+\end{frame}
+
+\begin{frame}{O Áudio das Duas Bases}
+    \footnotesize
+    \centering
+    \scriptsize\setlength{\tabcolsep}{6pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+        \toprule
+        & IARA & UniqueShip \\
+        \midrule
+        Taxa de amostragem & 48 kHz & \nFsUs\ kHz \\
+        Formato & WAV & WavPack (\texttt{.wv}, sem perdas, 32 bits) \\
+        Unidade & uma gravação por passagem do navio & trechos de 5 s (\nBcTrechos\ na base; \nPilTrechos\ no piloto) \\
+        Organização & pastas por campanha (A, B, \dots) & zips de $\sim$9 GB; dentro deles, uma pasta por navio (MMSI) \\
+        Rótulo & tamanho do navio (comprimento) & tipo do navio; o tamanho vem do AIS \\
+        \bottomrule
+    \end{tabular}\\[8pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item O IARA já entrega a passagem inteira; na UniqueShip, a passagem é \textbf{reconstruída} a partir dos trechos de 5 s (próximo slide).
+            \item Os trechos foram lidos \textbf{direto de dentro dos zips} e decodificados (WavPack) em memória, sem descompactar a base no disco.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Como os Trechos Viram Passagens}
+    \scriptsize
+    \centering
+    \begin{tikzpicture}[node distance=0.35cm]
+        \node[etapaus] (t) {trechos de 5 s\\(\texttt{.wv}, \nFsUs\ kHz)};
+        \node[etapaus, right=of t] (p) {passagem\\(trechos emendados)};
+        \node[etapaus, right=of p] (b) {blocos de \nBlocoLofarS\ s\\(memória)};
+        \node[etapa, right=of b] (e) {extração\\(código do IARA)};
+        \node[etapa, right=of e] (j) {janelas de 5,12 s\\(\nNJan\ centrais)};
+        \node[etapa, right=of j] (m) {modelos};
+        \draw[seta] (t) -- (p); \draw[seta] (p) -- (b); \draw[seta] (b) -- (e); \draw[seta] (e) -- (j); \draw[seta] (j) -- (m);
+    \end{tikzpicture}\\[6pt]
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Montagem da passagem}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Trechos \textbf{consecutivos} (folga de até 0,5 s) do \textbf{mesmo navio} (MMSI) no \textbf{mesmo hidrofone} formam uma passagem, e o áudio é emendado.
+                    \item Piloto: \nPilTrechos\ trechos $\to$ \nPilPassTodas\ passagens; \nPilPassDesc\ de navios descartados pelo AIS; ficam \nPilPassNd.
+                    \item Mediana de \nPilTrechosMed\ trechos (4 min); a maior tem \nPilTrechosMax\ trechos (\nPilDurMaxH\ h).
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Processamento em blocos}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Passagens longas não cabem na memória: o áudio é processado em blocos de $\sim$\nBlocoLofarS\ s.
+                    \item LOFAR e MEL: o corte cai num múltiplo exato do quadro de 0,512 s; o efeito de borda fica em poucos ms nas emendas.
+                    \item DEMON: o estado dos filtros passa de um bloco ao outro, e o resultado é \textbf{idêntico} ao cálculo de uma vez (conferido).
+                    \item \nPilPassMultiZip\ passagens atravessam dois zips e ficaram de fora.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 2 - AS QUATRO EXTRAÇÕES
+%===========================================
+\section{As Quatro Extrações}
+
+\begin{frame}
+    \centering
+    \huge As Quatro Extrações
+\end{frame}
+
+\begin{frame}{Visão Geral: o Que Mudou e o Que Ficou Igual}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3.5pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllllll@{}}
+        \toprule
+        & \multicolumn{2}{c}{Redução da taxa (decimação)} & Taxa & & & \\
+        \cmidrule(lr){2-3}
+        Extração & IARA & UniqueShip & resultante & Janela de análise & Saída & Normalização \\
+        \midrule
+        \tabin{tab_parametros}
+        \bottomrule
+    \end{tabular}}\\[8pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item Em LOFAR, MEL e DEMON, \textbf{só o fator de decimação mudou}: ele foi escolhido para que a taxa resultante seja a mesma do IARA. Daí em diante, a conta é feita pela \textbf{própria função do IARA}, com os mesmos parâmetros.
+            \item Na HHT há uma \textbf{segunda diferença}: só o meio de cada passagem (\nHhtSegS\ s) foi processado (slide da HHT).
+            \item Com a mesma taxa resultante, a grade de frequência e a de tempo ficam idênticas às do IARA.
+            \item Como as taxas de partida são diferentes, o fator também é, em todas as extrações: 3 contra 2 (LOFAR, MEL), \nDemonDecIara\ contra \nDemonDecUs\ (DEMON), \nHhtDecIara\ contra \nHhtDecUs\ (HHT).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Como Funciona a Decimação}
+    \centering
+    \includegraphics[width=\textwidth]{decimacao.pdf}\\[-2pt]
+    {\tiny\raggedright Exemplo: \nDecFs\ kHz $\to$ \nDecFsNova\ kHz (por 2, como no LOFAR e no MEL da UniqueShip); a \nDecFsNova\ kHz, só se representa até \nDecNyq\ kHz. Painel 3: função de decimação do próprio IARA.\par}
+    \vspace{0.05cm}
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Como é feito}
+                \tiny
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item As amostras \textbf{não} são tiradas ao acaso: fica uma a cada $q$, sempre no mesmo passo, e o espaçamento continua regular (painel 1).
+                    \item Sem filtro, o tom de \nDecAlto\ kHz não some: \textbf{reaparece como um falso tom de \nDecFalso\ kHz} (\nDecFsNova\ $-$ \nDecAlto), que não existia (painel 2).
+                    \item Por isso, \textbf{primeiro} um filtro passa-baixa remove o que fica acima do novo limite e \textbf{depois} a taxa é reduzida (painel 3).
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small No código}
+                \tiny
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{LOFAR e MEL}: filtro Chebyshev I de ordem 8, nos dois sentidos (sem atraso), corte em \nDecCorte\ kHz nas duas bases; depois, reamostragem pela FFT.
+                    \item \textbf{DEMON e HHT}: filtro FIR e uma amostra a cada $q$ (\texttt{scipy.signal.decimate}); no DEMON, em dois estágios.
+                    \item A faixa de \nDecCorte\ a \nDecNyq\ kHz já sai atenuada: é onde se concentra a diferença do MEL na validação.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{As Quatro Extrações da Mesma Passagem}
+    \centering
+    \includegraphics[width=\textwidth]{passagem_4extracoes.pdf}\\[-2pt]
+    {\tiny\raggedright Passagem de um navio \nExClasse\ (\nExNavio, \nExComp\ m), \nExDurMin\ min, a \nExDist\ m do hidrofone no ponto mais próximo. LOFAR e MEL sem normalização; LOFAR mostrado até 2 kHz.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{LOFAR e MEL}: linhas de frequência ao longo de toda a passagem; perto de 300 s, quando o navio está mais próximo, aparecem franjas em ``V'' e o nível sobe em todas as frequências.
+            \item \textbf{DEMON}: as linhas de modulação (rotação do eixo e das pás) aparecem quando o navio está perto.
+            \item \textbf{HHT modificada}: só as \nNJan\ janelas centrais da passagem foram extraídas (próximos slides).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{LOFAR}
+    \scriptsize
+    \centering
+    \begin{tikzpicture}[node distance=0.25cm]
+        \node[etapaus] (a) {áudio\\\nFsUs\ kHz};
+        \node[etapa, right=of a] (d) {decimação $\div$2\\$\to$ \nFsLofar\ kHz};
+        \node[etapa, right=of d] (f) {FFT de \nNFft\ pts\\(Hanning, sem\\sobreposição)};
+        \node[etapa, right=of f] (l) {20 log$_{10}$\\(dB)};
+        \node[etapa, right=of l] (t) {menos a TPSW\\(fundo estimado)};
+        \node[etapa, right=of t] (i) {média de 4 quadros\\(\nIntegS\ s)};
+        \node[etapa, right=of i] (n) {NORM\_L2\\por quadro};
+        \draw[seta] (a) -- (d); \draw[seta] (d) -- (f); \draw[seta] (f) -- (l); \draw[seta] (l) -- (t); \draw[seta] (t) -- (i); \draw[seta] (i) -- (n);
+    \end{tikzpicture}\\[6pt]
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Como é calculado}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item No IARA, a decimação é por 3 (48 $\to$ 16 kHz); na UniqueShip, por 2 (32 $\to$ 16 kHz).
+                    \item A TPSW estima o ruído de fundo de cada quadro, que é subtraído; o que fica abaixo de $-$0,2 dB vira zero. Restam as \textbf{linhas} do espectro.
+                    \item Saída: 1.024 faixas de \nDfLofar\ Hz (até 8 kHz), um espectro a cada \nIntegS\ s.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Como entra nos modelos}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Salvo \textbf{sem normalização} (float16, erro $<$ 0,02 dB); a NORM\_L2 é aplicada por quadro na leitura, como no IARA.
+                    \item Janela de 5,12 s = média de 10 quadros de \nIntegS\ s.
+                    \item Usadas as \nNJan\ janelas centrais de cada passagem.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{MEL}
+    \scriptsize
+    \centering
+    \begin{tikzpicture}[node distance=0.25cm]
+        \node[etapaus] (a) {áudio\\\nFsUs\ kHz};
+        \node[etapa, right=of a] (d) {decimação $\div$2\\$\to$ \nFsLofar\ kHz};
+        \node[etapa, right=of d] (s) {sinal normalizado\\(min-max)};
+        \node[etapa, right=of s] (f) {FFT de \nNFft\ pts\\+ \nNMels\ filtros mel};
+        \node[etapa, right=of f] (l) {potência em dB\\(ref. = máximo)};
+        \node[etapa, right=of l] (i) {média de 4 quadros\\(\nIntegS\ s)};
+        \node[etapa, right=of i] (n) {NORM\_L2\\por quadro};
+        \draw[seta] (a) -- (d); \draw[seta] (d) -- (s); \draw[seta] (s) -- (f); \draw[seta] (f) -- (l); \draw[seta] (l) -- (i); \draw[seta] (i) -- (n);
+    \end{tikzpicture}\\[6pt]
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Como é calculado}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Mesma decimação do LOFAR (por 3 no IARA, por 2 na UniqueShip), até 16 kHz.
+                    \item Espectrograma mel do \texttt{librosa}: FFT de \nNFft\ pontos (Hanning, sem sobreposição), \nNMels\ bandas de 0 a 8 kHz; mais resolução nas frequências baixas.
+                    \item Sem a TPSW: o MEL guarda o \textbf{nível de banda larga}, não só as linhas.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Por que dá para processar em blocos}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item A referência do dB (o máximo) e a escala do sinal só somam uma constante em dB por bloco.
+                    \item A NORM\_L2 começa por um min-max de cada quadro, que apaga essa constante.
+                    \item Por isso o resultado normalizado não depende de onde o bloco foi cortado.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{DEMON}
+    \scriptsize
+    \centering
+    \begin{tikzpicture}[node distance=0.25cm]
+        \node[etapaus] (a) {áudio\\\nFsUs\ kHz};
+        \node[etapa, right=of a] (f) {passa-banda\\\nDemonBanda\ kHz\\(Chebyshev II)};
+        \node[etapa, right=of f] (e) {envelope\\$|x|$};
+        \node[etapaus, right=of e] (d) {decimação\\\nDemonDecUs\\$\to$ \nDemonFsFinal\ Hz};
+        \node[etapa, right=of d] (n) {menos a média,\\$\div$ pico};
+        \node[etapa, right=of n] (s) {STFT de \nDemonNfft\ pts\\(Hann, 50\%)};
+        \node[etapa, right=of s] (c) {descarta \nDemonDc\\faixas perto de 0};
+        \draw[seta] (a) -- (f); \draw[seta] (f) -- (e); \draw[seta] (e) -- (d); \draw[seta] (d) -- (n); \draw[seta] (n) -- (s); \draw[seta] (s) -- (c);
+    \end{tikzpicture}\\[6pt]
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Como é calculado}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item A banda de \nDemonBanda\ kHz isola o ruído de cavitação do hélice; o envelope mostra \textbf{como ele é modulado} pela rotação do eixo e das pás.
+                    \item O envelope é reduzido a \nDemonFsFinal\ Hz em dois estágios: \nDemonDecIara\ no IARA, \nDemonDecUs\ na UniqueShip (em laranja: a etapa que muda).
+                    \item Saída: \nDemonNf\ frequências de modulação (\nDemonFmin\ a 25 Hz), janelas de \nDemonJanS\ s a cada \nDemonPassoS\ s.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Atenção: a normalização é pelo pico}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item O envelope da passagem inteira é dividido pelo seu \textbf{maior valor}.
+                    \item Diferente do LOFAR e do MEL, não há normalização por janela: o \textbf{nível} do DEMON varia de passagem para passagem.
+                    \item Isso explica a única diferença encontrada na validação (seção 3).
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{HHT Modificada}
+    \scriptsize
+    \centering
+    \begin{tikzpicture}[node distance=0.25cm]
+        \node[etapaus] (a) {\nHhtSeg\ trechos\\do meio (\nHhtSegS\ s)};
+        \node[etapa, right=of a] (d) {decimação $\div$\nHhtDecUs\\$\to$ \nHhtFs\ kHz};
+        \node[etapaus, right=of d] (z) {z-normalização\\(no bloco)};
+        \node[etapa, right=of z] (j) {janelas de 2,56 s\\a cada 5,12 s};
+        \node[etapa, right=of j] (e) {EMD\\$\to$ modos (IMFs)};
+        \node[etapa, right=of e] (h) {Hilbert: amplitude\\e freq. instantâneas};
+        \node[etapa, right=of h] (m) {soma da amplitude\\em \nHhtBins\ faixas};
+        \draw[seta] (a) -- (d); \draw[seta] (d) -- (z); \draw[seta] (z) -- (j); \draw[seta] (j) -- (e); \draw[seta] (e) -- (h); \draw[seta] (h) -- (m);
+    \end{tikzpicture}\\[6pt]
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Como é calculado}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Porte em Python do código de Sarno Filho et al. (2025), variante \textbf{EMD} (não a VMD).
+                    \item Cada janela é decomposta em modos; para cada modo, a amplitude e a frequência instantâneas; a amplitude é somada em \nHhtBins\ faixas de 1 a \nHhtFmax\ Hz e dividida pelo máximo da janela.
+                    \item Decimação por \nHhtDecIara\ no IARA e por \nHhtDecUs\ na UniqueShip, ambas até \nHhtFs\ kHz.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small A segunda diferença: só o meio da passagem}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Nos modelos da UniqueShip, cada passagem entra com as \textbf{\nNJan\ janelas centrais} de 5,12 s (\nNJanTotS\ s), em todas as extrações.
+                    \item LOFAR, MEL e DEMON foram extraídos da passagem inteira; as \nNJan\ janelas são escolhidas no treino.
+                    \item A EMD é lenta e as passagens chegam a \nPilDurMaxH\ h: na HHT, só o trecho usado foi processado, os \nHhtSeg\ trechos de 5 s do meio (\nHhtSegS\ s), o menor número de trechos que cobre os \nNJanTotS\ s.
+                    \item Com isso, a z-normalização é feita nesse bloco de \nHhtSegS\ s, e não na gravação inteira como no IARA (em laranja). A seção 3 testa se isso muda o resultado.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Das Extrações aos Modelos}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \scriptsize\textbf{Passagens do piloto extraídas}\\[2pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lrrl@{}}
+                \toprule
+                Extração & passagens & erros & disco \\
+                \midrule
+                \tabin{tab_extraidas}
+                \bottomrule
+            \end{tabular}\\[3pt]
+            {\tiny\raggedright De \nPilPassNd\ passagens candidatas (navios não descartados e fundo). Erros: passagens de um único trecho de 5 s (ou menos), curtas demais para a janela da extração.\par}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \begin{block}{\small Janelas que entram nos modelos}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Todas as extrações são alinhadas em \textbf{janelas de 5,12 s}: LOFAR e MEL pela média de 10 quadros; DEMON e HHT já saem nesse passo.
+                    \item De cada passagem, as \textbf{\nNJan\ janelas centrais} (perto do meio da passagem); a classe da passagem é o voto das janelas.
+                    \item Os modelos usam as \nNUsadas\ passagens que têm as \textbf{quatro} extrações.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 3 - VALIDAÇÃO
+%===========================================
+\section{Validação contra o IARA}
+
+\begin{frame}
+    \centering
+    \huge Validação contra o IARA
+\end{frame}
+
+\begin{frame}{Como Foi Validado}
+    \footnotesize
+    \centering
+    \begin{tikzpicture}[node distance=0.35cm and 0.5cm]
+        \node[etapa, text width=2.4cm] (w) {gravação A-0001\\do IARA (48 kHz,\\\nValidDurA\ min)};
+        \node[etapa, right=1.2cm of w, yshift=0.75cm, text width=3.6cm] (i) {\textbf{caminho IARA}: arquivo salvo\\(conferido: recalcular dá o mesmo)};
+        \node[etapaus, right=1.2cm of w, yshift=-0.75cm, text width=3.6cm] (u) {\textbf{caminho UniqueShip}: reamostrado\\a 32 kHz + código da UniqueShip};
+        \node[etapa, right=1.2cm of i, yshift=-0.75cm, text width=2.6cm] (c) {comparação janela\\a janela};
+        \draw[seta] (w) -- (i); \draw[seta] (w) -- (u); \draw[seta] (i) -- (c); \draw[seta] (u) -- (c);
+    \end{tikzpicture}\\[8pt]
+    \raggedright
+    \begin{block}{\small Medidas}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Correlação ponto a ponto}: entre todas as células (janela $\times$ frequência) dos dois caminhos.
+            \item \textbf{Correlação do espectro médio}: entre as médias no tempo; mede se a \emph{forma} do espectro é a mesma.
+            \item \textbf{Diferença}: diferença absoluta média entre os caminhos, em \% do desvio-padrão da própria extração no IARA. Permite comparar extrações com unidades diferentes.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Resultado: as Quatro Extrações}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3.5pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllrrrr@{}}
+        \toprule
+        Extração & Caminho IARA & Caminho UniqueShip & janelas & corr. ponto a ponto & corr. espectro médio & diferença \\
+        \midrule
+        \tabin{tab_validacao}
+        \bottomrule
+    \end{tabular}}\\[8pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item Nas quatro extrações, os dois caminhos dão praticamente o mesmo resultado: correlação ponto a ponto $\geq$ \nValidCorrMin\ e do espectro médio $\geq$ \nValidCorrMedioMin.
+            \item O \textbf{LOFAR} é o mais fiel (diferença de \nDifLofar\%). \textbf{MEL} e \textbf{HHT} ficam entre \nDifMel\% e \nDifHht\%.
+            \item O \textbf{DEMON} tem a maior diferença (\nDifDemon\%), mas a forma do espectro é mantida (\nCorrMedDemon): a diferença é de \emph{escala} (slide ``DEMON: um Fator de Escala'').
+            \item Limite: uma gravação.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{LOFAR e MEL}
+    \centering
+    \scriptsize\textbf{LOFAR} (correlação \nCorrLofar; diferença \nDifLofar\%)\\
+    \includegraphics[width=0.86\textwidth]{valid_lofar.pdf}\\[-1pt]
+    \textbf{MEL} (correlação \nCorrMel; diferença \nDifMel\%)\\
+    \includegraphics[width=0.86\textwidth]{valid_mel.pdf}\\[-2pt]
+    \raggedright\tiny Esquerda e centro: a gravação pelos dois caminhos, na mesma escala de cores. Direita: espectro médio. As imagens são indistinguíveis a olho. No MEL, a diferença se concentra nas bandas mais altas (perto de 8 kHz), onde atua o filtro de decimação, que é diferente nos dois caminhos.
+\end{frame}
+
+\begin{frame}{DEMON}
+    \centering
+    \scriptsize\textbf{DEMON} (correlação \nCorrDemon; espectro médio \nCorrMedDemon; diferença \nDifDemon\%)\\
+    \includegraphics[width=0.9\textwidth]{valid_demon.pdf}\\[-2pt]
+    \raggedright\tiny Esquerda e centro: a gravação pelos dois caminhos, na mesma escala de cores. Direita: espectro médio de modulação.\\[4pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item As linhas de modulação aparecem nas mesmas frequências e nos mesmos instantes nos dois caminhos.
+            \item A curva laranja (UniqueShip) fica \textbf{sempre um pouco acima} da azul (IARA), em todas as frequências: é um deslocamento de nível, não de forma.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{DEMON: um Fator de Escala}
+    \centering
+    \includegraphics[width=0.72\textwidth]{demon_escala.pdf}\\[-2pt]
+    \raggedright
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que é a diferença}
+                \tiny
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item No caminho da UniqueShip o DEMON sai \nDemonFator\% mais alto.
+                    \item Corrigido só esse fator, a diferença cai de \nDemonDifTotal\% para \nDemonDifEscala\% (nível do MEL), e o desvio que sobra por frequência é de \nDemonViesEscala\%.
+                    \item Causa: o envelope é dividido pelo \textbf{pico}, e o pico muda um pouco com o filtro de decimação (\nDemonDecIara\ contra \nDemonDecUs).
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small É um problema?}
+                \tiny
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{Dentro da UniqueShip, não}: todas as passagens passam pelo mesmo caminho.
+                    \item \textbf{Entre as bases, pouco}: o nível do DEMON já varia muito de gravação para gravação (coeficiente de variação de \nDemonCvIara\% no IARA e \nDemonCvUs\% na UniqueShip).
+                    \item Ressalva: o deslocamento (\nDemonVies\% do desvio-padrão) tem o tamanho da diferença média SMALL $\times$ LARGE no IARA (\nDemonSmallLarge\%). Normalizar cada janela eliminaria o fator.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{HHT Modificada}
+    \centering
+    \scriptsize\textbf{Gravação inteira}, só a taxa muda (correlação \nCorrHht; diferença \nDifHht\%)\\
+    \includegraphics[width=0.86\textwidth]{valid_hht.pdf}\\[-2pt]
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{hht_recorte.pdf}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+            \begin{block}{\small O recorte de \nHhtSegS\ s muda o resultado?}
+                \scriptsize
+                Comparadas as \nNJan\ janelas do meio da gravação: no IARA, z-normalização na gravação inteira; na UniqueShip, só no bloco de \nHhtSegS\ s. Correlação \nCorrHhtRec\ e diferença de \nDifHhtRec\%: \textbf{o recorte não altera} a HHT.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 4 - CONCLUSÕES
+%===========================================
+\section{Conclusões}
+
+\begin{frame}{Conclusões e Próximos Passos}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que foi verificado}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item As quatro extrações da UniqueShip usam o código do IARA; só o fator de decimação foi adaptado, para chegar à mesma taxa.
+                    \item Na mesma gravação, os dois caminhos dão o mesmo resultado (correlação $\geq$ \nValidCorrMin).
+                    \item Diferenças entre as bases \textbf{não vêm da extração}: vêm do som (local, hidrofone, distância dos navios).
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que fica em aberto}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{DEMON}: normalizar cada janela, para eliminar o fator de escala de \nDemonFator\% entre as bases.
+                    \item \textbf{Validação com mais gravações}: hoje é uma só (A-0001); repetir com gravações de outras classes e campanhas.
+                    \item \textbf{HHT da passagem inteira}: hoje só \nHhtSegS\ s por passagem.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Referências}
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{6pt}
+        \item[] Hashemi, C., Stout, T., Hoogs, A. \& Parham, J. (2026). UniqueShip: Mitigating Data Leakage in Acoustic Ship Classification Benchmark Datasets. \textit{OCEANS 2026}. arXiv:2609.13659. Dados: \url{https://uniqueshipdata.org}.
+        \item[] Sarno Filho, E. P., Santos, A. D., Simas Filho, E. F., Fernandes, A. C. L., de Seixas, J. M. \& de Moura, N. N. (2025). Hilbert--Huang Transform With Intelligent Noise Reduction for Passive SONAR Signal Processing. \textit{IEEE Journal of Oceanic Engineering}, 50(2), 1387--1402. doi: 10.1109/JOE.2024.3519737.
+        \item[] Silva, F. O. B. da, Fernandes, J. C. V., Soares Filho, W., Souza Filho, J. B. O. e, Spengler, A. \& Moura Júnior, N. N. (2025). IARA: An Underwater Acoustic Database. \textit{IEEE Access}, 13. doi: 10.1109/ACCESS.2025.3585467.
+    \end{itemize}
+\end{frame}
+
+\end{document}

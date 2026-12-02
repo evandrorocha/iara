@@ -1,0 +1,6 @@
+extracao,janelas_iara,janelas_us,janelas_comparadas,recalc_dif_max,corr_pp,corr_medio,dif_rel,caminho_iara,caminho_us
+LOFAR,551,551,551,0.0,0.9996669393856189,0.9990519375912342,0.007289461659646536,"48 kHz, decimação 3","32 kHz, decimação 2"
+MEL,551,551,551,0.0,0.9935075607630197,0.9937923376396809,0.05065278350046685,"48 kHz, decimação 3","32 kHz, decimação 2"
+DEMON,55,55,55,2.697495005143935e-16,0.9839012311255535,0.9973448526444438,0.18237250220750553,"48 kHz, decimação 80 × 12","32 kHz, decimação 80 × 8"
+HHT mod. (gravação inteira),55,55,55,0.0,0.9859758144647784,0.9998489096038256,0.07270299643278122,"48 kHz, decimação 24","32 kHz, decimação 16"
+HHT mod. (recorte de 105 s),20,20,20,,0.9923700704814364,0.9998481947799422,0.05310066044330597,"gravação inteira, z-norm global","105 s centrais, z-norm no bloco"

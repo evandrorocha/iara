@@ -1,0 +1,20 @@
+% Slide retirado de presentation/20261201-uniqueship-resumo (01/12/2026) para a futura apresentação sobre extração.
+% Dados: scratch/apres_uniqueship_resumo/validar_extracoes.py e validar_demon_detalhe.py -> reports/uniqueship/validacao_*.csv;
+% tabela tab_valid_extracoes.tex, figura valid_extracoes.pdf e macros \nValid* gerados por scratch/apres_uniqueship_resumo/figuras.py.
+\begin{frame}{Validação: as Extrações da UniqueShip São as do IARA?}
+    \tiny
+    \textbf{Por que testar:} IARA a 48 kHz, UniqueShip a 32 kHz. Todas as extrações reduzem a taxa antes de calcular, e o fator de decimação mudou para chegar à mesma grade do IARA. Se o resultado mudasse, diferenças entre as bases poderiam ser da extração, e não do som.\\[1pt]
+    \textbf{Como foi testado:} a gravação A-0001 do IARA (\nValidDurA\ min) pelos dois caminhos: o arquivo salvo do IARA (reproduzido ao recalcular) e o mesmo áudio reamostrado a 32 kHz, processado pelo código que extraiu a UniqueShip.\\[2pt]
+    \centering
+    \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
+    \begin{tabular}{@{}lllrrrr@{}}
+        \toprule
+        Extração & Caminho IARA & Caminho UniqueShip & janelas & corr. pontos & corr. médio & dif.$^1$ \\
+        \midrule
+        \tabin{tab_valid_extracoes}
+        \bottomrule
+    \end{tabular}\\[1pt]
+    \includegraphics[width=0.78\textwidth]{figuras/valid_extracoes.pdf}\\[-2pt]
+    \raggedright $^1$ Diferença absoluta média, em \% do desvio-padrão da extração no IARA. corr. pontos: todas as células janela $\times$ frequência; corr. médio: espectro médio (figura). HHT: no IARA usa a gravação inteira; na UniqueShip, 105 s do meio da passagem, normalizados nesse bloco (última linha).\\[1pt]
+    \textbf{Leitura:} nas quatro extrações as curvas se sobrepõem (correlação $\geq$ \nValidCorrMin\ por célula e $\geq$ \nValidCorrMedioMin\ no espectro médio). A maior diferença é a do DEMON (\nValidDifMax\% do desvio-padrão), sem mudar a forma do espectro. Limite: uma gravação.
+\end{frame}

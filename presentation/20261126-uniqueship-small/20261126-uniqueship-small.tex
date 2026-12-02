@@ -1,0 +1,878 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{colortbl}
+
+% logos em presentation/imgs; figuras desta apresentação em ./figuras
+\graphicspath{{../}{figuras/}}
+
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{frametitle}[default][center]
+
+\mode<presentation>{
+\usetheme{Dresden}
+\usecolortheme{seagull}
+}
+
+\setbeamertemplate{headline}{}
+
+\definecolor{peeblue}{RGB}{1,123,165}
+\definecolor{darkblue}{RGB}{0,65,115}
+\definecolor{greenwin}{RGB}{0,130,50}
+
+\setbeamercolor*{palette primary}{fg=black,bg=peeblue!80}
+\setbeamercolor*{palette secondary}{fg=black,bg=peeblue!80!gray!80}
+\setbeamercolor*{palette tertiary}{fg=black,bg=peeblue!100}
+\setbeamercolor*{palette quaternary}{fg=black,bg=peeblue!110}
+
+\usebackgroundtemplate
+{%
+    \begin{picture}(210,40)(-5,2)
+    \includegraphics[width=0.07\paperwidth,keepaspectratio]{imgs/pee-logo-short.png}
+    \end{picture}%
+}
+
+\title{Reconhecimento Acústico de Alvos Submarinos no Dataset IARA}
+\subtitle{A Classe SMALL na UniqueShip: Existe Uma Pista Positiva?}
+\author{Evandro Rocha}
+\date{Novembro de 2026}
+
+\institute
+{
+  Universidade Federal do Rio de Janeiro\\
+  UFRJ / COPPE / PEE
+}
+
+\newcommand{\cahi}[1]{\cellcolor{green!30}\textbf{#1}}
+\newcommand{\calo}[1]{\cellcolor{red!20}#1}
+\newcommand{\camd}[1]{\cellcolor{yellow!35}#1}
+\input{figuras/equiv_lofar_nums.tex}
+
+\begin{document}
+
+%===========================================
+% CAPA
+%===========================================
+{
+\usebackgroundtemplate{
+    \begin{picture}(210,55)(-5,0)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/pee-logo.png}
+    \end{picture}%
+    \begin{picture}(210,55)(-28,2)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/coppe-logo.pdf}
+    \end{picture}
+}
+\begin{frame}
+  \bigskip\bigskip\bigskip\bigskip
+  \titlepage
+\end{frame}
+}
+
+%===========================================
+% AGENDA
+%===========================================
+\begin{frame}{Agenda da Apresentação}
+  \footnotesize
+  \setbeamercolor{block title}{bg=darkblue,fg=white}
+  \setbeamercolor{block body}{bg=peeblue!8,fg=black}
+  \setbeamertemplate{section in toc}{%
+    \vspace{0.14cm}%
+    \leavevmode%
+    \tikz[baseline=-0.65ex]\node[circle,fill=peeblue,text=white,inner sep=0pt,font=\tiny\bfseries,minimum size=1.35em]{\inserttocsectionnumber};%
+    \hspace{0.35em}%
+    \inserttocsection\par%
+  }
+  \begin{columns}[t]
+      \begin{column}{0.48\textwidth}
+          \begin{block}{\small\textbf{I. A Base e os Modelos}}
+              \tableofcontents[sections={1-2}]
+          \end{block}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+          \begin{block}{\small\textbf{II. Procurando a Pista do SMALL}}
+              \tableofcontents[sections={3-7}]
+          \end{block}
+      \end{column}
+  \end{columns}
+\end{frame}
+
+%===========================================
+% RESUMO
+%===========================================
+\begin{frame}{Resumo}
+    \footnotesize
+    \vspace{-0.25cm}
+    \begin{block}{\small Pergunta: com muito mais barcos pequenos que o IARA, aparece uma pista \emph{positiva} do SMALL?}
+        \scriptsize
+        \begin{enumerate}
+            \setlength{\itemsep}{0pt}
+            \item \textbf{A UniqueShip tem 669 navios SMALL} (IARA: 87), com o LOFAR extraído exatamente como no IARA (correlação 0,9997 numa gravação do IARA).
+            \item \textbf{Dentro da UniqueShip, o SMALL é fácil:} a MLP acerta 83--85\% em navios nunca vistos (IARA: 49\%). Metade da diferença é a corcova, rara lá; a outra, o MEDIUM, que lá quase não existe.
+            \item \textbf{O modelo reconhece o SMALL como ``barco audível sem a assinatura de navio grande''}: sem a corcova de 31--86 Hz (contra o LARGE) e com linhas de hélice e banda larga acima do fundo (contra o BACKGROUND).
+            \item \textbf{Nenhuma representação mostrou pista própria do SMALL:} LOFAR, DEMON (até 250 Hz), espectro até 16 kHz, BEATs, HHT e MEL. SMALL $\times$ MEDIUM fica perto do acaso em todas.
+            \item \textbf{Com o fundo do piloto, SMALL $\times$ fundo não vale fora do período do treino} (LOFAR: AUC 0,97 $\to$ 0,55). \textbf{Com fundo de todos os anos no treino, passa a valer} num ano nunca visto, com SMALL e fundo desse ano: MEL 0,92--0,99; LOFAR 0,80--0,93. Retreinados com ele: SP +9 a +16, SMALL $-$3 a $-$8.
+            \item \textbf{Nada transfere entre UniqueShip e IARA}, e no IARA as fusões com HHT e DEMON não superam o LOFAR.
+            \item \textbf{Leitura:} o limite do ``há um barco'' era a falta de variedade de fundo, não a falta de pista do SMALL. A pista continua sendo de presença de barco, não de tamanho.
+        \end{enumerate}
+    \end{block}
+\end{frame}
+
+%===========================================
+% SEÇÃO 1 - UNIQUESHIP
+%===========================================
+\section{A Base UniqueShip}
+
+\begin{frame}
+    \centering
+    \huge A Base UniqueShip
+\end{frame}
+
+\begin{frame}{UniqueShip: o Piloto}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \begin{block}{\small Origem}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Ocean Networks Canada, Estreito da Geórgia: 4.218 navios, trechos de 5 s a 32 kHz, comprimento pelo AIS.
+                    \item \textbf{Piloto: 22 zips} (todos os que têm MEDIUM, mais 2 de fundo).
+                    \item \textbf{Passagem} = trechos consecutivos do mesmo navio e hidrofone (equivale a uma gravação do IARA).
+                    \item Classes pelos limiares do IARA: SMALL $<$ 50 m, MEDIUM 50--100 m, LARGE $\geq$ 100 m.
+                    \item Fundo do piloto: 85 dias, em 2 blocos (dez--fev 2016-17 e jun--out 2023).
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \centering
+            \scriptsize
+            \textbf{Piloto $\times$ IARA}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lrrrrr@{}}
+                \toprule
+                & \multicolumn{3}{c}{UniqueShip (piloto)} & \multicolumn{2}{c}{IARA} \\
+                \cmidrule(lr){2-4}\cmidrule(lr){5-6}
+                Classe & navios & passagens & horas & navios & horas \\
+                \midrule
+                SMALL & \cahi{669} & 3.595 & 366,4 & 87 & 36,9 \\
+                MEDIUM & 68 & 222 & 32,3 & 82 & 29,9 \\
+                LARGE & 1.676 & 4.149 & 266,2 & 417 & 44,2 \\
+                BACKGROUND & -- & 142 & 104,3 & -- & 10,9 \\
+                \bottomrule
+            \end{tabular}\\[5pt]
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item SMALL é sobretudo \textbf{rebocador} (1.902 passagens), pesca, recreio, vela e prático.
+                \item \textbf{LOFAR com os parâmetros do IARA} (32 kHz, decimação 2 $\to$ 16 kHz), validado no próximo slide.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Validação: o LOFAR da UniqueShip É o do IARA?}
+    \scriptsize
+    \textbf{Por que testar:} o IARA é gravado a 48 kHz (decimação 3) e a UniqueShip a 32 kHz (decimação 2); os filtros até 16 kHz são diferentes. Se o LOFAR mudasse, diferenças entre as bases poderiam ser da extração, e não do som.\\[3pt]
+    \begin{columns}[T]
+        \begin{column}{0.42\textwidth}
+            \begin{block}{\small Como testamos}
+                \scriptsize
+                \begin{enumerate}
+                    \setlength{\itemsep}{0pt}
+                    \item Gravação A-0001 do IARA (\eqDur\ min): LOFAR do pipeline (referência).
+                    \item O mesmo áudio a 32 kHz, pelo código que extraiu a UniqueShip.
+                    \item Comparação célula a célula (\eqQuadros\ quadros de 0,512 s $\times$ 1.024 frequências).
+                \end{enumerate}
+            \end{block}
+        \end{column}
+        \begin{column}{0.56\textwidth}
+            \centering
+            \tiny\setlength{\tabcolsep}{4pt}
+            \csname @@input\endcsname figuras/tab_equiv_lofar.tex
+        \end{column}
+    \end{columns}
+    \centering
+    \includegraphics[width=0.76\textwidth]{figuras/equiv_lofar.pdf}\\
+    \raggedright\scriptsize
+    \textbf{Leitura:} as curvas se sobrepõem; a diferença (\eqDifMedia\ dB em média) só cresce perto de 8 kHz, onde os filtros diferem. A \textbf{correlação \eqCorr} é a de Pearson entre todas as células (1 = idênticas). Limite: uma gravação.
+\end{frame}
+
+%===========================================
+% SEÇÃO 2 - MODELOS
+%===========================================
+\section{Os Modelos Dentro da UniqueShip}
+
+\begin{frame}
+    \centering
+    \huge Os Modelos Dentro da UniqueShip
+\end{frame}
+
+\begin{frame}{Treino e Teste na UniqueShip (LOFAR, 5x2cv)}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}llrrrrr@{}}
+        \toprule
+        Split & Modelo & SP & SMALL & MEDIUM & LARGE & BACKGROUND \\
+        \midrule
+        por navio & MLP & \textbf{54,4} & 82,9 & \calo{7,7} & 83,0 & 93,2 \\
+        & BiGRU & 37,1 & 88,7 & \calo{2,4} & 82,4 & 82,9 \\
+        & SVM & 25,1 & 81,4 & \calo{2,8} & 82,8 & 85,8 \\
+        \midrule
+        por passagem (controle) & MLP & 74,0 & 86,5 & 35,1 & 92,6 & 92,9 \\
+        \midrule
+        IARA, por navio (referência) & MLP & 56,4 & 49,8 & 35,7 & 67,9 & 81,3 \\
+        \bottomrule
+    \end{tabular}\\[8pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item \textbf{Com navios nunca vistos, SMALL, LARGE e fundo ficam acima de 80\%}; o SP cai por causa do MEDIUM, que vira SMALL em 80--97\% dos casos.
+        \item \textbf{SMALL na UniqueShip: 83\%; no IARA: 50\%.} A UniqueShip tem 669 navios SMALL contra 87 do IARA.
+        \item \textbf{Split por passagem infla o MEDIUM} (8\% $\to$ 35\%): o modelo reconhece o navio, não a classe, como no IARA.
+        \item A pergunta deixa de ser ``o modelo acerta o SMALL?'' e passa a ser \textbf{``o que ele usa para acertar?''}.
+    \end{itemize}
+\end{frame}
+
+%===========================================
+% SEÇÃO 3 - COMO O MODELO RECONHECE O SMALL
+%===========================================
+\section{Como o Modelo Reconhece o SMALL}
+
+\begin{frame}
+    \centering
+    \huge Como o Modelo Reconhece o SMALL
+\end{frame}
+
+\begin{frame}{O Espectro que o Modelo Vê}
+    \footnotesize
+    \centering
+    \includegraphics[width=0.74\textwidth]{espectro_classes.pdf}\\[-2pt]
+    \tiny Média do LOFAR NORM\_L2 por navio (fundo: por dia). Faixa cinza: 31--86 Hz.\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{1pt}
+        \item \textbf{SMALL $\times$ LARGE:} a maior diferença é a \textbf{falta da corcova} de 31--86 Hz (d de Cohen $-$1,96).
+        \item \textbf{SMALL $\times$ BACKGROUND:} o SMALL tem mais energia em 86--200 Hz e em banda larga acima de 500 Hz (d até 1,29), e menos abaixo de 31 Hz.
+        \item \textbf{SMALL $\times$ MEDIUM:} nenhuma faixa passa de $|d| = 0{,}65$: na forma do espectro, são iguais.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Há Pista Positiva Além da Falta de Corcova?}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \scriptsize\textbf{LOFAR médio da passagem, regressão logística, CV por navio}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lr@{}}
+                \toprule
+                SMALL contra & AUC \\
+                \midrule
+                LARGE com corcova & 0,97 \\
+                LARGE \textbf{sem} corcova (157 navios) & \calo{0,59} \\
+                MEDIUM & \calo{0,54} \\
+                \bottomrule
+            \end{tabular}\\[6pt]
+            \scriptsize\textbf{DEMON (5 bandas, até 250 Hz)}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lr@{}}
+                \toprule
+                SMALL contra & melhor AUC \\
+                \midrule
+                BACKGROUND & 0,96 \\
+                LARGE sem corcova (peso por navio) & 0,78--0,81 \\
+                MEDIUM & \calo{0,55--0,59} \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{2pt}
+                \item \textbf{Sem a corcova, o LOFAR quase não separa} o SMALL do LARGE (0,59). A melhor banda sozinha (1--2 kHz, 0,78) é fraca e diluída.
+                \item \textbf{O DEMON separa o fundo} (0,96): diz que \emph{há um barco}, não que ele é pequeno.
+                \item Contra o LARGE sem corcova, o DEMON separa porque o SMALL tem \textbf{linhas mais fracas e menos persistentes} (AUC dos descritores 0,27--0,42): de novo uma ausência.
+                \item \textbf{Linhas acima de 25 Hz} (motor rápido): só 6--12\% das passagens SMALL. O DEMON do IARA não perde o SMALL por isso.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{O Que Faz o Modelo Acertar o SMALL}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.42\textwidth}
+            \centering
+            \scriptsize\textbf{3.593 passagens SMALL, 669 navios (MLP)}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                Desfecho & \% & navios \\
+                \midrule
+                acerto & 86,5 & 606 \\
+                $\to$ LARGE & 6,4 & 87 \\
+                $\to$ BACKGROUND & 6,3 & 133 \\
+                $\to$ MEDIUM & 0,8 & 25 \\
+                \bottomrule
+            \end{tabular}\\[6pt]
+            \scriptsize\textbf{Prever o acerto (AUC, CV por navio)}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                acerto contra & contexto & acústica \\
+                \midrule
+                $\to$ LARGE & 0,57 & \cahi{0,91} \\
+                $\to$ BACKGROUND & 0,66 & \cahi{0,86} \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.56\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{2pt}
+                \item \textbf{$\to$ LARGE: a corcova aparece na própria passagem.} Corcova mediana 0,90 nos acertos e 2,30 nos erros. No mesmo navio, a passagem chamada de LARGE tem mais corcova em 93\% dos casos (p $<$ 0,001), sem mudar distância nem velocidade, e sem navio grande por perto.
+                \item \textbf{$\to$ BACKGROUND: o barco mal aparece.} Linha DEMON 12,0 dB acima do fundo nos acertos e 5,6 dB nos erros; no mesmo navio, a passagem errada está $\sim$200 m mais longe e mais lenta. Veleiro é o mais confundido (23\%).
+                \item \textbf{O acerto é da passagem, não do navio:} navios sempre acertados, sempre errados ou mistos aparecem na proporção do acaso.
+                \item Distância, velocidade e comprimento quase não preveem o acerto (AUC 0,57--0,66).
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Síntese: Como o Modelo Vê o SMALL}
+    \centering
+    \begin{tikzpicture}[node distance=0.5cm and 0.8cm, every node/.style={font=\scriptsize}]
+        \node[draw=peeblue, fill=peeblue!10, rounded corners, text width=3.6cm, align=center, minimum height=1.1cm] (barco) {\textbf{Há um barco?}\\linhas de hélice e banda larga acima do fundo};
+        \node[draw=peeblue, fill=peeblue!10, rounded corners, text width=3.6cm, align=center, minimum height=1.1cm, right=of barco] (grande) {\textbf{Tem assinatura de navio grande?}\\corcova 31--86 Hz, linhas fortes};
+        \node[draw=greenwin, fill=green!10, rounded corners, text width=2.4cm, align=center, minimum height=1.1cm, right=of grande] (small) {\textbf{SMALL}};
+        \node[draw=gray, fill=gray!10, rounded corners, text width=2.4cm, align=center, below=of barco] (bg) {BACKGROUND};
+        \node[draw=gray, fill=gray!10, rounded corners, text width=2.4cm, align=center, below=of grande] (large) {LARGE};
+        \draw[-{Stealth}] (barco) -- node[above]{sim} (grande);
+        \draw[-{Stealth}] (grande) -- node[above]{não} (small);
+        \draw[-{Stealth}] (barco) -- node[left]{não} (bg);
+        \draw[-{Stealth}] (grande) -- node[left]{sim} (large);
+    \end{tikzpicture}\\[10pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item A parte \emph{positiva} é só ``há um barco''; o que faz ser SMALL, e não LARGE, é uma \textbf{ausência}.
+        \item O MEDIUM passa pelo mesmo caminho e cai em SMALL: \textbf{nada separa SMALL de MEDIUM}.
+        \item Os erros seguem o diagrama: SMALL com corcova $\to$ LARGE; SMALL fraco ou longe $\to$ BACKGROUND.
+    \end{itemize}
+\end{frame}
+
+%===========================================
+% SEÇÃO 4 - OUTRAS REPRESENTAÇÕES
+%===========================================
+\section{Outras Representações}
+
+\begin{frame}
+    \centering
+    \huge Outras Representações
+\end{frame}
+
+\begin{frame}{Acima de 8 kHz e BEATs}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Espectro até 16 kHz (UniqueShip)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item O SMALL tem mais agudos relativos que o LARGE sem corcova (AUC 0,82--0,85 em 1--4 kHz); acima de 8 kHz isso \textbf{continua, mas não cresce} (0,78--0,81).
+                    \item As bandas acima de 8 kHz andam junto com as de 4--8 kHz (correlação 0,97 entre 6--8 e 8--10 kHz).
+                    \item Somar 8--15 kHz ao modelo muda a AUC em \textbf{0,00 a 0,03}.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small BEATs (pré-treinado em áudio geral)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item No IARA, o BEATs congelado supera o LOFAR (SP 59,2 $\times$ 56,4; melhor em 9 de 10 folds).
+                    \item No SMALL do IARA, os dois discordam em 145 gravações, \textbf{58\% delas de 5 lanchas de prático}, com gravações nos dois lados.
+                    \item Dentro do mesmo navio, nenhuma variável física separa o que cada um acerta: \textbf{não há um tipo de SMALL que só o BEATs reconheça}.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{LOFAR, MEL e HHT na UniqueShip}
+    \footnotesize
+    \centering
+    \includegraphics[width=0.78\textwidth]{recall_entradas.pdf}\\[-2pt]
+    \tiny Mesmas 20 janelas centrais, mesmos modelos e 10 folds por navio. MEL: 256 bandas até 8 kHz, normalização igual à do IARA.\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{1pt}
+        \item \textbf{HHT modificada:} SP mais alto (MLP 59,3), mas SMALL cai para 44--47\%. A perda vem sobretudo do \textbf{grave abaixo de 31 Hz} e do SMALL confundido com o fundo (22--28\%).
+        \item \textbf{MEL:} SMALL quase como o LOFAR (77--82\%) e \textbf{menos fundo chamado de SMALL} (MLP 14--15\% contra 22\%; BiGRU 26\% contra 53\%).
+        \item \textbf{SMALL $\times$ MEDIUM fica perto do acaso em todas} (AUC 0,45--0,58).
+    \end{itemize}
+\end{frame}
+
+%===========================================
+% SEÇÃO 5 - SMALL × FUNDO
+%===========================================
+\section{SMALL $\times$ Fundo Entre Períodos}
+
+\begin{frame}
+    \centering
+    \huge SMALL $\times$ Fundo Entre Períodos
+\end{frame}
+
+\begin{frame}{A Separação do Fundo Vale Fora do Período do Treino?}
+    \footnotesize
+    \centering
+    \includegraphics[width=0.74\textwidth]{small_fundo_periodos.pdf}\\[-2pt]
+    \tiny Espectro médio da passagem, regressão logística; cada período dividido ao meio por navio/dia; 20 sorteios (barra: desvio). Fundo: 2016-17 e 2023; SMALL: 2016--19 e 2021--23.\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{1pt}
+        \item \textbf{LOFAR:} 0,95--0,97 dentro do período, \textbf{0,55 fora}. SMALL $\times$ LARGE se mantém (0,90--0,96): o problema é o fundo, que é estreito (85 dias em 2 blocos).
+        \item \textbf{MEL:} 0,80 de 2016-17 para 2023, mas 0,52 no sentido contrário. Cortado em 6 kHz: 0,67 e 0,45.
+        \item Próximo slide: o que muda com fundo de mais anos no treino.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Fundo de Mais Anos no Treino}
+    \centering
+    \includegraphics[width=0.8\textwidth]{small_fundo_ano_casado.pdf}\\[-3pt]
+    \tiny SMALL e fundo do mesmo ano no teste; esse ano fora do treino; navios SMALL de teste nunca vistos; 20 sorteios. Fundo novo: 508 passagens, 322 dias.\\[2pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item O SMALL do piloto cobre 2016--2023; \textbf{o fundo do piloto, só 2016, 2017 e 2023}.
+        \item \textbf{Com fundo de todos os anos}, a separação vale em todo ano nunca visto: LOFAR 0,80--0,93, \textbf{MEL 0,92--0,99}.
+        \item Só com fundo do piloto, o LOFAR cai em 2018--23 (2023: 0,37); em parte por aprender ``ano sem fundo no treino = SMALL'' (com SMALL de treino só desses 3 anos, 2018--22 sobe de 0,68 para 0,77).
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Retreino dos Modelos com o Fundo Novo}
+    \centering
+    \includegraphics[width=0.86\textwidth]{fundo_novo_recall.pdf}\\[-3pt]
+    \tiny Split por navio, 5x2cv; fundo novo dividido por dia. Teste: teste do piloto + metade do fundo novo, iguais nas duas condições.\\[3pt]
+    \tiny\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lrrrrrrrr@{}}
+        \toprule
+        & \multicolumn{4}{c}{split por navio} & \multicolumn{4}{c}{split por gravação (passagem)} \\
+        \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+        & SP sem & SP com & SMALL sem & SMALL com & SP sem & SP com & SMALL sem & SMALL com \\
+        \midrule
+        \csname @@input\endcsname figuras/tab_fundo_novo.tex
+        \bottomrule
+    \end{tabular}\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item \textbf{O fundo deixa de virar SMALL} (fundo novo $\to$ SMALL: 78--94\% $\to$ 9--33\%); SP +9 a +16, nos 10 folds (p = 0,002).
+        \item \textbf{Preço: SMALL cai 3--8 pontos} (vira fundo). LARGE e MEDIUM quase não mudam.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Quais SMALL Viram Fundo?}
+    \centering
+    \includegraphics[width=0.78\textwidth]{small_dist_fundo.pdf}\\[-3pt]
+    \tiny Split por navio; SMALL do teste do piloto; cada passagem conta uma vez por fold de teste.\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{1pt}
+        \item \textbf{Quanto mais longe, mais vira fundo}: com fundo novo, de 1--2\% (até 500 m) a 17--18\% (1,5--2 km).
+        \item Os que \textbf{passaram} a virar fundo com o retreino estão mais longe (mediana $\approx$ 1.190 $\times$ 1.070 m), mais lentos (7 $\times$ 8 nós), um pouco menores (17--20 $\times$ 21 m) e com menos CPA dentro da passagem (42--49\% $\times$ 61\%).
+        \item São \textbf{barcos fracos}. Mas a distância sozinha não decide: a 1,5--2 km, 72--73\% continuam SMALL.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{De Onde Vem a Separação do MEL?}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{mel_bandas.pdf}\\[-2pt]
+            \tiny Treino 2016-17, teste 2023; regressão refeita só com as faixas de cada banda.
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{2pt}
+                \item \textbf{Quase tudo vem de 4--8 kHz}, e dentro dela da borda: 7,5--8 kHz sozinha dá 0,92; 6--7,5 kHz, 0,81; 4--6 kHz, 0,45.
+                \item Nessas faixas o SMALL fica \textbf{mais baixo} que o fundo, nos dois períodos.
+                \item 7,5--8 kHz é a \textbf{borda do filtro de decimação}, e são as faixas que não batem entre UniqueShip e IARA.
+                \item \textbf{MEL até 6 kHz} (renormalizado): 0,67; o que sobra vem de \textbf{0--100 Hz}, sobretudo 0 e 12 Hz, região de ruído de fluxo.
+                \item De 100 Hz a 6 kHz, nenhuma banda passa de 0,60.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 6 - TRANSFERÊNCIA E FUSÃO
+%===========================================
+\section{Transferência e Fusão}
+
+\begin{frame}
+    \centering
+    \huge Transferência e Fusão
+\end{frame}
+
+\begin{frame}{UniqueShip $\leftrightarrow$ IARA}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \scriptsize\textbf{MLP LOFAR, split por navio}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}llrr@{}}
+                \toprule
+                Treino & Teste & SP & SMALL \\
+                \midrule
+                IARA & IARA & 56,4 & 49,8 \\
+                IARA & UniqueShip & \calo{20,1} & 56,8 \\
+                UniqueShip & UniqueShip & 54,4 & 82,9 \\
+                UniqueShip & IARA & \calo{8,1} & 34,3 \\
+                IARA + UniqueShip & IARA & 50,7 & \calo{12,1} \\
+                \bottomrule
+            \end{tabular}\\[6pt]
+            \scriptsize\textbf{Por que não transfere}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                & IARA & UniqueShip \\
+                \midrule
+                SMALL com corcova & 75\% & 34\% \\
+                grave $<$ 31 Hz do fundo (mediana) & 1,41 & 7,20 \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{2pt}
+                \item \textbf{Nos dois sentidos, a transferência quebra}, com qualquer entrada (LOFAR, HHT, MEL: SP $\leq$ 24) e também com BEATs (13,3).
+                \item No IARA, \textbf{75\% dos SMALL têm corcova}; na UniqueShip, 34\%. A regra ``sem corcova = SMALL'' aprendida lá não vale aqui.
+                \item O grave do fundo é do local: o modelo da UniqueShip aprende ``muito grave = fundo''.
+                \item \textbf{Misturar as bases piora o SMALL do IARA} (50\% $\to$ 12\% na MLP).
+                \item O que transfere é o \textbf{LARGE} (86\% UniqueShip $\to$ IARA): a corcova é igual nas duas bases.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Por Que o SMALL Acerta Mais na UniqueShip?}
+    \centering
+    \includegraphics[width=0.84\textwidth]{small_corcova_recall.pdf}\\[-3pt]
+    \tiny MLP LOFAR, split por navio, cada base com seu próprio treino. Corcova = energia em 31--86 Hz $\div$ média do espectro.\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item \textbf{Recall do SMALL: 84,7\% na UniqueShip, 48,7\% no IARA. A corcova explica cerca de metade:} com a distribuição de corcova do IARA, a UniqueShip cairia de 84,7\% para 68,1\%; o IARA com a da UniqueShip subiria de 48,7\% para 53,0\%.
+        \item Com corcova forte ($\geq$ 3), \textbf{as duas bases acertam igual} (34--35\%; o resto vira LARGE). No IARA, 28\% dos SMALL estão aí; na UniqueShip, 3\%.
+        \item \textbf{A outra metade é o MEDIUM:} no IARA, até o SMALL sem corcova acerta só 52\%, e 28--36\% vira MEDIUM. Na UniqueShip o MEDIUM quase não existe e o SMALL fica com tudo.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{A Corcova do SMALL Não É do Tipo de Barco}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \scriptsize\textbf{SMALL com corcova ($\geq$ 1,3), por tipo}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lrrrr@{}}
+                \toprule
+                & \multicolumn{2}{c}{UniqueShip} & \multicolumn{2}{c}{IARA} \\
+                \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+                Tipo & \% & navios & \% & navios \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_tipo.tex
+                \bottomrule
+            \end{tabular}\\[8pt]
+            \scriptsize\textbf{Navios com $\geq$ 3 passagens/gravações}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                & UniqueShip & IARA \\
+                \midrule
+                sempre com corcova & 6\% & 33\% \\
+                nunca & 22\% & 0\% \\
+                às vezes & \textbf{71\%} & \textbf{67\%} \\
+                variação entre navios & 38\% & 10\% \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{3pt}
+                \item \textbf{Em todo tipo, a UniqueShip tem cerca de metade da corcova do IARA.} Não há ``uma lancha com corcova'': a diferença é da base, não da mistura de tipos.
+                \item \textbf{Comprimento não importa} (Spearman $\approx$ 0 nas duas bases); distância também não (31--36\% em todas as faixas).
+                \item \textbf{Velocidade pesa pouco} (UniqueShip): lento tem mais corcova (45\% abaixo de 5 nós $\times$ 20\% a 11--15 nós).
+                \item \textbf{A corcova é da passagem, não do navio:} a maioria dos barcos ora tem, ora não tem.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{A Corcova do Fundo Segue a Estação}
+    \centering
+    \includegraphics[width=0.84\textwidth]{corcova_ano.pdf}\\[-3pt]
+    \tiny UniqueShip; fundo: piloto (2016, 2017, 2023) e fundo novo (2018--2022). Cada passagem com corcova $\geq$ 1,3.\\[3pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{0pt}
+        \item \textbf{O próprio fundo tem corcova, e ela segue a estação}: 49\% no verão (jun--ago) $\times$ 11\% no inverno (dez--fev). Parte do ``efeito ano'' é estação (fundo de 2016-17 só de inverno; de 2023, só jun--out).
+        \item O SMALL varia junto (41\% $\times$ 21\%; Spearman com o fundo: 0,76 entre meses, 0,68 entre anos); o LARGE não (85\% $\times$ 90\%).
+        \item \textbf{Isso não quer dizer que a corcova do SMALL venha do ambiente:} o nível absoluto (próximo slide) mostra que, na maior parte, ela é do próprio barco.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{De Onde Vem a Corcova do SMALL? Nível Absoluto}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \scriptsize\textbf{IARA: SMALL com $-$ sem corcova (dB, mediana)}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lrrrr@{}}
+                \toprule
+                Campanha & n com/sem & 31--86 Hz & 100--500 Hz & 1--8 kHz \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_nivel_iara.tex
+                \bottomrule
+            \end{tabular}\\[4pt]
+            \scriptsize\textbf{IARA: subida no CPA (dB, mediana)}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lrrrr@{}}
+                \toprule
+                & n & 31--86 Hz & $>$ 3 dB & 1--8 kHz \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_cpa.tex
+                \bottomrule
+            \end{tabular}\\[4pt]
+            \scriptsize\textbf{UniqueShip: 31--86 Hz em relação ao fundo do período (dB)}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lrrrr@{}}
+                \toprule
+                & fundo & SMALL com & SMALL sem & LARGE com \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_us_periodo.tex
+                \bottomrule
+            \end{tabular}\\[2pt]
+            \tiny Espectro sem normalização (Welch do áudio), dB sem calibração: comparado só dentro da campanha ou do hidrofone.
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{3pt}
+                \item \textbf{IARA: a corcova do SMALL é energia a mais em 31--86 Hz} (+9 a +14 dB); o resto do espectro muda no máximo $\pm$3 dB.
+                \item \textbf{Ela sobe no CPA do próprio barco}, como no LARGE. Navio distante não teria pico no CPA: \textbf{a corcova é do barco}.
+                \item \textbf{UniqueShip:} também é do barco no inverno de 2016-17 (+20 dB sobre o fundo) e cai com a distância do barco igual com ou sem corcova (cerca de $-$16 dB por década). \textbf{Exceção: jun--out de 2023}, quando o fundo em 31--86 Hz é mais alto e o SMALL com corcova fica perto dele.
+                \item \textbf{Leitura:} a corcova é baixa frequência irradiada pelo navio (provavelmente máquina e hélice). Define o LARGE, mas \textbf{muitos barcos pequenos também a produzem} (75\% no IARA, 34\% na UniqueShip).
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Fusão no IARA: LOFAR com HHT e DEMON}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        Sistema (MLP, split por navio, 10 folds) & SP & SMALL & MEDIUM & LARGE & BG & $\Delta$ SP & p \\
+        \midrule
+        tardia LOFAR + HHT + DEMON (probabilidades) & 56,9 & 47,3 & 33,3 & 71,7 & 86,9 & +0,4 & 0,32 \\
+        tardia LOFAR + DEMON (probabilidades) & 56,6 & 50,9 & 32,5 & 70,3 & 83,5 & +0,2 & 0,63 \\
+        \textbf{LOFAR sozinho} & \textbf{56,5} & 49,8 & 35,6 & 67,8 & 81,4 & -- & -- \\
+        precoce LOFAR + HHT + DEMON & 56,2 & 49,7 & 34,6 & 67,2 & 82,2 & $-$0,2 & 1,00 \\
+        precoce LOFAR + HHT & 56,1 & 48,8 & 35,1 & 67,6 & 80,5 & $-$0,3 & 0,56 \\
+        tardia LOFAR + HHT (votos) & 54,5 & \calo{38,2} & 35,8 & 70,1 & 86,0 & $-$1,9 & 0,01 \\
+        HHT sozinha & 48,8 & \calo{26,5} & 35,8 & 66,3 & 83,1 & $-$7,7 & 0,002 \\
+        DEMON sozinho & 45,7 & \calo{28,2} & 32,3 & 61,0 & 76,2 & $-$10,8 & 0,004 \\
+        \bottomrule
+    \end{tabular}\\[8pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item \textbf{Nenhuma fusão supera o LOFAR com segurança} (ganho máximo 0,4; p $\geq$ 0,3). Tardia = média das saídas de modelos separados; precoce = espectros concatenados.
+        \item HHT e DEMON sozinhos acertam 27--28\% do SMALL: \textbf{não trazem informação nova sobre o SMALL}, como na UniqueShip.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Fusão ou Outras Faixas Separam o SMALL com Corcova?}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \scriptsize\textbf{IARA: recall de SMALL (\%)}\\[3pt]
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                Sistema (MLP) & com corcova & sem corcova \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_complementa.tex
+                \bottomrule
+            \end{tabular}\\[6pt]
+            \scriptsize\textbf{IARA, só gravações com corcova: AUC por faixa}\\[3pt]
+            \tiny
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                Faixa & SMALL$\times$LARGE & SMALL$\times$MEDIUM \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_bandas.tex
+                \bottomrule
+            \end{tabular}\\[2pt]
+            \tiny Regressão logística nas sub-bandas, validação agrupada por navio (5 dobras $\times$ 5 repetições).
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{3pt}
+                \item \textbf{Há erros diferentes entre as representações}: se escolhêssemos sempre a certa, o SMALL com corcova iria de 48\% a 66\%. Mas nenhuma fusão chega perto (46--48\%).
+                \item \textbf{O motivo:} quando o LOFAR diz LARGE e o HHT ou o DEMON dizem SMALL, só 25\% são SMALL de verdade (56\% são LARGE). O ``SMALL'' deles é quase palpite e não dá para usar.
+                \item \textbf{Nenhuma faixa separa bem}, mesmo sem a corcova ou até 24 kHz: SMALL $\times$ LARGE fica em 0,58--0,70, e SMALL $\times$ MEDIUM em 0,44--0,58 fora da própria corcova.
+                \item A informação fora da corcova existe, mas é fraca e espalhada pelo espectro.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{A Evolução do Som na Passagem Separa?}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{corcova_dinamica_subida.pdf}\\[-2pt]
+            \tiny IARA, mediana por grupo. Subida = nível no CPA $-$ nível no início e no fim da gravação.\\[5pt]
+            \scriptsize\textbf{Só gravações com corcova: AUC}\\[3pt]
+            \tiny\setlength{\tabcolsep}{3pt}
+            \begin{tabular}{@{}lrr@{}}
+                \toprule
+                Entrada & SMALL$\times$LARGE & SMALL$\times$MEDIUM \\
+                \midrule
+                \csname @@input\endcsname figuras/tab_corcova_dinamica_auc.tex
+                \bottomrule
+            \end{tabular}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \scriptsize
+            \begin{itemize}
+                \setlength{\itemsep}{3pt}
+                \item \textbf{Como medimos:} espectro de 0--24 kHz em blocos de 10 s; em 9 faixas, quanto o nível sobe no CPA, como sobe e desce, a largura do pico e quanto a faixa acompanha a banda larga. São diferenças dentro da gravação: não dependem do ganho.
+                \item O CPA é estimado pelo pico de nível, sem metadado.
+                \item \textbf{O LARGE sobe por igual} em todas as faixas, até 24 kHz. \textbf{O SMALL com corcova sobe nas graves} e pouco acima de 4 kHz.
+                \item Com um modelo simples, a dinâmica \textbf{acrescenta} ao espectro (0,67 $\to$ 0,74), e não é só o LARGE ser mais alto: só a forma já dá 0,73.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{A Dinâmica Junto da MLP LOFAR}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        & & & SMALL com & & & & SP só \\
+        Sistema (IARA, split por navio, 10 folds) & SP & SMALL & corcova & MEDIUM & LARGE & BG & navios \\
+        \midrule
+        \csname @@input\endcsname figuras/tab_fusao_dinamica.tex
+        \bottomrule
+    \end{tabular}\\[2pt]
+    \tiny $^{*}$ p $<$ 0,05 (Wilcoxon pareado). Tardia = média das probabilidades da MLP LOFAR e de uma logística na dinâmica. Empilhamento = logística nas duas, com as probabilidades da MLP fora da dobra.\\[6pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item \textbf{O SP sobe 4 pontos (10/10 folds), mas o ganho vem do fundo} (+13 pontos): gravação sem navio não tem pico de passagem.
+        \item \textbf{O SMALL com corcova não melhora} ($-$1,1; não significativo). Entre os navios, só há troca: MEDIUM sobe, LARGE cai; o SP das 3 classes de navio não muda com segurança.
+        \item \textbf{A MLP LOFAR já captura o que a dinâmica acrescentava} ao modelo simples: ela vê o espectro janela a janela ao longo da passagem.
+        \item Cautela com o fundo: no IARA, todo ele é da campanha E (gravações de 150 s, sem passagem). Parte do ganho pode ser reconhecer a campanha.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Como Concluímos sobre o SMALL com Corcova}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}c p{2.3cm} p{2.6cm} p{3.6cm} p{2.4cm}@{}}
+        \toprule
+        & Pergunta & Teste & Resultado (IARA) & Conclusão \\
+        \midrule
+        \csname @@input\endcsname figuras/tab_cadeia_corcova.tex
+        \bottomrule
+    \end{tabular}\\[8pt]
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item \textbf{Leitura:} o SMALL com corcova não é um SMALL ``contaminado'': o barco emite energia de navio grande em 31--86 Hz (1). Fora dessa faixa, a diferença para o LARGE é pequena no espectro (2), as outras representações não sabem quando acertam (3), e a evolução na passagem, que ajuda um modelo simples (4), não acrescenta à MLP LOFAR (5).
+        \item \textbf{Alcance da conclusão:} vale para as entradas testadas (LOFAR, HHT, DEMON, espectro até 24 kHz, dinâmica no CPA) e para os dados do IARA. Não testamos o MEL nesta fusão, nem fundo gravado nas mesmas campanhas, nem informação de fora do áudio (velocidade, distância).
+    \end{itemize}
+\end{frame}
+
+%===========================================
+% CONCLUSÕES
+%===========================================
+\section{Conclusões e Próximos Passos}
+
+\begin{frame}
+    \centering
+    \huge Conclusões e Próximos Passos
+\end{frame}
+
+\begin{frame}{Conclusões}
+    \scriptsize
+    \begin{enumerate}
+        \setlength{\itemsep}{3pt}
+        \item \textbf{Com 669 navios SMALL, o modelo acerta 83--85\% de SMALL em navios nunca vistos}, mas sempre pelo mesmo caminho: ``há um barco'' e ``não tem assinatura de navio grande''.
+        \item \textbf{Não achamos pista positiva do SMALL} em LOFAR, DEMON (até 250 Hz), espectro até 16 kHz, BEATs, HHT nem MEL. O padrão do IARA se repete numa base com quase 8 vezes mais navios SMALL.
+        \item \textbf{SMALL e MEDIUM continuam iguais} em todas as representações (AUC 0,45--0,59).
+        \item \textbf{O erro do SMALL é da passagem, não do navio:} corcova que aparece em certas passagens ($\to$ LARGE) e barco fraco ou distante ($\to$ fundo).
+        \item \textbf{A separação SMALL $\times$ fundo dependia do período porque o fundo do piloto era estreito}. Com fundo de todos os anos no treino, ela vale num ano nunca visto (MEL 0,92--0,99; LOFAR 0,80--0,93). É uma pista de presença de barco, não de tamanho. Retreinados com esse fundo, os modelos ganham 9--16 pontos de SP e perdem 3--8 no SMALL.
+        \item \textbf{O que o modelo aprende do SMALL depende do local:} a proporção de barcos pequenos com corcova muda de base para base (75\% no IARA, 34\% na UniqueShip), e por isso nada transfere. Essa diferença explica cerca de metade do recall maior da UniqueShip; a outra metade é o MEDIUM, que no IARA divide os barcos sem corcova com o SMALL. No SMALL, a corcova não segue tipo nem tamanho.
+        \item \textbf{A corcova do SMALL é do próprio barco:} no IARA ela é energia a mais em 31--86 Hz e sobe no CPA, como no LARGE. Os SMALL com corcova soam como navio grande: nenhuma faixa do espectro até 24 kHz, representação, fusão ou a evolução do som na passagem os separa do LARGE no modelo que usamos (cadeia de 5 testes).
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Próximos Passos}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Fundo 2018--2022 (retreino feito)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Ver de que bandas vem o ganho do MEL com fundo de mais anos (ainda são as pontas do espectro?).
+                    \item SMALL com corcova no IARA: incluir o MEL na fusão; pedir ao PMPAS-BS fundo gravado nas mesmas campanhas dos navios e dados de velocidade/distância (fora do áudio).
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Para separar artefato de som real}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Espectro \textbf{sem decimação} (até 16 kHz) na UniqueShip: se 6--8 kHz continuar separando longe da borda do filtro, é acústico.
+                    \item Testar o tamanho \textbf{dentro do mesmo tipo} (1.902 passagens de rebocador SMALL): o LOFAR prevê o comprimento?
+                    \item No IARA: relatar SMALL por navio e por tipo; pedir ao PMPAS-BS gravações com mais diversidade de navios.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\end{document}

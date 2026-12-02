@@ -45,6 +45,8 @@ from results_writer import ResultsWriter  # noqa: E402
 META = "src/iara/dataset_info/iara.csv"
 FOLDS_CSV = "reports/split_navio/folds.csv"
 CACHES = {"mel": ("data/iara_processed/cache_fusion_mel_demon.pkl", "mel"),
+          # DEMON do pipeline (demon_features: janelas de 10,24 s a cada 5,12 s, 253 freq. de modulação)
+          "demon": ("data/iara_processed/cache_fusion_mel_demon.pkl", "demon"),
           "lofar": ("data/iara_processed/cache_lofar.pkl", None),
           "hht": ("data/iara_processed/cache_hht.pkl", None),
           # HHT modificada (porte do MATLAB de Sarno Filho et al.; scratch/extract_all_hht_modificada.py), mesmo formato

@@ -1,0 +1,33 @@
+SMALL contra,entrada,AUC
+LARGE com corcova,DEMON inteiro,0.782
+LARGE com corcova,descritores de linha,0.718
+LARGE com corcova,DEMON 0.4–2 Hz,0.663
+LARGE com corcova,DEMON 2–5 Hz,0.629
+LARGE com corcova,DEMON 5–10 Hz,0.714
+LARGE com corcova,DEMON 10–15 Hz,0.598
+LARGE com corcova,DEMON 15–25 Hz,0.609
+LARGE sem corcova,DEMON inteiro,0.527
+LARGE sem corcova,descritores de linha,0.35
+LARGE sem corcova,LOFAR,0.589
+LARGE sem corcova,LOFAR + DEMON,0.507
+LARGE sem corcova,DEMON 0.4–2 Hz,0.564
+LARGE sem corcova,DEMON 2–5 Hz,0.542
+LARGE sem corcova,DEMON 5–10 Hz,0.631
+LARGE sem corcova,DEMON 10–15 Hz,0.607
+LARGE sem corcova,DEMON 15–25 Hz,0.605
+MEDIUM,DEMON inteiro,0.519
+MEDIUM,descritores de linha,0.478
+MEDIUM,LOFAR,0.543
+MEDIUM,LOFAR + DEMON,0.523
+MEDIUM,DEMON 0.4–2 Hz,0.551
+MEDIUM,DEMON 2–5 Hz,0.553
+MEDIUM,DEMON 5–10 Hz,0.488
+MEDIUM,DEMON 10–15 Hz,0.533
+MEDIUM,DEMON 15–25 Hz,0.563
+BACKGROUND,DEMON inteiro,0.935
+BACKGROUND,descritores de linha,0.802
+BACKGROUND,DEMON 0.4–2 Hz,0.894
+BACKGROUND,DEMON 2–5 Hz,0.91
+BACKGROUND,DEMON 5–10 Hz,0.926
+BACKGROUND,DEMON 10–15 Hz,0.911
+BACKGROUND,DEMON 15–25 Hz,0.893

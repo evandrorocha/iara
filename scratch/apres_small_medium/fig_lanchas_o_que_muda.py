@@ -20,8 +20,8 @@ L = pd.read_pickle("data/iara_processed/cache_lofar_espectro_medio.pkl"); L.inde
 F = (np.arange(1024) + 1) * 16000 / 2048
 ids = GR.index
 X = pd.DataFrame(index=ids)
-BANDAS = [("grave muito baixo\n20–31 Hz", 20, 31), ("grave de LARGE\n31–86 Hz", 31, 86), ("grave-médio\n86–250 Hz", 86, 250),
-          ("médio\n250 Hz–1 kHz", 250, 1000), ("agudo\n1–3 kHz", 1000, 3000), ("agudo\n3–8 kHz", 3000, 8000)]
+BANDAS = [("20–31 Hz", 20, 31), ("31–86 Hz\n(grave de LARGE)", 31, 86), ("86–250 Hz", 86, 250),
+          ("250 Hz–1 kHz", 250, 1000), ("1–3 kHz", 1000, 3000), ("3–8 kHz", 3000, 8000)]
 for nome, a, b in BANDAS:
     X[nome] = L.loc[ids, (F >= a) & (F < b)].mean(1)
 X["vento\n(metadado)"] = pd.to_numeric(m.loc[ids, "Wind"], errors="coerce")

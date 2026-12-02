@@ -123,7 +123,6 @@
             \item \textbf{Mais navios tendem a ajudar; mais gravações do mesmo navio, aparentemente não:} +11 a +14 pontos de recall a cada vez que o nº de navios dobra, sem estabilizar.
             \item \textbf{Lanchas de prático:} 45\% das gravações erradas mesmo com a lancha no treino. As tomadas por LARGE têm o grave de 31--86 Hz forte, em 6 modelos diferentes.
             \item \textbf{A confusão SMALL $\times$ MEDIUM não parece estar na fronteira de 50 m}, e pode acompanhar o tipo de navio.
-            \item \textbf{Data augmentation não trouxe ganho:} 7 variantes, inclusive mistura com mar real, em 4 modelos.
         \end{enumerate}
     \end{block}
 \end{frame}
@@ -195,10 +194,11 @@
 
 \begin{frame}{Quantos Navios, Quantas Gravações}
     \footnotesize
+    \vspace{-0.4cm}
     \begin{table}
     \centering
     \scriptsize
-    \setlength{\tabcolsep}{3pt}
+    \setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.9}
     \begin{tabular}{lccc}
     \toprule
      & \textbf{SMALL} & \textbf{MEDIUM} & \textbf{LARGE} \\
@@ -206,7 +206,7 @@
     \midrule
     Gravações (horas) & 476 (36,9 h) & 397 (29,9 h) & 572 (44,2 h) \\
     Navios distintos & 87 & 82 & 417 \\
-    \textbf{Nº efetivo de navios}$^1$ & \calo{\textbf{12,0}} & \calo{\textbf{12,6}} & \cahi{213,6} \\
+    \textbf{Diversidade} (Simpson)$^1$ & \calo{\textbf{12,0}} & \calo{\textbf{12,6}} & \cahi{213,6} \\
     Navios com 1 gravação & 40 & 40 & 331 \\
     Navios com $>$ 10 gravações & 6 (62\% das grav.) & 7 (54\%) & 2 (6\%) \\
     Navio mais gravado & PILOT 14: 87 (18\%) & HANG BO 2003: 79 (20\%) & PEARL RIVER: 19 (3\%) \\
@@ -215,7 +215,8 @@
     Navio de teste já visto no treino$^2$ & \calo{86\%} & \calo{84\%} & 29\% \\
     \bottomrule
     \end{tabular}\\[2pt]
-    {\tiny $^1$ $1/\sum p_i^2$, com $p_i$ = fração das gravações do navio $i$. \quad $^2$ Split do artigo (por gravação).\par}
+    {\tiny\raggedright $^1$ \textbf{Diversidade} = \textbf{inverso do índice de Simpson} (Simpson, 1949): quantos navios \emph{igualmente gravados} dariam a mesma concentração. $D = 1 / \sum_i p_i^2$, com $p_i$ = fração das gravações da classe que são do navio $i$. Exemplo com 2 navios e 100 gravações: 50 e 50 $\to$ $1 \div (0{,}5^2 + 0{,}5^2) = 2$; 90 e 10 $\to$ $1 \div (0{,}9^2 + 0{,}1^2) \approx 1{,}2$: dois navios distintos, mas o modelo vê quase só um.\\
+    $^2$ Split do artigo (por gravação).\par}
     \end{table}
     \vspace{0.05cm}
     \begin{alertblock}{Leitura}
@@ -780,7 +781,7 @@
     \centering
     \includegraphics[width=0.92\textwidth]{large_uma_linha.png}
 
-    {\tiny Mesmos grupos do slide anterior (CNN LOFAR do artigo; acertada = acerta em todos os testes, errada = erra em todos; as 109 que oscilam ficam de fora). Cada linha fina é uma gravação; a grossa é a média. Faixa cinza = 31--86 Hz. Boxplot: linha preta = mediana; caixa = metade central; pontilhado azul = SMALL típico.\par}
+    {\tiny Mesmos grupos do slide anterior (CNN LOFAR do artigo; acertada = acerta em todos os testes, errada = erra em todos; as 109 que oscilam ficam de fora). Cada linha fina é uma gravação; a grossa é a média; pontilhadas = média de todas as SMALL (azul), MEDIUM (laranja) e LARGE (roxo). Faixa cinza = 31--86 Hz. Boxplot: linha preta = mediana; caixa = metade central; pontilhado azul = SMALL típico.\par}
     \vspace{0.05cm}
     \begin{alertblock}{Leitura}
         \scriptsize
@@ -792,7 +793,7 @@
     \centering
     \includegraphics[width=0.80\textwidth]{large_uma_linha_mel.png}
 
-    {\tiny Mesmos grupos do slide anterior (CNN LOFAR). MEL sem normalização (dB relativo ao ponto mais forte da gravação; sem TPSW). \textbf{Grave $-$ agudo} = média de 31--86 Hz menos média de 1--6 kHz: quanto o grave domina o agudo. SMALL típico = mediana das gravações SMALL (18,1 dB).\par}
+    {\tiny Mesmos grupos do slide anterior (CNN LOFAR). MEL sem normalização (dB relativo ao ponto mais forte da gravação; sem TPSW). Pontilhadas = média de todas as SMALL (azul), MEDIUM (laranja) e LARGE (roxo). \textbf{Grave $-$ agudo} = média de 31--86 Hz menos média de 1--6 kHz: quanto o grave domina o agudo. SMALL típico = mediana das gravações SMALL (18,1 dB).\par}
     \vspace{0.02cm}
     \begin{alertblock}{Leitura}
         \scriptsize
@@ -827,7 +828,7 @@
     \centering
     \includegraphics[width=0.76\textwidth]{large_uma_linha_hht.png}
 
-    {\tiny Mesmos grupos dos slides anteriores (CNN LOFAR). HHT da seção de extrações (EMD + Hilbert, energia de 1--1000 Hz), em dB relativo ao ponto mais forte de cada janela. Faixa cinza = 31--86 Hz. Boxplot: linha preta = mediana; caixa = metade central; pontilhado azul = SMALL típico ($-$4,9 dB).\par}
+    {\tiny Mesmos grupos dos slides anteriores (CNN LOFAR). HHT da seção de extrações (EMD + Hilbert, energia de 1--1000 Hz), em dB relativo ao ponto mais forte de cada janela. Pontilhadas = média de todas as SMALL (azul), MEDIUM (laranja) e LARGE (roxo). Faixa cinza = 31--86 Hz. Boxplot: linha preta = mediana; caixa = metade central; pontilhado azul = SMALL típico ($-$4,9 dB).\par}
     \vspace{0.02cm}
     \begin{alertblock}{Leitura}
         \scriptsize
@@ -944,6 +945,60 @@
             \item \textbf{LARGE fica entre 54 e 81\% em todas as combinações}: depende pouco do modelo e da extração; DEMON e a CNN 2D na HHT ficam na parte de baixo.
             \item \textbf{Quando erra, o LARGE vai mais para SMALL do que para MEDIUM} em 15 das 20 combinações. Isso é coerente com os slides anteriores: a LARGE errada tende a soar como SMALL (sem o grave forte).
             \item \textbf{Quase nunca vira BACKGROUND} (0--4\% em MEL e LOFAR); só DEMON e HHT levam alguns LARGE para BG.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+% split por navio: scratch/apres_small_medium/fig_matrizes_confusao_navio.py (figuras, tabela e macros)
+\input{figuras/nums_split_navio.tex}
+
+\begin{frame}{Matrizes de Confusão por Navio: SVM}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_svm_navio.png}
+
+    {\tiny \textbf{Split por navio}: nenhum navio tem gravações no treino e no teste ao mesmo tempo. Por gravação (voto das janelas), somando os 10 testes do 5x2cv. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.}\par}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão por Navio: RF}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_rf_navio.png}
+
+    {\tiny \textbf{Split por navio}: nenhum navio tem gravações no treino e no teste ao mesmo tempo. Por gravação (voto das janelas), somando os 10 testes do 5x2cv. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.}\par}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão por Navio: MLP}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_mlp_navio.png}
+
+    {\tiny \textbf{Split por navio}: nenhum navio tem gravações no treino e no teste ao mesmo tempo. Por gravação (voto das janelas), somando os 10 testes do 5x2cv. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.}\par}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão por Navio: BiGRU}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_bigru_navio.png}
+
+    {\tiny \textbf{Split por navio}: nenhum navio tem gravações no treino e no teste ao mesmo tempo. Por gravação (voto das janelas), somando os 10 testes do 5x2cv. Cada linha soma 100\%: a diagonal é o acerto (recall) da classe. \textbf{Moldura vermelha = LARGE.} BiGRU MEL não foi treinada nesta comparação.\par}
+\end{frame}
+
+\begin{frame}{Split por Gravação $\times$ Split por Navio}
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.92}
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        Modelo & Extração & SP & SMALL & MEDIUM & LARGE & BG \\
+        \midrule
+        \csname @@input\endcsname figuras/tab_split_navio_vs_id.tex
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny Valores: split por gravação $\to$ split por navio (SP e recall, \%). Os dois splits treinados com o \textbf{mesmo código e as mesmas sementes}; só muda o agrupamento dos folds (gravação ou navio). CNN não treinada no split por navio.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O SP cai em \nSpNCai\ das \nSpNComb\ combinações} quando nenhum navio é compartilhado: em média \nSpDifMed\ pontos (de \nSpDifMin\ a \nSpDifMax).
+            \item \textbf{Quem mais cai é o MEDIUM}: \nRecMedDifMedium\ pontos em média; no split por navio, o melhor MEDIUM chega a \nRecMediumNavMax\%. SMALL cai \nRecMedDifSmall\ pontos; LARGE, só \nRecMedDifLarge\ (fica entre \nRecLargeNavMin\ e \nRecLargeNavMax\%); o fundo praticamente não muda.
+            \item Parte do acerto do MEDIUM (e do SMALL) no split por gravação parece vir de \textbf{reconhecer o mesmo navio}, e não a classe. O LARGE se mantém melhor com navios nunca vistos.
         \end{itemize}
     \end{alertblock}
 \end{frame}
@@ -1327,15 +1382,26 @@
 \end{frame}
 
 \begin{frame}{LOFAR $\times$ DEMON Dentro de Cada Lancha: Cada Gravação}
-    \centering
-    \includegraphics[width=0.62\textwidth]{lanchas_lofar_demon_rfmel.png}
-
-    \vspace{-0.05cm}
-    {\tiny \textbf{8 lanchas diferentes, um painel para cada}; cada ponto é \textbf{uma gravação daquela lancha}. Cor = o que a \textbf{RF MEL} fez com a gravação (o modelo com mais acerto de SMALL; \textbf{não usa o LOFAR}). \textbf{Eixo x:} LOFAR em 31--86 Hz, o ``grave'' típico dos LARGE. \textbf{Eixo y:} frequência da linha mais forte do DEMON (slide 48).\par}
-    \begin{alertblock}{Leitura}
-        \scriptsize
-        Em quase todas as lanchas, os pontos verdes (tomadas por LARGE) ficam \textbf{à direita}: grave forte no LOFAR, que a RF MEL nunca viu. Na vertical (DEMON), as cores se misturam mais; os verdes só tendem a ficar um pouco mais embaixo ($\sim$5 Hz).
-    \end{alertblock}
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{lanchas_lofar_demon_rfmel.png}\\[1pt]
+            {\tiny\raggedright \textbf{8 lanchas, um painel para cada}; cada ponto é \textbf{uma gravação}. Cor = o que a \textbf{RF MEL} fez com a gravação (\textbf{não usa LOFAR nem DEMON}). \textbf{Eixo x:} LOFAR em 31--86 Hz, o ``grave'' típico dos LARGE. \textbf{Eixo y:} frequência da linha mais forte do DEMON, entre 1 e 25 Hz. Tamanho do ponto = força dessa linha.\par}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \begin{block}{\small Como ler o eixo y}
+                \tiny
+                O DEMON mostra a que ritmo o ruído do barco \textbf{pulsa}, sobretudo pela hélice (giro do eixo e passagem das pás). O eixo y é o \textbf{ritmo dominante} da gravação: 5 Hz = o ruído pulsa 5 vezes por segundo (lento); 20 Hz = rápido.\\[2pt]
+                Na mesma lancha ele varia muito: a rotação muda com a manobra, e a linha mais forte pode cair no giro do eixo numa gravação e num múltiplo dele (as pás) em outra.
+            \end{block}
+            \begin{alertblock}{Leitura}
+                \tiny
+                Em quase todas as lanchas, os pontos verdes (tomadas por LARGE) ficam \textbf{à direita}: grave forte no LOFAR, que a RF MEL nunca viu.\\[2pt]
+                Na vertical (DEMON), as cores se misturam; os verdes só tendem a ficar um pouco mais embaixo ($\sim$5 Hz, ritmo lento).\\[2pt]
+                O eixo y funciona como \textbf{controle}: o ritmo da hélice \textbf{não} explica por que a lancha é tomada por LARGE; o grave do LOFAR, sim.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
 \end{frame}
 
 \begin{frame}{Grupos de Outros Modelos: PILOT 14 em 6 Modelos}
@@ -1362,7 +1428,7 @@
                     \setlength{\itemsep}{2pt}
                     \item \textbf{O erro parece depender da gravação, não do modelo:} na mesma lancha, as gravações chamadas de LARGE são as de grave forte. Vale para 6 modelos e 3 entradas.
                     \item \textbf{Os modelos parecem associar ``grave forte'' a LARGE}, a assinatura dos LARGE (NB35), mas ela não é exclusiva: as lanchas erradas chegam a 7,4--9,8 dB, como um LARGE típico.
-                    \item \textbf{Trocar de modelo ou de representação provavelmente não conserta}: todos erram de forma parecida. O augmentation também não ajudou.
+                    \item \textbf{Trocar de modelo ou de representação provavelmente não conserta}: todos erram de forma parecida.
                 \end{enumerate}
             \end{block}
         \end{column}
@@ -1406,12 +1472,13 @@
                 $>$ $\sim$0,25 & $<$ 0,25; $>$ 0,75 & forte \\
                 \bottomrule
                 \end{tabular}\\[3pt]
-                0,35 é tão forte quanto 0,65, só que no sentido contrário. * = p $<$ 0,05: não é acaso.
+                0,35 é tão forte quanto 0,65, só que no sentido contrário. * = p $<$ 0,05: não é acaso.\\[2pt]
+                \textbf{Exemplo:} 0,34 em 250 Hz--1 kHz = sorteando uma errada e uma acertada da mesma lancha, a errada tem valor maior em só 34\% dos pares, ou seja, \textbf{tem menos em 66\%}.
             \end{block}
         \end{column}
     \end{columns}
 
-    {\tiny Grupos da RF MEL. Cada barra compara as gravações \textbf{erradas} com as \textbf{acertadas da mesma lancha}, numa faixa do LOFAR (dB acima do fundo). \textbf{Direita:} as erradas têm mais; \textbf{esquerda:} têm menos. Número = AUC (chance de uma errada ter valor maior).\par}
+    {\tiny Grupos da RF MEL. Cada barra compara as gravações \textbf{erradas} com as \textbf{acertadas da mesma lancha}, no valor médio do LOFAR em cada faixa de frequência (dB acima do fundo). \textbf{Direita:} as erradas têm mais; \textbf{esquerda:} têm menos. Número = AUC (chance de uma errada ter valor maior). \textbf{Grave} = média do LOFAR em 31--86 Hz de cada gravação; \textbf{LARGE típico} = mediana das gravações LARGE (7,2 dB).\par}
     \vspace{0.02cm}
     \begin{alertblock}{Leitura}
         \scriptsize
@@ -1453,134 +1520,6 @@
 %===========================================
 % SEÇÃO 8
 %===========================================
-\section{Data Augmentation}
-
-\begin{frame}
-    \centering
-    \huge Data Augmentation
-\end{frame}
-
-\begin{frame}{Sete Variantes Testadas no LOFAR}
-    \footnotesize
-    \begin{table}
-    \centering
-    \scriptsize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{lll}
-    \toprule
-    Variante & O que faz & O que simula \\
-    \midrule
-    navio & peso igual por navio (reponderação) & tirar o domínio das lanchas e das HANG BO \\
-    stretch & estica o eixo de frequência (0,92--1,08) & outra rotação/velocidade \\
-    mask & apaga 2 faixas de até $\sim$375 Hz & não depender de uma raia \\
-    mixnavio & mistura 2 navios da mesma classe & ``navios virtuais'' \\
-    ruido & ruído gaussiano no LOFAR padronizado & outra condição (simplificado) \\
-    \textbf{bg} & \textbf{soma gravação real de BACKGROUND ao áudio} & \textbf{o mesmo navio em outro mar} \\
-    & \textbf{e recalcula o LOFAR} & \\
-    \bottomrule
-    \end{tabular}
-    \end{table}
-    \vspace{0.05cm}
-    \begin{block}{\small Como foi testado}
-        \scriptsize
-        Split por navio, mesmos folds, sementes e modelo da base; o teste é sempre o LOFAR original. \textbf{Na bg}: 4 cópias por gravação, fundo 0--20 dB abaixo da gravação, e só valem fundos do treino do fold (2 cópias válidas, em média). O LOFAR usado pelos modelos não foi alterado (pasta própria \texttt{lofar\_mixbg}).
-    \end{block}
-    \begin{alertblock}{Critério de ganho real (definido antes dos resultados)}
-        \scriptsize
-        $\Delta$ ACC $\geq$ +1,5 ponto, p $<$ 0,05 (teste F 5x2cv, o mesmo do artigo) e melhora em $\geq$ 8 de 10 folds, sem SMALL e MEDIUM se moverem em sentidos opostos.
-    \end{alertblock}
-\end{frame}
-
-\begin{frame}{MLP LOFAR: Nenhuma Variante Melhora}
-    \footnotesize
-    \begin{table}
-    \centering
-    \scriptsize
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabular}{lcccccccc}
-    \toprule
-    Variante & ACC & SMALL & MEDIUM & LARGE & BG & $\Delta$ ACC & p (F 5x2cv) & folds melhores \\
-    \midrule
-    base & 58,7 & 49,4 & 36,0 & 68,7 & 80,8 & -- & -- & -- \\
-    navio & 57,4 & \calo{32,3} & 39,2 & 75,9 & 82,0 & $-$1,35 & 0,16 & 4 \\
-    stretch & 58,2 & 42,1 & 41,7 & 62,6 & 86,5 & $-$0,52 & 0,60 & 3 \\
-    mask & 57,8 & 32,4 & 45,6 & 71,5 & 81,7 & $-$0,94 & 0,23 & 3 \\
-    mixnavio & 59,0 & 45,7 & 38,8 & 66,2 & 85,2 & +0,26 & 0,60 & 8 \\
-    ruido & 57,8 & 44,3 & 40,1 & 66,3 & 80,4 & $-$0,94 & 0,47 & 3 \\
-    navio+stretch+mask & 56,0 & \calo{13,8} & \camd{61,5} & 65,3 & 83,3 & \calo{$-$2,74} & \calo{0,03} & 2 \\
-    bg & 58,2 & 50,0 & 34,9 & 66,8 & 81,3 & $-$0,48 & 0,59 & 2 \\
-    \bottomrule
-    \end{tabular}
-    \end{table}
-    {\tiny ACC = acurácia balanceada (média dos 4 recalls), métrica principal no split por navio porque o SP pode zerar num fold.\par}
-    \vspace{0.1cm}
-    \begin{alertblock}{Leitura}
-        \scriptsize
-        A melhor (mixnavio, +0,26) está dentro da variação entre treinos. A única significativa é uma \textbf{piora}: navio+stretch+mask leva MEDIUM a 62\% e derruba SMALL a 14\%; o modelo parece ter passado a responder ``MEDIUM'' na dúvida. \textbf{Peso por navio derruba SMALL}: o padrão das lanchas de prático parece sustentar o recall SMALL.
-    \end{alertblock}
-\end{frame}
-
-\begin{frame}{E em Outros Modelos? RF, SVM e BiGRU}
-    \begin{columns}[c]
-        \column{0.62\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{aug_modelos.png}
-        \column{0.36\textwidth}
-        \begin{block}{\small Como foi feito}
-            \tiny
-            Mesmos modelos, hiperparâmetros e folds do NB29. Cada gravação de treino ganha 1 versão modificada. \textbf{dup} = cópia idêntica: mostra o efeito de só dobrar o treino.
-        \end{block}
-        \begin{block}{\small ACC da base}
-            \tiny
-            MLP 58,7 \quad RF 52,7 \quad SVM 56,2 \quad BiGRU 53,8
-        \end{block}
-    \end{columns}
-    \vspace{0.05cm}
-    \begin{alertblock}{Leitura}
-        \scriptsize
-        \textbf{Nenhum modelo melhora.} O maior ganho é +0,4 (BiGRU + stretch), do tamanho do controle dup. No SVM, as variantes só trocam SMALL por MEDIUM. A única diferença significativa é a piora do RF com bg: com mar real nas gravações de navio, ele provavelmente passa a confundir mar sem navio com navio. \textbf{CNN do artigo não foi rodada} ($\sim$60 h por variante).
-    \end{alertblock}
-\end{frame}
-
-\begin{frame}{O Modelo Usa o ``Ambiente'' da Gravação?}
-    \footnotesize
-    \begin{block}{\small Assinatura de ambiente}
-        \scriptsize
-        O IARA não registra data, sessão nem hidrofone. Usei o espectro do \textbf{bloco de 10 s mais silencioso} de cada gravação, em \textbf{8--23 kHz} (fora da faixa do LOFAR).
-    \end{block}
-    \begin{columns}[t]
-        \column{0.46\textwidth}
-        \begin{block}{\small T1: o ambiente indica a classe?}
-            \scriptsize
-            SMALL $\times$ MEDIUM só pelo ambiente, em navios novos: \textbf{AUC 0,51--0,58} (acaso 0,50). Quase não indica.
-        \end{block}
-        \column{0.52\textwidth}
-        \begin{block}{\small T2: a previsão segue o ambiente?}
-            \scriptsize
-            \centering
-            \setlength{\tabcolsep}{3pt}
-            \begin{tabular}{lcc}
-            \toprule
-            Ambiente parecido com o da outra classe & base & bg \\
-            \midrule
-            SMALL: queda no acerto (pontos) & 19 & 21 \\
-            MEDIUM: queda no acerto (pontos) & 13 & 15 \\
-            \bottomrule
-            \end{tabular}
-
-            {\tiny SMALL com ambiente de MEDIUM no treino: 38\% de acerto, contra 58\%.\par}
-        \end{block}
-    \end{columns}
-    \vspace{0.1cm}
-    \begin{alertblock}{Leitura}
-        \scriptsize
-        O ambiente da gravação \textbf{mexe na decisão} do modelo, mas misturar mar real (bg) \textbf{não reduz o efeito}. Então provavelmente não é ruído de fundo somado: pode ser algo da própria gravação (distância, velocidade, cadeia de gravação), que o IARA não registra.
-    \end{alertblock}
-\end{frame}
-
-%===========================================
-% SEÇÃO 9
-%===========================================
 \section{Conclusões e Próximos Passos}
 
 \begin{frame}
@@ -1594,12 +1533,11 @@
         \scriptsize
         \begin{enumerate}
             \setlength{\itemsep}{2pt}
-            \item \textbf{Há uma tendência de o gargalo ser o número de navios distintos}: $\sim$12 navios efetivos por classe, curva subindo sem estabilizar.
+            \item \textbf{Há uma tendência de o gargalo ser o número de navios distintos}: diversidade de $\sim$12 navios por classe, curva subindo sem estabilizar.
             \item \textbf{O SP do artigo provavelmente superestima MEDIUM}: boa parte dos 66\% parece vir de navios repetidos (HANG BO); em navios novos, 28--35\%.
             \item \textbf{LARGE e BACKGROUND generalizam}: o LARGE quase não perde em navios novos, e o BACKGROUND acerta 70--81\% de gravações nunca vistas. O acerto do LARGE acompanha o grave em $\sim$50 Hz, que não é exclusivo dele.
             \item \textbf{SMALL tem um problema a mais}: as lanchas tomadas por LARGE têm grave de LARGE, em 6 modelos; o erro parece vir da gravação.
             \item \textbf{SMALL $\times$ MEDIUM não parece ser física de fronteira}: a confusão não se concentra perto de 50 m e pode acompanhar o \textbf{tipo} de navio, não o tamanho.
-            \item \textbf{Augmentation não compensou a falta de navios} (7 variantes, 4 modelos).
         \end{enumerate}
     \end{block}
     \begin{alertblock}{\small Ressalvas}

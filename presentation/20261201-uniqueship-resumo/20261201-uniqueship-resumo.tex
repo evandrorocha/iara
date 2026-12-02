@@ -1,0 +1,1296 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,decorations.pathreplacing}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{colortbl}
+
+% logos em presentation/imgs; figuras desta apresentação em ./figuras
+% números, tabelas e figuras: scratch/apres_uniqueship_resumo/figuras.py
+\graphicspath{{../}{figuras/}}
+
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{frametitle}[default][center]
+
+\mode<presentation>{
+\usetheme{Dresden}
+\usecolortheme{seagull}
+}
+
+\setbeamertemplate{headline}{}
+
+\definecolor{peeblue}{RGB}{1,123,165}
+\definecolor{darkblue}{RGB}{0,65,115}
+\definecolor{greenwin}{RGB}{0,130,50}
+
+\setbeamercolor*{palette primary}{fg=black,bg=peeblue!80}
+\setbeamercolor*{palette secondary}{fg=black,bg=peeblue!80!gray!80}
+\setbeamercolor*{palette tertiary}{fg=black,bg=peeblue!100}
+\setbeamercolor*{palette quaternary}{fg=black,bg=peeblue!110}
+
+\usebackgroundtemplate
+{%
+    \begin{picture}(210,40)(-5,2)
+    \includegraphics[width=0.07\paperwidth,keepaspectratio]{imgs/pee-logo-short.png}
+    \end{picture}%
+}
+
+\title{Reconhecimento Acústico de Alvos Submarinos no Dataset IARA}
+\subtitle{O Que Foi Aprendido com a Base UniqueShip}
+\author{Evandro Rocha}
+\date{Dezembro de 2026}
+
+\institute
+{
+  Universidade Federal do Rio de Janeiro\\
+  UFRJ / COPPE / PEE
+}
+
+\newcommand{\cahi}[1]{\cellcolor{green!30}\textbf{#1}}
+\newcommand{\calo}[1]{\cellcolor{red!20}#1}
+\newcommand{\camd}[1]{\cellcolor{yellow!35}#1}
+\newcommand{\tabin}[1]{\csname @@input\endcsname figuras/#1.tex}
+\input{figuras/nums.tex}
+
+\begin{document}
+
+%===========================================
+% CAPA
+%===========================================
+{
+\usebackgroundtemplate{
+    \begin{picture}(210,55)(-5,0)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/pee-logo.png}
+    \end{picture}%
+    \begin{picture}(210,55)(-28,2)
+    \includegraphics[height=0.14\paperwidth,keepaspectratio]{imgs/coppe-logo.pdf}
+    \end{picture}
+}
+\begin{frame}
+  \bigskip\bigskip\bigskip\bigskip
+  \titlepage
+\end{frame}
+}
+
+%===========================================
+% AGENDA
+%===========================================
+\begin{frame}{Agenda da Apresentação}
+  \footnotesize
+  \setbeamercolor{block title}{bg=darkblue,fg=white}
+  \setbeamercolor{block body}{bg=peeblue!8,fg=black}
+  \setbeamertemplate{section in toc}{%
+    \vspace{0.14cm}%
+    \leavevmode%
+    \tikz[baseline=-0.65ex]\node[circle,fill=peeblue,text=white,inner sep=0pt,font=\tiny\bfseries,minimum size=1.35em]{\inserttocsectionnumber};%
+    \hspace{0.35em}%
+    \inserttocsection\par%
+  }
+  \begin{columns}[t]
+      \begin{column}{0.48\textwidth}
+          \begin{block}{\small\textbf{I. A Base e os Modelos}}
+              \tableofcontents[sections={1-5}]
+          \end{block}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+          \begin{block}{\small\textbf{II. Fundos, Padrões e o IARA}}
+              \tableofcontents[sections={6-9}]
+          \end{block}
+      \end{column}
+  \end{columns}
+\end{frame}
+
+%===========================================
+% RESUMO
+%===========================================
+\begin{frame}{Por Que Olhar a UniqueShip?}
+    \footnotesize
+    \vspace{-0.2cm}
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Objetivo 1: uma pista \emph{positiva} do SMALL}
+                \scriptsize
+                No IARA, o SMALL é reconhecido por exclusão (``há um barco, sem assinatura de navio grande''), e há só \nNaviosIaraSmall\ navios SMALL (diversidade \nNeffIaraSmall).\\[3pt]
+                A UniqueShip tem \textbf{\nBcNaviosSmall\ navios SMALL} (diversidade \nBcNeffSmall). \textbf{Se o SMALL tem um padrão próprio, uma base com essa variedade deveria mostrá-lo.}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Objetivo 2: o padrão do LARGE em outro mar}
+                \scriptsize
+                No IARA, o LARGE acertado tem a \textbf{corcova}: energia a mais em 31--86 Hz no LOFAR (próximo slide).\\[3pt]
+                A UniqueShip foi gravada no Estreito da Geórgia (Canadá), com \textbf{\nBcNaviosLarge\ navios LARGE}. \textbf{A corcova aparece também em outro mar, outros navios e outro hidrofone?}
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.1cm}
+    \begin{alertblock}{\small Respostas}
+        \scriptsize
+        \begin{enumerate}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Pista positiva do SMALL: não foi encontrada.} Com \nNaviosSmall\ navios SMALL no piloto, o SMALL é acertado em navios nunca vistos, mas pelo mesmo caminho do IARA, por exclusão. Nenhuma representação separou SMALL de MEDIUM (detalhes na apresentação de 26/11).
+            \item \textbf{Padrão do LARGE: existe em outro mar.} A corcova aparece em \nCorcUsLarge\% das passagens LARGE da UniqueShip (IARA: \nCorcIaraLarge\%), e o espectro médio do LARGE é o mais parecido entre as bases (correlação \nREspLarge).
+        \end{enumerate}
+        Além disso, a base permitiu medir o que o IARA sozinho não permite: split por navio, acerto por passagem, papel do fundo (resumo a seguir).
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{O Que é a Corcova}
+    \centering
+    \includegraphics[width=0.86\textwidth]{espectros_bases.pdf}\\[-2pt]
+    {\tiny LOFAR (NORM\_L2) médio de cada passagem (gravação), dividido pela média do próprio espectro; média por navio (fundo: por dia ou gravação) e depois por classe. Faixa cinza: 31--86 Hz.\par}
+    \vspace{0.05cm}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \begin{block}{\small Definição}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{Corcova} = nível médio do LOFAR em 31--86 Hz ÷ nível médio do espectro inteiro.
+                    \item Passagem \textbf{com corcova}: razão $\geq$ 1,3.
+                    \item A faixa vem da análise do LOFAR do IARA: é onde o LARGE acertado se separa do LARGE errado.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \begin{alertblock}{\small É só do LOFAR?}
+                \scriptsize
+                \textbf{A medida é feita no LOFAR}, e todos os números desta apresentação vêm dele. O que ela mede é energia do som entre 31 e 86 Hz, que em princípio aparece em qualquer espectro com resolução nessa faixa; isso não foi medido aqui nas outras extrações.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Resumo}
+    \vspace{-0.25cm}
+    \begin{block}{\small Além dos dois objetivos: o que a UniqueShip ensina sobre o IARA?}
+        \scriptsize
+        \textbf{Resposta curta: não como dado de treino (só o LARGE transfere), mas como laboratório}: na UniqueShip dá para testar hipóteses que o IARA, com poucos navios, não permite testar.
+    \end{block}
+    \vspace{-0.1cm}
+    \tiny\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}p{0.025\textwidth}p{0.47\textwidth}p{0.47\textwidth}@{}}
+        \toprule
+        & \textbf{O que foi visto na UniqueShip} & \textbf{O que isso diz sobre o IARA} \\
+        \midrule
+        1 & SMALL do piloto com diversidade \nNeffSmall\ (IARA: \nNeffIaraSmall). Em navios nunca vistos, o recall do SMALL chega a \nSmallUsMlpLofar\% (MLP LOFAR). & No IARA o mesmo modelo acerta \nIaraSmall\% do SMALL. \textbf{A falta de navios diferentes pode explicar boa parte do erro do SMALL no IARA.} \\
+        2 & \textbf{MEDIUM é o pior recall em \nMedMenorN\ dos 16 modelos} e vai sobretudo para SMALL, mesmo com diversidade de \nNeffMedium\ navios. & \textbf{A fronteira de 50 m não deve ser aprendida com os navios MEDIUM que o IARA tem.} Juntar SMALL e MEDIUM (MIX\_SMALL\_MEDIUM) leva o SP3 a até \nSpThreeMax. \\
+        3 & Split por gravação (passagem): SP +\nDSP\ em média, quase todo pelo MEDIUM de navio já visto no treino (com MIX, +\nDSPThree). & \textbf{O resultado por gravação do IARA deve estar otimista, sobretudo no MEDIUM.} O split por navio é o que mede generalização. \\
+        4 & O acerto do LARGE depende do navio e cai com a distância (longe, soa como SMALL). A corcova de 31--86 Hz aparece em \nCorcUsLarge\% das passagens LARGE. & No IARA, \nCorcIaraLarge\% do LARGE tem corcova. \textbf{É o único padrão que se mantém em outro oceano}: o modelo treinado só no IARA reconhece \nIaUsMlpRecLarge--\nIaUsRfRecLarge\% dos LARGE da UniqueShip sem nunca tê-los visto. SMALL, MEDIUM e fundo mudam. \\
+        5 & Análise do fundo ainda parcial. O fundo do piloto cobre poucos dias; \textbf{com fundo de 2018--22 no treino, o SP subiu \nFnGanhoMin\ a \nFnGanhoMax\ pontos}, e ainda há fundo disponível a incorporar. & \textbf{A variedade de fundo no treino pesa no resultado.} O fundo do IARA vem de uma campanha só; vale testar fundo de outras datas. \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+%===========================================
+% SEÇÃO 1 - A BASE (COMPLETA)
+%===========================================
+\section{A Base UniqueShip}
+
+\begin{frame}
+    \centering
+    \huge A Base UniqueShip
+\end{frame}
+
+\begin{frame}{De Onde Vêm os Dados}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \begin{block}{\small UniqueShip (Ocean Networks Canada)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Estreito da Geórgia (Canadá), hidrofones fixos ICLISTEN 2523 e 2556 (\nBcHidA\% das passagens de navio no 2523).
+                    \item \textbf{\nBcNaviosTodos\ navios}, \nBcTrechos\ trechos de 5 s a 32 kHz (\nBcHoras\ h), de \nBcAnosMin\ a \nBcAnosMax; cada trecho com o MMSI e o comprimento do AIS.
+                    \item Distribuída em \textbf{\nBcZips\ zips} (\nBcGB\ GB): \nBcZipsVessel\ de navios e \nBcZipsBg\ de fundo.
+                    \item Classes pelos limiares do IARA: SMALL $<$ 50 m, MEDIUM 50--100 m, LARGE $\geq$ 100 m.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\small Passagem = a ``gravação'' da UniqueShip}
+                \scriptsize
+                \centering
+                \begin{tikzpicture}[x=0.42cm,y=0.5cm]
+                    \foreach \i in {0,...,11} {\draw[fill=peeblue!25,draw=peeblue] (\i,0) rectangle (\i+0.9,0.8);}
+                    \node[font=\tiny] at (6,1.3) {trechos de 5 s do mesmo MMSI e hidrofone, sem buraco};
+                    \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-0.2) -- (11.9,-0.2);
+                    \node[font=\tiny] at (6,-1.0) {1 passagem (mediana: \nDurSmallBase\ min no SMALL; \nDurBgBase\ min no fundo)};
+                \end{tikzpicture}\\[4pt]
+                \raggedright
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Limpeza do AIS: navio sem comprimento, $<$ 5 m ou com variação $>$ 10\% é descartado (\nBcNaviosDesc\ navios, \nBcPassDesc\ passagens).
+                    \item É a unidade do voto e do \textbf{split por gravação (passagem)}.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Composição da Base Completa}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lrrrrr|r|rrrr@{}}
+        \toprule
+        & \multicolumn{5}{c|}{UniqueShip completa} & & \multicolumn{4}{c}{IARA} \\
+        Classe & navios & passagens & horas & Simpson$^1$ & Shannon$^2$ & no piloto$^3$ & navios & gravações & Simpson$^1$ & Shannon$^2$ \\
+        \midrule
+        \tabin{tab_base_completa}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny\raggedright Em verde, onde a base completa supera o IARA: quantidade no SMALL e no LARGE, diversidade só no SMALL (no MEDIUM não há ganho).
+    \textbf{Diversidade} = quantos navios \emph{igualmente gravados} dariam a mesma distribuição das passagens; $p_i$ = fração das passagens (gravações) da classe que são do navio $i$.
+    $^1$ \textbf{Inverso do índice de Simpson} (Simpson, 1949): $D = 1 / \sum_i p_i^2$. Exemplo com 2 navios e 100 gravações: 50 e 50 $\to$ $1 \div (0{,}5^2 + 0{,}5^2) = 2$; 90 e 10 $\to$ $1 \div (0{,}9^2 + 0{,}1^2) \approx 1{,}2$: dois navios distintos, mas o modelo vê quase só um. Dominada pelos navios mais gravados.
+    $^2$ \textbf{Exponencial da entropia de Shannon} (Shannon, 1948; Hill, 1973): $D = \exp(-\sum_i p_i \ln p_i)$. Dá mais peso aos navios raros.
+    $^3$ Passagens usadas nos modelos (seção 2).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{SMALL: \nBcNaviosSmall\ navios, diversidade \nBcNeffSmall} (IARA: \nNeffIaraSmall). É o que motivou o uso da base.
+            \item \textbf{MEDIUM é raro na base inteira}: \nBcPassMedium\ passagens de \nBcNaviosMedium\ navios. Todo ele está no piloto.
+            \item \textbf{LARGE: muitos navios, mas poucos navios de linha dominam}: os 2 mais gravados somam \nBcLargeTopDoisPct\% das passagens LARGE (Simpson \nBcNeffLarge).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{A Base Completa no Tempo}
+    \footnotesize
+    \centering
+    \scriptsize\textbf{Período de gravação: \nBcDataIni\ a \nBcDataFim}\ (UTC), com \nBcNumLacunas\ lacunas (próximo slide)\\[4pt]
+    \textbf{Passagens por ano, base completa}\\[2pt]
+    \tiny\setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}lrrrrrrrrr@{}}
+        \toprule
+        & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & total \\
+        \midrule
+        \tabin{tab_anos_base}
+        \bottomrule
+    \end{tabular}\\[6pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Não há 2020 na UniqueShip}, nem navio nem fundo: não há gravações de \nBcDataFimDezenove\ a \nBcDataIniVinteUm; 2019 e 2021 têm menos passagens.
+            \item \textbf{A base termina em \nBcDataFim}: não há gravações mais recentes que essa data.
+            \item \textbf{A base tem fundo em todos os anos} (\nBcPassBackground\ passagens, \nBcHorasBackground\ h), espalhado pelos \nBcZipsBg\ zips de fundo.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Navios e Fundo por Mês na Base Completa}
+    \centering
+    \includegraphics[width=0.8\textwidth]{figuras/navios_mes_base.pdf}\\[-3pt]
+    {\tiny\raggedright Acima, navios distintos (MMSI) com passagem no mês; abaixo, horas de fundo no mês (painel próprio, pois o fundo não tem navio). Em cinza, meses sem gravação.
+    \textbf{O fundo não é gravado à parte}: é recortado da gravação contínua quando, pelo AIS (posições interpoladas), não há navio a até 8~km do hidrofone; intervalos de fundo com mais de 22~h foram descartados. Passagem de navio: um único navio a até 2~km e nenhum outro a até 4~km. As lacunas são períodos com dados ``não públicos ou não coletados'' (Hashemi et al., 2026).\par}
+    \vspace{0.02cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{0pt}
+            \item \textbf{\nBcMesesSemGrav\ dos \nBcMesesTotal\ meses não têm gravações}, em \nBcNumLacunas\ lacunas: \nBcLacunas.
+            \item \textbf{Até \nBcFimContinuo\ a gravação é contínua}; depois, a base vira campanhas de alguns meses, separadas por lacunas.
+            \item \textbf{Mediana por mês}: \nBcNavMesMedSmall\ navios SMALL, \nBcNavMesMedLarge\ LARGE e \nBcNavMesMedMedium\ MEDIUM (máximo de \nBcNavMesMaxMedium\ MEDIUM em um mês).
+            \item \textbf{O fundo acompanha as campanhas}: há fundo em \nBcBgMesesCom\ dos \nBcMesesComGrav\ meses com gravação (mediana de \nBcBgHorasMesMed\ h por mês). A exceção é \nBcBgMesSemFundo: a campanha só recomeça na noite de \nBcBgMesSemFundoDia\ (\nBcBgMesSemFundoPass\ passagens de navio no mês), e o primeiro trecho de fundo é de \nBcBgPrimeiroApos.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+% SEÇÃO 2 - O PILOTO
+%===========================================
+\section{O Piloto}
+
+\begin{frame}
+    \centering
+    \huge O Piloto
+\end{frame}
+
+\begin{frame}{Por Que um Piloto e Como Ele Foi Escolhido}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Por que um piloto}
+                \scriptsize
+                A base tem \nBcGB\ GB em \nBcZips\ zips de $\sim$\nBcZipGB\ GB, no Google Drive. Cada zip é baixado inteiro, e as extrações (LOFAR, MEL, HHT, DEMON) custam caro. \textbf{Foi escolhido um subconjunto} para testar as hipóteses antes de processar tudo.
+            \end{block}
+            \begin{block}{\small Como os zips foram escolhidos}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{Todos os \nBcZipsMedium\ zips de navio que têm algum MEDIUM}, a classe mais rara.
+                    \item \textbf{Mais 2 zips de fundo} (de \nBcZipsBg).
+                    \item Total: \nNZips\ zips, \nPilotoGB\ GB.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Das passagens aos modelos}
+                \scriptsize
+                \begin{tabular}{@{}lr@{}}
+                    Passagens que tocam os zips do piloto & \nFunilToca \\
+                    \quad inteiras dentro do piloto & \nFunilCompleta \\
+                    \quad $-$ navio descartado (AIS) & \nFunilDesc \\
+                    \quad $-$ curtas demais para uma janela & \nFunilSemJanela \\
+                    \textbf{Usadas nos modelos} & \textbf{\nNPass} \\
+                \end{tabular}
+            \end{block}
+            \begin{alertblock}{\small Quanto da base o piloto cobre}
+                \scriptsize
+                SMALL \nCoberturaSmall\%, \textbf{MEDIUM \nCoberturaMedium\%}, LARGE \nCoberturaLarge\%, fundo \textbf{\nCoberturaBackground\%} das passagens da base.\\[2pt]
+                O fundo ficou estreito (2 zips, \nNFundoPilotoDias\ dias). Por isso foi baixado depois o \textbf{fundo novo}: \nNFundoNovo\ passagens de 2018--22 (\nNFundoNovoDias\ dias), usado para testar e retreinar (seção 7).
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Composição do Piloto Comparada ao IARA}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.88}
+    \begin{tabular}{@{}lcc|cc|cc@{}}
+        \toprule
+        & \multicolumn{2}{c|}{\textbf{SMALL} ($<$ 50 m)} & \multicolumn{2}{c|}{\textbf{MEDIUM} (50--100 m)} & \multicolumn{2}{c}{\textbf{LARGE} ($\geq$ 100 m)} \\
+        & UniqueShip & IARA & UniqueShip & IARA & UniqueShip & IARA \\
+        \midrule
+        \tabin{tab_composicao_classes}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny\raggedright UniqueShip = piloto (\nNPass\ passagens). Em verde, o ganho do piloto sobre o IARA (SMALL e LARGE). $^{1,2}$ Diversidade de Simpson e de Shannon: definições no slide ``Composição da Base Completa''.
+    $^3$ Split por gravação (passagem); no IARA, o split do artigo. Comprimento: mediana por navio.\par}
+    \vspace{0.02cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{SMALL: diversidade \nNeffSmall\ contra \nNeffIaraSmall\ no IARA} (Shannon: \nShanSmall\ contra \nShanIaraSmall). É onde a UniqueShip mais acrescenta.
+            \item \textbf{MEDIUM quase não melhora em relação ao IARA}: diversidade \nNeffMedium\ contra \nNeffIaraMedium\ (\nRazaoNeffMedium\ vez; SMALL: \nRazaoNeffSmall\ vezes). Só \nNPassMedium\ passagens (IARA: \nGravIaraMedium).
+            \item \textbf{LARGE: muito mais navios, mas alguns navios de linha dominam as passagens} (menos que na base completa: os 2 mais gravados da base não entraram no piloto). Aqui as duas medidas discordam: Shannon, que valoriza os navios raros, favorece a UniqueShip (\nShanLarge\ contra \nShanIaraLarge); Simpson, que valoriza os mais gravados, favorece o IARA (\nNeffLarge\ contra \nNeffIaraLarge), porque na UniqueShip os 3 mais gravados somam \nLargeTopTresPct\% do LARGE.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{No Piloto, Poucos Navios Dominam as Classes?}
+    \begin{columns}[c]
+        \column{0.58\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{concentracao.pdf}
+        \column{0.4\textwidth}
+        \begin{block}{\small Como ler}
+            \scriptsize
+            Navios ordenados do mais para o menos gravado (eixo log). Curva que sobe rápido = classe dominada por poucos navios.
+        \end{block}
+        \begin{block}{\small Os 5 navios mais gravados}
+            \scriptsize
+            \centering
+            \begin{tabular}{lcc}
+                \toprule
+                & UniqueShip & IARA \\
+                \midrule
+                SMALL & \nTopCincoSmall\% & \nTopCincoIaraSmall\% \\
+                MEDIUM & \nTopCincoMedium\% & \nTopCincoIaraMedium\% \\
+                LARGE & \nTopCincoLarge\% & \nTopCincoIaraLarge\% \\
+                \bottomrule
+            \end{tabular}\\[2pt]
+            {\tiny \% das passagens (gravações) da classe.\par}
+        \end{block}
+    \end{columns}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        No IARA, 5 navios são \nTopCincoIaraSmall\% do SMALL (as lanchas de prático); na UniqueShip, \nTopCincoSmall\%. O MEDIUM fica concentrado nas duas bases. É o desenho que era buscado para o SMALL, mas não para o MEDIUM.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Composição do Piloto por Tipo de Navio}
+    \centering
+    \includegraphics[width=\textwidth]{composicao_tipos.pdf}
+
+    {\tiny Fração das passagens de cada classe por tipo (rótulo da UniqueShip); passagens / navios distintos nos segmentos maiores. ``Demais tipos'': tipos com menos de \nTipoLimite\% da classe e o rótulo \emph{other}. Detalhes no próximo slide.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \textbf{Cada classe tem um tipo dominante}: SMALL é \nTipoTopSmall\ (\nTipoTopPctSmall\%), LARGE é \nTipoTopLarge\ (\nTipoTopPctLarge\%). O MEDIUM é uma mistura pequena (resgate, pesca, carga, passageiros). Como no IARA, \textbf{tipo e tamanho andam juntos}: o modelo pode aprender o tipo e acertar o tamanho.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Tipos de Navio: Detalhe por Classe}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3pt}
+    \begin{tabular}[t]{@{}lrr@{}}
+        \toprule
+        \multicolumn{3}{c}{\textbf{SMALL}} \\
+        Tipo (AIS) & pass. (navios) & \% \\
+        \midrule
+        \tabin{tab_tipos_small}
+        \bottomrule
+    \end{tabular}\hspace{0.4cm}
+    \begin{tabular}[t]{@{}lrr@{}}
+        \toprule
+        \multicolumn{3}{c}{\textbf{MEDIUM}} \\
+        Tipo (AIS) & pass. (navios) & \% \\
+        \midrule
+        \tabin{tab_tipos_medium}
+        \bottomrule
+    \end{tabular}\hspace{0.4cm}
+    \begin{tabular}[t]{@{}lrr@{}}
+        \toprule
+        \multicolumn{3}{c}{\textbf{LARGE}} \\
+        Tipo (AIS) & pass. (navios) & \% \\
+        \midrule
+        \tabin{tab_tipos_large}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny Tipos em ordem decrescente de passagens; só os tipos presentes em cada classe. \% = fração das passagens da classe. Rótulos de tipo da própria UniqueShip (``Outros'' = \emph{other}).\par}
+    \vspace{2pt}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \textbf{Mais passagens não é mais navios}: no SMALL, Recreio tem \nNavRecreioSmall\ navios (\nPassPorNavioRecreio\ passagens por navio), contra \nNavRebocadorSmall\ do Rebocador (\nPassPorNavioRebocador\ por navio). Os rebocadores passam muitas vezes; os barcos de recreio, poucas.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Tipos de Navio: UniqueShip $\times$ IARA}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+    \begin{tabular}{@{}lrr|rr|rr@{}}
+        \toprule
+        & \multicolumn{2}{c|}{\textbf{SMALL}} & \multicolumn{2}{c|}{\textbf{MEDIUM}} & \multicolumn{2}{c}{\textbf{LARGE}} \\
+        Tipo & UniqueShip & IARA & UniqueShip & IARA & UniqueShip & IARA \\
+        \midrule
+        \tabin{tab_tipos_bases}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny \% das passagens (gravações) da classe; em negrito, $\geq$ 20\%. As bases usam nomes de tipo diferentes: para compará-las, cada tipo detalhado do IARA (campo \texttt{DETAILED TYPE}) foi colocado, neste trabalho, na categoria equivalente da UniqueShip (ex.: Bulk Carrier, Container Ship $\to$ Carga; Motor Hopper $\to$ Draga). ``Apoio offshore'' (supply, AHTS, tug/supply) não existe nos rótulos da UniqueShip.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{SMALL: tipos diferentes.} No IARA, \nPratIaraSmall\% é lancha de prático; na UniqueShip, \nPratUsSmall\%. Lá domina o rebocador (\nRebUsSmall\%; IARA \nRebIaraSmall\%).
+            \item \textbf{MEDIUM: quase nada em comum.} No IARA, draga e apoio offshore são \nMedIaraDragaOff\%; na UniqueShip, \nMedUsDragaOff\%.
+            \item \textbf{LARGE: os mesmos tipos}, carga e tanque (UniqueShip \nCargaUsLarge\% e \nTanqueUsLarge\%; IARA \nCargaIaraLarge\% e \nTanqueIaraLarge\%). É também a única classe cujo padrão (a corcova) se mantém entre as bases.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{O Piloto no Tempo}
+    \footnotesize
+    \centering
+    \scriptsize\textbf{Passagens por ano, piloto}\\[2pt]
+    \tiny\setlength{\tabcolsep}{4.5pt}
+    \begin{tabular}{@{}lrrrrrrrrr@{}}
+        \toprule
+        & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & total \\
+        \midrule
+        \tabin{tab_anos}
+        \bottomrule
+    \end{tabular}\\[6pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Navios: \nNAnosNavio\ anos} (2016--23, sem 2020, como a base), nos dois hidrofones.
+            \item \textbf{Fundo do piloto: só 2 blocos}, \nNFundoPilotoDias\ dias: inverno 2016-17 (meses \nFundoPilotoMesesA) e 2023 (meses \nFundoPilotoMesesB). Os navios de 2018--22 não têm fundo do mesmo período no piloto.
+            \item Por isso foi baixado o \textbf{fundo novo} (2018--22, \nNFundoNovoDias\ dias). Ele foi usado para testar e retreinar (seção 7), não nos 16 modelos.
+            \item No split por navio, o fundo é agrupado por dia: passagens do mesmo dia não ficam em treino e teste ao mesmo tempo.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Navios e Fundo por Mês no Piloto}
+    \centering
+    \vspace{-0.2cm}
+    \includegraphics[width=0.9\textwidth]{figuras/navios_mes_piloto.pdf}\\[-3pt]
+    {\tiny\raggedright Mesmo gráfico da base completa (seção 1), só com as passagens do piloto. Abaixo, horas de fundo no mês: do piloto (linha cheia) e do fundo novo (tracejada). Em cinza, meses sem nenhuma gravação na base.\par}
+    \vspace{0.02cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{0pt}
+            \item \textbf{Os navios do piloto cobrem todos os \nPilMesesNavio\ meses com gravação}: os zips com MEDIUM estão espalhados por todo o período. Mediana por mês: \nPilNavMesMedSmall\ navios SMALL, \nPilNavMesMedLarge\ LARGE e \nPilNavMesMedMedium\ MEDIUM (MEDIUM presente em \nPilMesesComMedium\ meses).
+            \item \textbf{O fundo do piloto está em só \nPilMesesFundo\ meses}, enquanto a base tem fundo em \nBcBgMesesCom: os 2 zips de fundo escolhidos cobrem poucos meses.
+            \item \textbf{O fundo novo preenche \nPilMesesFundoNovo\ meses de 2018--22}, onde o piloto tinha navio mas não tinha fundo.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Distância, Duração e Velocidade das Passagens do Piloto}
+    \centering
+    \vspace{0.1cm}
+    \includegraphics[width=0.8\textwidth]{disposicao.pdf}\\[-2pt]
+    {\tiny\raggedright \textbf{Como ler}: o eixo y é a \% das passagens da classe com valor \emph{até} o x. Ex.: na linha de 500 m, a curva SMALL está em \nDistPertoSmall\%, ou seja, \nDistPertoSmall\% das passagens SMALL chegaram a 500 m do hidrofone ou menos. A curva cruza 50\% na mediana e chega a 100\% no \textbf{maior} valor da classe (ex.: nenhum MEDIUM passa de \nSogMaxMedium\ nós). Distância e velocidade pelo AIS (o fundo não tem navio). As curvas de distância chegam a 100\% em 2 km porque a base só aceita navio a até 2 km (Hashemi et al., 2026).\par}
+    \vspace{0.02cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Mais distantes que no IARA}: só \nDistPertoSmall\% (SMALL), \nDistPertoMedium\% (MEDIUM) e \nDistPertoLarge\% (LARGE) chegam a 500 m do hidrofone (IARA: todas). Mediana: SMALL \nDistMedSmall\ m, MEDIUM \nDistMedMedium\ m, LARGE \nDistMedLarge\ m.
+            \item \textbf{Passagens de navio são curtas; o fundo é longo}: mediana de \nDurSmall\ min (SMALL), \nDurMedium\ min (MEDIUM) e \nDurLarge\ min (LARGE); até 10 min ficam \nDurAteDezSmall\%, \nDurAteDezMedium\% e \nDurAteDezLarge\%. O LARGE é o mais curto e o mais concentrado (curva verde sobe primeiro). O fundo começa em \nDurBgMin\ min (mediana \nDurBg\ min). Os degraus vêm das durações em minutos inteiros.
+            \item \textbf{A velocidade típica cresce com o tamanho, mas as faixas se sobrepõem}: mediana SMALL \nSogSmall, MEDIUM \nSogMedium\ e LARGE \nSogLarge\ nós; a metade central vai de \nSogQaSmall--\nSogQcSmall\ (SMALL), \nSogQaMedium--\nSogQcMedium\ (MEDIUM) e \nSogQaLarge--\nSogQcLarge\ nós (LARGE). SMALL e MEDIUM se misturam; o LARGE se destaca mais.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+% SEÇÃO 2 - COMO FORAM REALIZADOS OS TREINAMENTOS
+%===========================================
+\section{Como Foram Realizados os Treinamentos}
+
+\begin{frame}
+    \centering
+    \huge Como Foram Realizados os Treinamentos
+\end{frame}
+
+\begin{frame}{Extrações, Modelos e Splits}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small 4 extrações $\times$ 4 modelos = 16 combinações}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{LOFAR}: 0--8 kHz, 1.024 faixas, NORM\_L2, janelas de 5,12 s (igual ao IARA).
+                    \item \textbf{MEL}: 256 faixas, NORM\_L2 por quadro.
+                    \item \textbf{HHT modificada} (Sarno Filho et al., 2025): variante \textbf{EMD} (não a VMD) + Hilbert, 256 faixas de 1--1000 Hz.
+                    \item \textbf{DEMON}: 253 faixas, janelas de 10,24 s a cada 5,12 s.
+                    \item \textbf{Modelos} (hiperparâmetros do IARA): MLP 32-16; SVM (Nyström + SGD); RF (100 árvores); BiGRU com atenção (sequências de 15 janelas).
+                    \item 20 janelas centrais por passagem; a classe da passagem é o \textbf{voto das janelas}.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small Dois splits, 5x2cv (10 folds)}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{Split por navio}: todas as passagens de um navio ficam do mesmo lado; o fundo, agrupado por dia. Mede a generalização para navios nunca vistos.
+                    \item \textbf{Split por gravação (passagem)}: cada passagem cai de um lado; passagens do mesmo navio podem estar no treino e no teste. É o critério do artigo do IARA (Silva et al., 2025).
+                \end{itemize}
+            \end{block}
+            \begin{block}{\small Métrica}
+                \scriptsize
+                \centering $\text{SP}=\sqrt{\bar{r}_{\text{arit}} \cdot \bar{r}_{\text{geom}}}$, \ $\bar{r}_{\text{arit}} = \tfrac{1}{N}\sum_c r_c$, \ $\bar{r}_{\text{geom}} = \big(\prod_c r_c\big)^{1/N}$\\[1pt]
+                \raggedright\tiny $r_c$ = recall da classe $c$; $N$ = nº de classes. O SP é a \textbf{média geométrica entre a média aritmética e a média geométrica} dos recalls. Um recall zero zera $\bar{r}_{\text{geom}}$ e o SP do fold. Resultados = média de 10 folds.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{O Áudio das Duas Bases}
+    \footnotesize
+    \centering
+    \scriptsize\setlength{\tabcolsep}{6pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+        \toprule
+        & IARA & UniqueShip \\
+        \midrule
+        Taxa de amostragem & 48 kHz & \nFsUs\ kHz \\
+        Formato & WAV & WavPack (\texttt{.wv}, sem perdas, 32 bits) \\
+        Unidade & uma gravação por passagem do navio & trechos de 5 s (\nBcTrechos\ na base; \nPilTrechos\ no piloto) \\
+        Organização & pastas por campanha (A, B, \dots) & zips de $\sim$9 GB; dentro deles, uma pasta por navio (MMSI) \\
+        Rótulo & tamanho do navio (comprimento) & tipo do navio; o tamanho vem do AIS \\
+        \bottomrule
+    \end{tabular}\\[8pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item O IARA já entrega a passagem inteira; na UniqueShip, a passagem é \textbf{reconstruída} a partir dos trechos de 5 s consecutivos do mesmo navio.
+            \item Os trechos foram lidos \textbf{direto de dentro dos zips} e decodificados (WavPack) em memória, sem descompactar a base no disco.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Visão Geral das Extrações em Espectrogramas}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3.5pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllllll@{}}
+        \toprule
+        & \multicolumn{2}{c}{Redução da taxa (decimação)} & Taxa & & & \\
+        \cmidrule(lr){2-3}
+        Extração & IARA & UniqueShip & resultante & Janela de análise & Saída & Normalização \\
+        \midrule
+        \tabin{tab_parametros}
+        \bottomrule
+    \end{tabular}}\\[8pt]
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Só o fator de decimação mudou}: ele foi escolhido para que a taxa resultante seja a mesma do IARA. Daí em diante, a conta é feita pela \textbf{própria função do IARA}, com os mesmos parâmetros.
+            \item Com a mesma taxa resultante, a grade de frequência e a de tempo ficam idênticas às do IARA.
+            \item Como as taxas de partida são diferentes, o fator também é, em todas as extrações: 3 contra 2 (LOFAR, MEL), \nDemonDecIara\ contra \nDemonDecUs\ (DEMON), \nHhtDecIara\ contra \nHhtDecUs\ (HHT).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+% SEÇÃO 3 - RESULTADOS COM 4 CLASSES
+%===========================================
+\section{Resultados com 4 Classes}
+
+\begin{frame}
+    \centering
+    \huge Resultados com 4 Classes
+\end{frame}
+
+\begin{frame}{SP dos 16 Modelos nos Dois Splits}
+    \footnotesize
+    \centering
+    \scriptsize\setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lcccc|cccc@{}}
+        \toprule
+        & \multicolumn{4}{c|}{Split por navio} & \multicolumn{4}{c}{Split por gravação (passagem)} \\
+        Modelo & LOFAR & MEL & HHT mod. & DEMON & LOFAR & MEL & HHT mod. & DEMON \\
+        \midrule
+        \tabin{tab_sp4}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny SP médio de 10 folds, teste só na UniqueShip. Verde = melhor do split. Vermelho$^n$ = SP zerado em $n$ folds (algum recall foi zero).\par}
+    \vspace{0.15cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Em navios nunca vistos, o melhor SP é \nSpNavioMax}: MLP e BiGRU ficam à frente; MEL é a extração mais estável.
+            \item \textbf{O RF zera o SP} em todos os folds: nunca prevê MEDIUM e quase não reconhece o fundo (só \nNBgPiloto\ passagens).
+            \item \textbf{No split por gravação (passagem)} o SP sobe em quase todas as combinações (melhor: \nSpPassMax). A seção 5 mostra de onde vem a diferença.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: MLP (Split por Navio)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_mlp.pdf}
+
+    {\tiny Por passagem (voto das janelas), somando os 10 testes do 5x2cv. Cada linha soma 100\%: a diagonal é o recall. SP no título = média por fold.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{LOFAR e MEL: SMALL, LARGE e fundo acima de 75\%; MEDIUM vira SMALL.}
+            \item \textbf{HHT e DEMON perdem metade do SMALL} para MEDIUM, fundo e (no DEMON) LARGE. A HHT ganha MEDIUM e fundo, e por isso tem o maior SP; não é porque separa melhor os tamanhos: o MEDIUM vai para SMALL quase tanto quanto fica (\nHhtMedSmall\% $\times$ \nHhtMedMed\%).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: SVM (Split por Navio)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_svm.pdf}
+
+    {\tiny Mesma leitura do slide anterior.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item O SVM repete a MLP, com \textbf{mais fundo virando SMALL} em todas as extrações. O fundo é a classe com menos exemplos; o SVM parece compensar isso pior que a MLP.
+            \item DEMON: o SVM manda parte do SMALL e do MEDIUM para LARGE; é a extração que mais confunde os navios entre si.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: RF (Split por Navio)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_rf.pdf}
+
+    {\tiny Mesma leitura dos slides anteriores.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O RF quase não reconhece o fundo}: a maior parte vai para SMALL. Com \nNBgPiloto\ passagens de fundo contra milhares de navio, o peso balanceado das árvores não basta.
+            \item \textbf{O RF nunca prevê MEDIUM}; por isso o SP é zero em todos os folds. No DEMON, ainda manda a maior parte do SMALL para LARGE.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: BiGRU (Split por Navio)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_bigru.pdf}
+
+    {\tiny Mesma leitura dos slides anteriores.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item A BiGRU segue a MLP em MEL e HHT. No LOFAR, perde metade do fundo para SMALL; no DEMON, mais SMALL vira LARGE.
+            \item Ver a sequência das janelas não muda o quadro: \textbf{o que limita é o MEDIUM}, não o modelo.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Para Onde Vão os Erros}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.54\textwidth}
+            \centering
+            \tiny\setlength{\tabcolsep}{2.5pt}
+            \begin{tabular}{@{}llrrrrr@{}}
+                \toprule
+                & & MEDIUM & LARGE & SMALL & SMALL & BG \\
+                Entrada & Modelo & $\to$ SMALL & $\to$ SMALL & $\to$ LARGE & $\to$ BG & $\to$ SMALL \\
+                \midrule
+                \tabin{tab_erros}
+                \bottomrule
+            \end{tabular}\\[2pt]
+            {\tiny \% da classe real, split por navio, 10 folds somados.\par}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \begin{alertblock}{Leitura}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{2pt}
+                    \item \textbf{MEDIUM $\to$ SMALL} (\nErrMedSmallMin--\nErrMedSmallMax\%): em \nErrMedSmallN\ das 16 combinações, mais da metade do MEDIUM vira SMALL. O modelo não separa 50--100 m de $<$ 50 m, como no IARA.
+                    \item \textbf{LARGE $\to$ SMALL} (\nErrLargeSmallMin--\nErrLargeSmallMax\%) é o erro principal do LARGE, como no IARA: LARGE sem a corcova grave soa como barco pequeno.
+                    \item \textbf{Fundo $\to$ SMALL} varia muito (\nErrBgSmallMin--\nErrBgSmallMax\%): depende de o modelo dar peso à classe pequena do fundo.
+                    \item \textbf{SMALL $\to$ fundo} só aparece na HHT e no DEMON (até \nErrSmallBgMax\%).
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 4 - POR NAVIO E POR PASSAGEM
+%===========================================
+\section{Por Navio e por Gravação (Passagem)}
+
+\begin{frame}
+    \centering
+    \huge Por Navio e por Gravação (Passagem)
+\end{frame}
+
+\begin{frame}{Split por Navio $\times$ Split por Gravação (Passagem)}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.88}
+    \begin{tabular}{@{}llrrrrrrrrrr@{}}
+        \toprule
+        & & \multicolumn{2}{c}{SP} & \multicolumn{2}{c}{SMALL} & \multicolumn{2}{c}{MEDIUM} & \multicolumn{2}{c}{LARGE} & \multicolumn{2}{c}{BACKGROUND} \\
+        \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+        Entrada & Modelo & navio & pass. & navio & pass. & navio & pass. & navio & pass. & navio & pass. \\
+        \midrule
+        \tabin{tab_split}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny Recall (\%) por classe, 4 classes, teste na UniqueShip, média de 10 folds.\par}
+    \vspace{0.1cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        Ganho médio do split por passagem: SP +\nDSP; SMALL +\nDSmall, \textbf{MEDIUM +\nDMedium}, LARGE +\nDLarge, fundo +\nDBg. O MEDIUM vai de \nMedNavioMin--\nMedNavioMax\% para \nMedPassMin--\nMedPassMax\%, como no IARA.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: MLP, Split por Gravação (Passagem)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_passagem_mlp.pdf}
+
+    {\tiny As matrizes da MLP no split por navio estão na seção 4. 10 folds somados.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        A diagonal do MEDIUM é a que mais cresce em relação ao split por navio, mas \textbf{o MEDIUM ainda vai muito para SMALL}. SMALL, LARGE e fundo mudam pouco (em média, nos 16 modelos: SMALL +\nDSmall, LARGE +\nDLarge, fundo +\nDBg\ pontos).
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Split por Passagem: o Navio Já Estava no Treino?}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.56\textwidth}
+            \centering
+            \tiny\setlength{\tabcolsep}{3pt}
+            \begin{tabular}{@{}llrrrrrrrrr@{}}
+                \toprule
+                & & \multicolumn{3}{c}{SMALL} & \multicolumn{3}{c}{MEDIUM} & \multicolumn{3}{c}{LARGE} \\
+                \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+                Entrada & Modelo & visto & novo & navio & visto & novo & navio & visto & novo & navio \\
+                \midrule
+                \tabin{tab_visto}
+                \bottomrule
+            \end{tabular}\\[2pt]
+            {\tiny Recall (\%) no split por passagem, separando as passagens de teste cujo navio tem outra passagem no treino (visto) das que não têm (novo). ``navio'' = recall no split por navio.\par}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \begin{block}{\small Quanto do teste é navio visto}
+                \scriptsize
+                SMALL \nVistoSmall\%, MEDIUM \nVistoMedium\%, LARGE \nVistoLarge\% das passagens de teste.
+            \end{block}
+            \begin{alertblock}{Leitura}
+                \scriptsize
+                Visto $-$ novo, média nos \nNCombVisto\ modelos: SMALL +\nGapVistoSmall, \textbf{MEDIUM +\nGapVistoMedium}, LARGE \nGapVistoLarge\ pontos. \textbf{No MEDIUM, o ganho é memória do navio}: em navio novo o recall fica no nível do split por navio. No SMALL a diferença é pequena. \textbf{No LARGE é o contrário}: navio novo acerta mais em \nNovoMaiorLarge\ de \nNCombVisto\ modelos (mediana de distância: \nDistLargeNovo\ m contra \nDistLargeVisto\ m no visto); o ganho do LARGE vem de outra coisa, a investigar.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{LARGE Acertadas e Erradas: a Corcova Grave na UniqueShip}
+    \centering
+    \includegraphics[width=0.66\textwidth]{large_espectro_us.pdf}\\[-2pt]
+    {\tiny LOFAR médio por passagem (sem normalização), média do grupo; faixa = IC 95\% da média. MLP LOFAR, split por navio, 5 testes por passagem. \textbf{Acertadas}: LARGE nos 5 testes; \textbf{oscilam}: às vezes; \textbf{erradas}: nunca. Mesma análise do slide 23 de 16/11 (IARA, CNN LOFAR).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O mesmo padrão do IARA}: as LARGE acertadas (\nLgPctAcert\% de \nLgNTot) têm a corcova grave, com pico em \nLgPicoHzAcertadas\ Hz (\nLgPicoAcertadas\ dB); as erradas quase não têm (nível médio na banda 31--86 Hz: \nLgBandaAcertadas\ dB $\times$ \nLgBandaErradas\ dB). As que oscilam ficam no meio (\nLgBandaOscilam\ dB).
+            \item Na banda 31--86 Hz, comparando uma acertada com uma errada, a acertada tem mais energia em \textbf{\nLgAucBanda\% dos pares}.
+            \item \textbf{As LARGE erradas parecem SMALL}: na banda, a curva vermelha fica no nível do SMALL (\nLgBandaRefSmall\ dB) e do fundo (\nLgBandaRefBackground\ dB).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{SMALL Acertadas e Erradas: as Erradas Têm a Corcova}
+    \centering
+    \includegraphics[width=0.66\textwidth]{small_espectro_us.pdf}\\[-2pt]
+    {\tiny Mesma análise do slide anterior, para as passagens SMALL. LOFAR médio por passagem (sem normalização), média do grupo; faixa = IC 95\% da média. MLP LOFAR, split por navio, 5 testes por passagem. Tracejadas: média de todas as passagens de cada classe.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O espelho do LARGE}: as SMALL acertadas (\nSmPctAcert\% de \nSmNTot) \textbf{não} têm corcova (\nSmBandaAcertadas\ dB na banda 31--86 Hz, como o SMALL em geral). As \textbf{erradas} (\nSmNErradas) têm: pico em \nSmPicoHzErradas\ Hz (\nSmPicoErradas\ dB), perto da curva LARGE (todas).
+            \item Para onde vão as SMALL sempre erradas: \nSmDestLarge\% viram LARGE e \nSmDestBackground\% viram fundo.
+            \item Junto com o slide anterior: \textbf{a corcova grave parece pesar na decisão LARGE $\times$ SMALL}. LARGE sem corcova tende a virar SMALL; SMALL com corcova tende a virar LARGE.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Acerto por Passagem: LARGE e a Distância}
+    \centering
+    \includegraphics[width=0.92\textwidth]{acerto_distancia_large.pdf}\\[-2pt]
+    {\tiny MLP, 4 classes, split por navio, 10 folds somados; uma cor por extração. Distância mínima gravada ao hidrofone pelo AIS. Entre parênteses: nº de passagens LARGE na faixa.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Nas quatro extrações, o acerto do LARGE cai com a distância}, e o erro para SMALL sobe: de $<$ 0,5 km para $\geq$ 1,5 km, o acerto vai de \nDistLargePertoLofar\% para \nDistLargeLongeLofar\% no LOFAR, \nDistLargePertoMel\% $\to$ \nDistLargeLongeMel\% no MEL e \nDistLargePertoHht\% $\to$ \nDistLargeLongeHht\% na HHT.
+            \item \textbf{O DEMON é o mais sensível}: \nDistLargePertoDemon\% $\to$ \nDistLargeLongeDemon\%; longe, \nDistLargeErrLongeDemon\% dos LARGE viram SMALL.
+            \item A faixa $\geq$ 1,5 km tem poucas passagens (\nDistLargeNLonge); no IARA (até 500 m), só existe a primeira faixa.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Acerto por Passagem: SMALL e a Distância}
+    \centering
+    \includegraphics[width=0.92\textwidth]{acerto_distancia_small.pdf}\\[-2pt]
+    {\tiny MLP, 4 classes, split por navio, 10 folds somados; uma cor por extração. Distância mínima gravada ao hidrofone pelo AIS. Entre parênteses: nº de passagens SMALL na faixa.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{No LOFAR e no MEL, o acerto do SMALL não cai com a distância} (LOFAR \nDistSmallPertoLofar\% $\to$ \nDistSmallLongeLofar\%; MEL \nDistSmallPertoMel\% $\to$ \nDistSmallLongeMel\%), e quase nenhum SMALL vira fundo (\nDistSmallErrLongeLofar\% longe, no LOFAR).
+            \item \textbf{Na HHT e no DEMON}, o acerto é mais baixo e quase não muda (HHT \nDistSmallPertoHht\% $\to$ \nDistSmallLongeHht\%; DEMON \nDistSmallPertoDemon\% $\to$ \nDistSmallLongeDemon\%); o erro para fundo cresce com a distância (HHT \nDistSmallErrPertoHht\% $\to$ \nDistSmallErrLongeHht\%; DEMON \nDistSmallErrPertoDemon\% $\to$ \nDistSmallErrLongeDemon\%).
+            \item \textbf{No SMALL, a extração pesa mais que a distância}.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Acerto por Passagem: CPA, Hidrofone, Velocidade e Ano}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.52\textwidth}
+            \centering
+            \tiny\setlength{\tabcolsep}{4pt}
+            \begin{tabular}{@{}llrrr@{}}
+                \toprule
+                Fator & Nível & SMALL & MEDIUM & LARGE \\
+                \midrule
+                \tabin{tab_fatores}
+                \bottomrule
+            \end{tabular}\\[2pt]
+            {\tiny Recall (\%) da MLP LOFAR, split por navio, 10 folds somados; entre parênteses, nº de passagens.\par}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \begin{alertblock}{Leitura}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{2pt}
+                    \item \textbf{CPA e hidrofone mudam pouco} o SMALL e o LARGE.
+                    \item \textbf{LARGE lento erra mais}: abaixo de 10 nós o recall cai bastante (poucos navios grandes andam devagar).
+                    \item \textbf{LARGE de 2021--23 erra mais} que o de 2016--19. A corcova do LARGE também fica menos frequente (\nCorcLargeAntes\% $\to$ \nCorcLargeDepois\% das passagens). O ano parece agir como fator de ambiente (estação, ruído), que o split por navio não controla.
+                    \item O MEDIUM fica baixo em todos os níveis.
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 5 - TRÊS CLASSES
+%===========================================
+\section{Juntando SMALL e MEDIUM}
+
+\begin{frame}
+    \centering
+    \huge Juntando SMALL e MEDIUM:\\[4pt] \texttt{MIX\_SMALL\_MEDIUM}, LARGE e BACKGROUND
+\end{frame}
+
+\begin{frame}{SP com MIX\_SMALL\_MEDIUM (Navios $<$ 100 m)}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{0.82}
+    \begin{tabular}{@{}llrrrrrrrr@{}}
+        \toprule
+        & & SP 4 cl. & \multicolumn{3}{c}{SP 3 classes, UniqueShip} & \multicolumn{3}{c}{Recall (\%) treino MIX} & SP 3 cl. \\
+        \cmidrule(lr){4-6}\cmidrule(lr){7-9}
+        Entrada & Modelo & navio & treino MIX & juntando$^1$ & passagem$^2$ & MIX & LARGE & BG & IARA$^3$ \\
+        \midrule
+        \tabin{tab_sp3}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny Split por navio, salvo $^2$. $^1$ 4 classes, SMALL e MEDIUM juntados depois do voto. $^2$ Split por gravação (passagem), treino MIX. $^3$ Treino MIX na UniqueShip, teste no IARA inteiro.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        Tirar a fronteira dos 50 m sobe o SP de \nGanhoThreeMin\ a \nGanhoThreeMax\ pontos (MLP MEL \nSpThreeMlpMel; MLP LOFAR \nSpThreeMlpLofar). \textbf{Treinar com MIX $\approx$ juntar as previsões} (diferença $<$ 3 pontos em \nMixJuntandoN\ de 16): o modelo de 4 classes já tratava SMALL e MEDIUM como uma coisa só, como no IARA. \textbf{Com MIX, o split por passagem ganha só +\nDSPThree} (com 4 classes, +\nDSP): a inflação estava no MEDIUM.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Matrizes de Confusão: MLP com MIX\_SMALL\_MEDIUM}
+    \centering
+    \includegraphics[width=0.92\textwidth]{confusao_mix_mlp.pdf}
+
+    {\tiny Split por navio, teste na UniqueShip, 10 folds somados.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item Dentro do MIX, o SMALL e o MEDIUM são reconhecidos igualmente (LOFAR: \nMixAcertaSmallLofar\% e \nMixAcertaMediumLofar\%; MEL: \nMixAcertaSmallMel\% e \nMixAcertaMediumMel\%): o MEDIUM só ``falhava'' por ser chamado de SMALL.
+            \item O erro restante é o de antes: LARGE $\leftrightarrow$ MIX e fundo $\to$ MIX.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{O Mesmo Modelo no IARA}
+    \centering
+    \includegraphics[width=0.92\textwidth]{confusao_mix_mlp_iara.pdf}
+
+    {\tiny MLP treinada com MIX na UniqueShip (split por navio), aplicada às \nNIaraGrav\ gravações do IARA. 10 modelos, previsões somadas.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O LARGE transfere} (\nIaraLargeMin--\nIaraLargeMax\% nos 16 modelos). \textbf{O fundo do IARA não} (no máximo \nIaraBgMax\%): no LOFAR, \nIaraBgMixLofar\% vira MIX e \nIaraBgLargeLofar\% vira LARGE.
+            \item O MIX do IARA fica entre \nIaraMixMin\ e \nIaraMixMax\% na MLP: muitos barcos pequenos do IARA têm a corcova e viram LARGE.
+            \item SP no IARA: no máximo \nSpThreeIaraMax.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+% SEÇÃO 6 - FUNDOS
+%===========================================
+\section{Os Fundos}
+
+\begin{frame}
+    \centering
+    \huge Os Fundos
+\end{frame}
+
+\begin{frame}{Os Fundos São Diferentes Entre Si}
+    \centering
+    \includegraphics[width=0.66\textwidth]{fundos_espectro.pdf}\\[-2pt]
+    \tiny\setlength{\tabcolsep}{3.5pt}
+    \begin{tabular}{@{}lrrrrrr@{}}
+        \toprule
+        Fundo & passagens & dias & grave $<$ 31 Hz & corcova & com corcova & reconhecido$^1$ \\
+        \midrule
+        \tabin{tab_fundos}
+        \bottomrule
+    \end{tabular}\\[1pt]
+    {\tiny LOFAR médio da passagem (gravação) ÷ média do espectro; ``grave'' e ``corcova'' = mediana dessa razão abaixo de 31 Hz e em 31--86 Hz; com corcova = razão $\geq$ 1,3. $^1$ \% classificado como fundo pela MLP LOFAR treinada no piloto (split por navio).\par}
+\end{frame}
+
+\begin{frame}{Os Fundos: Leitura}
+    \footnotesize
+    \begin{itemize}
+        \setlength{\itemsep}{4pt}
+        \item \textbf{O fundo da UniqueShip tem muito mais grave} abaixo de 31 Hz que o do IARA (mediana \nGraveFundoUs\ $\times$ \nGraveFundoIara\ vezes a média do espectro), possivelmente ruído do local ou do hidrofone. O modelo da UniqueShip aprende ``muito grave = fundo'', e o fundo do IARA não tem isso.
+        \item \textbf{O fundo muda com a estação}: no piloto, o de 2023 (verão e outono) tem corcova em 31--86 Hz; o de 2016-17 (inverno), quase nunca. Juntando piloto e fundo novo, \nBgCorcVerao\% das passagens de verão têm corcova, contra \nBgCorcInverno\% das de inverno.
+        \item \textbf{Treinado só com o fundo do piloto}, o modelo acerta \nBgNovoSem\% do fundo novo (2018--22). \textbf{Com o fundo novo no treino, acerta \nBgNovoCom\%}.
+        \item \textbf{O fundo do IARA (campanha E)}: \nBgIaraTransf\% com o modelo treinado só no piloto.
+        \item Leitura: \textbf{``fundo'' não é uma classe fixa}; depende do local, do hidrofone e da época. O fundo do IARA vem só da campanha E, e por isso talvez também seja estreito. A análise ainda é parcial: há mais fundo da UniqueShip a usar.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Fundo de Mais Anos no Treino}
+    \centering
+    \includegraphics[width=0.78\textwidth]{small_fundo_ano_casado.pdf}\\[-3pt]
+    {\tiny Regressão logística no espectro médio da passagem; teste num ano nunca visto, com SMALL e fundo do mesmo ano e navios novos; 20 repetições.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        Com o fundo do piloto, SMALL $\times$ fundo separava bem dentro do período (AUC \nAucDentro) e ao acaso fora dele (\nAucFora). \textbf{Com fundo de todos os anos no treino}, a separação num ano nunca visto sobe: LOFAR \nAucCasadoPilotoLofar\ $\to$ \nAucCasadoTodosLofar; MEL \nAucCasadoPilotoMel\ $\to$ \nAucCasadoTodosMel\ (médias). \textbf{A variedade do fundo parece ser o limite}, não a falta de pista.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Retreino dos Modelos com o Fundo Novo}
+    \centering
+    \includegraphics[width=0.8\textwidth]{fundo_novo_recall.pdf}\\[-3pt]
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \centering
+            \tiny\setlength{\tabcolsep}{3pt}
+            \begin{tabular}{@{}llrrr@{}}
+                \toprule
+                Entrada & Modelo & SP & fundo & SMALL \\
+                \midrule
+                \tabin{tab_fundo_novo}
+                \bottomrule
+            \end{tabular}\\[1pt]
+            {\tiny Sem $\to$ com fundo novo no treino; teste: piloto + fundo novo, split por navio.\par}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Leitura}
+                \tiny
+                SP +\nFnGanhoMin\ a +\nFnGanhoMax\ pontos, pago com alguns pontos de SMALL (barcos fracos ou distantes passam a ser chamados de fundo). Ainda há fundo a incorporar. Para o IARA: \textbf{vale testar mais variedade de fundo}.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Retreino com o Fundo Novo: SP e Recall por Classe}
+    \centering
+    \scriptsize\setlength{\tabcolsep}{5pt}
+    \begin{tabular}{@{}lllrrrrr@{}}
+        \toprule
+        Entrada & Modelo & Fundo no treino & SP & SMALL & MEDIUM & LARGE & BG \\
+        \midrule
+        \tabin{tab_fundo_novo_completo}
+        \bottomrule
+    \end{tabular}\\[3pt]
+    {\tiny Recall (\%) e SP: média dos 10 testes do 5x2cv, split por navio; teste = piloto + fundo novo (por passagem, voto das janelas).\par}
+    \vspace{0.15cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \textbf{O ganho de SP vem quase todo do fundo}: o recall de BG passa de \nFnRecBgSemMin--\nFnRecBgSemMax\% para \nFnRecBgComMin--\nFnRecBgComMax\%. LARGE não muda, SMALL perde alguns pontos e \textbf{MEDIUM segue abaixo do acaso (25\%)} em todos os modelos, com ou sem fundo novo: o fundo novo não resolve SMALL $\times$ MEDIUM.
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Retreino com o Fundo Novo: Matrizes de Confusão (LOFAR)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_fundo_novo_lofar.pdf}
+
+    {\tiny Por passagem (voto das janelas), somando os 10 testes do 5x2cv; teste = piloto + fundo novo, split por navio. Cada linha soma 100\%: a diagonal é o recall. SP no título = média por fold.\par}
+\end{frame}
+
+\begin{frame}{Retreino com o Fundo Novo: Matrizes de Confusão (MEL)}
+    \centering
+    \includegraphics[width=0.98\textwidth]{confusao_fundo_novo_mel.pdf}
+
+    {\tiny Mesma montagem do slide anterior, com entrada MEL.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura (LOFAR e MEL)}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{Sem fundo novo, o fundo vira SMALL}: \nFnBgSmallSemMin--\nFnBgSmallSemMax\% das passagens de fundo. Com fundo novo, \nFnBgSmallComMin--\nFnBgSmallComMax\%.
+            \item \textbf{O custo é pequeno}: SMALL chamado de fundo sobe de \nFnSmallBgSemMin--\nFnSmallBgSemMax\% para \nFnSmallBgComMin--\nFnSmallBgComMax\%.
+            \item \textbf{MEDIUM continua indo para SMALL} (\nFnMedSmallComMin--\nFnMedSmallComMax\% com fundo novo); o recall de MEDIUM fica em \nFnMedMedComMin--\nFnMedMedComMax\%.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+%===========================================
+% SEÇÃO 7 - PADRÕES E TRANSFERÊNCIA
+%===========================================
+\section{Padrões e Transferência}
+
+\begin{frame}
+    \centering
+    \huge Padrões e Transferência
+\end{frame}
+
+\begin{frame}{As Quatro Classes no IARA e na UniqueShip}
+    \centering
+    \includegraphics[width=0.86\textwidth]{classes_espectro_iara_us.pdf}\\[-2pt]
+    {\tiny LOFAR médio por gravação (IARA, todas) ou passagem (UniqueShip, passagens de teste), sem normalização; média da classe; faixa = IC 95\% da média. Mesma grade de frequência nas duas bases (16 kHz após a decimação).\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O que se repete}: o LARGE tem a corcova grave nas duas bases, com topo médio na mesma faixa de \nClIaPicoHzLarge\ Hz (\nClIaPicoLarge\ e \nClUsPicoLarge\ dB). Acima de 200 Hz, as quatro classes ficam próximas nas duas bases.
+            \item \textbf{Ressalva}: as faixas do LOFAR têm \nClLargura\ Hz. Interpolando o topo, ele fica em \nClIaTopoInterp\ Hz no IARA (IC 95\%: \nClIaTopoIcA--\nClIaTopoIcB) e \nClUsTopoInterp\ Hz na UniqueShip (\nClUsTopoIcA--\nClUsTopoIcB; sorteio de navios): \textbf{a mesma região, não a mesma frequência exata}.
+            \item \textbf{O que muda}: no IARA, SMALL e MEDIUM também têm nível alto na banda 31--86 Hz (\nClIaBandaSmall\ e \nClIaBandaMedium\ dB); na UniqueShip, ficam baixos (\nClUsBandaSmall\ e \nClUsBandaMedium\ dB). Por isso, a diferença LARGE $-$ SMALL na banda é menor no IARA (\nClIaContrasteLS\ dB) que na UniqueShip (\nClUsContrasteLS\ dB).
+            \item \textbf{Abaixo de 20 Hz} (painéis de 0--30 Hz): na UniqueShip, a faixa de \nClPrimHz\ Hz é muito alta, sobretudo no fundo (\nClUsPrimBackground\ dB; SMALL \nClUsPrimSmall, LARGE \nClUsPrimLarge); no IARA, fica entre \nClIaPrimLarge\ e \nClIaPrimBackground\ dB. Ruído do ambiente (corrente, fixação do hidrofone) é uma possibilidade, não verificada.
+            \item No IARA, o fundo tem um pico em \nClIaBgPicoHz\ Hz que não aparece na UniqueShip.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{As Quatro Classes Só até 500 m: a Distância Explica?}
+    \centering
+    \includegraphics[width=0.86\textwidth]{classes_espectro_iara_us500.pdf}\\[-2pt]
+    {\tiny Como no slide anterior, mas a UniqueShip só com as passagens a até 500 m (distância mínima gravada), o limite do IARA: \nClUpPctSmall\% das SMALL, \nClUpPctMedium\% das MEDIUM e \nClUpPctLarge\% das LARGE. O fundo não tem distância e entra inteiro.\par}
+    \vspace{0.05cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{A distância não explica a diferença}: perto do hidrofone, SMALL e MEDIUM da UniqueShip continuam baixos na banda 31--86 Hz (\nClUpBandaSmall\ e \nClUpBandaMedium\ dB, contra \nClIaBandaSmall\ e \nClIaBandaMedium\ dB no IARA).
+            \item O LARGE sobe um pouco (\nClUsBandaLarge\ $\to$ \nClUpBandaLarge\ dB), e a diferença LARGE $-$ SMALL fica em \nClUpContrasteLS\ dB, ainda maior que no IARA (\nClIaContrasteLS\ dB).
+            \item O nível alto do SMALL e do MEDIUM nessa banda parece ser do IARA (frota, local ou equipamento), não da distância. Poucas MEDIUM até 500 m (\nClUpNMedium): curva menos confiável.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Transferência Entre as Bases (MLP)}
+    \footnotesize
+    \centering
+    \tiny\setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}llrrrrrr@{}}
+        \toprule
+        Treino $\to$ teste & Entrada & SP & SMALL & MEDIUM & LARGE & BG & SP 3 cl. \\
+        \midrule
+        \tabin{tab_transfer}
+        \bottomrule
+    \end{tabular}\\[2pt]
+    {\tiny Split por navio, 10 folds; SP 3 cl. = modelo treinado com MIX\_SMALL\_MEDIUM.\par}
+    \vspace{0.1cm}
+    \begin{alertblock}{Leitura}
+        \scriptsize
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{O SP cai muito ao trocar de base}, em todas as extrações. \textbf{A exceção é o LARGE}, reconhecido nos dois sentidos: \nUsIaraLargeLofar\% (UniqueShip $\to$ IARA) e \nIaUsMlpRecLarge\% (IARA $\to$ UniqueShip, detalhado no próximo slide), no LOFAR. É a classe com o mesmo padrão nas duas bases (a corcova).
+            \item \textbf{O fundo quebra nos dois sentidos}, e o SMALL do IARA vira LARGE (\nIaraSmallLarge\% no LOFAR): no IARA, o SMALL costuma ter a corcova.
+            \item Treinar com as duas bases e testar no IARA também não ajuda: SP \nMistoSp\ contra \nIaraSp\ só com o IARA, e o SMALL do IARA cai de \nIaraSmall\% para \nMistoSmall\%.
+        \end{itemize}
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{Modelo do IARA na UniqueShip: o LARGE É Reconhecido}
+    \centering
+    \includegraphics[width=0.9\textwidth]{confusao_iara_us.pdf}\\[-3pt]
+    {\tiny Modelos LOFAR treinados \textbf{só no IARA} (10 folds), aplicados às \nIaUsNPass\ passagens da UniqueShip, nunca vistas. Por passagem (voto das janelas), somando os 10 modelos; cada linha soma 100\%.\par}
+    \vspace{0.05cm}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \centering
+            \tiny\setlength{\tabcolsep}{3pt}
+            \begin{tabular}{@{}lrrrrr@{}}
+                \toprule
+                & \multicolumn{2}{c}{recall LARGE} & & \multicolumn{2}{c}{UniqueShip} \\
+                \cmidrule(lr){2-3}\cmidrule(lr){5-6}
+                Modelo & IARA & UniqueShip & precisão & c/ corcova & s/ corcova \\
+                \midrule
+                MLP & \nIaUsMlpRecLargeIara & \textbf{\nIaUsMlpRecLarge} & \nIaUsMlpPrecLarge & \nIaUsMlpLargeCom & \nIaUsMlpLargeSem \\
+                SVM & \nIaUsSvmRecLargeIara & \textbf{\nIaUsSvmRecLarge} & \nIaUsSvmPrecLarge & \nIaUsSvmLargeCom & \nIaUsSvmLargeSem \\
+                RF & \nIaUsRfRecLargeIara & \textbf{\nIaUsRfRecLarge} & \nIaUsRfPrecLarge & \nIaUsRfLargeCom & \nIaUsRfLargeSem \\
+                BiGRU & \nIaUsBigruRecLargeIara & \textbf{\nIaUsBigruRecLarge} & \nIaUsBigruPrecLarge & \nIaUsBigruLargeCom & \nIaUsBigruLargeSem \\
+                \bottomrule
+            \end{tabular}\\[1pt]
+            {\tiny Em \%. Precisão = das passagens chamadas de LARGE, quantas são LARGE. Corcova = razão $\geq$ 1,3 em 31--86 Hz (\nIaUsPctLargeCom\% das \nIaUsNLarge\ LARGE).\par}
+        \end{column}
+        \begin{column}{0.53\textwidth}
+            \begin{alertblock}{Leitura}
+                \tiny
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{Sem ver nenhuma passagem da UniqueShip, o modelo do IARA reconhece \nIaUsMlpRecLarge--\nIaUsRfRecLarge\% dos LARGE} (acaso: 25\%; no próprio IARA, \nIaUsBigruRecLargeIara--\nIaUsRfRecLargeIara\%), com precisão de \nIaUsBigruPrecLarge--\nIaUsMlpPrecLarge\%.
+                    \item \textbf{O que transfere é a corcova}: LARGE com corcova, \nIaUsBigruLargeCom--\nIaUsRfLargeCom\%; sem corcova, \nIaUsMlpLargeSem--\nIaUsBigruLargeSem\% (viram SMALL).
+                    \item \textbf{O resto não transfere}: MEDIUM vira SMALL e o fundo da UniqueShip vira SMALL (\nIaUsBigruBgSmall--\nIaUsRfBgSmall\%).
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%===========================================
+% SEÇÃO 8 - CONCLUSÕES
+%===========================================
+\section{Conclusões e Pistas para o IARA}
+
+\begin{frame}
+    \centering
+    \huge Conclusões e Pistas para o IARA
+\end{frame}
+
+\begin{frame}{Conclusões}
+    \scriptsize
+    \begin{enumerate}
+        \setlength{\itemsep}{3pt}
+        \item \textbf{Objetivo 1 -- pista positiva do SMALL: não foi encontrada.} Com \nNaviosSmall\ navios SMALL no piloto, o modelo acerta o SMALL em navios nunca vistos, mas por exclusão, como no IARA (apresentação de 26/11).
+        \item \textbf{Objetivo 2 -- o padrão do LARGE existe em outro mar}: corcova de 31--86 Hz em \nCorcUsLarge\% das passagens LARGE (IARA: \nCorcIaraLarge\%). É o único padrão que se mantém em outro oceano: \textbf{o modelo treinado só no IARA reconhece \nIaUsMlpRecLarge--\nIaUsRfRecLarge\% dos LARGE da UniqueShip} (no próprio IARA, \nIaUsBigruRecLargeIara--\nIaUsRfRecLargeIara\%), sobretudo os que têm corcova. SMALL, MEDIUM e fundo mudam e não transferem.
+        \item \textbf{O MEDIUM continua sem padrão próprio}: é o pior recall nos \nMedMenorN\ modelos e vai sobretudo para SMALL. A fronteira de 50 m não é aprendida nem com uma base maior, possivelmente porque o MEDIUM da UniqueShip também é pouco diverso (diversidade \nNeffMedium).
+        \item \textbf{O split por gravação (passagem) infla o SP também aqui}, e o ganho do MEDIUM vem de navios já vistos. O split por navio é o que mede generalização.
+        \item \textbf{O acerto do LARGE depende do navio} (a maioria dos navios acerta quase sempre); \textbf{SMALL, pela passagem} (distância, corcova ocasional). A distância derruba o LARGE: longe, ele soa como SMALL.
+        \item \textbf{Juntar SMALL e MEDIUM} sobe o SP3 para até \nSpThreeMax\ e equivale a juntar as previsões de 4 classes.
+        \item \textbf{O fundo muda com o local e a época}, e \textbf{acrescentar fundo melhorou o modelo} (SP +\nFnGanhoMin\ a +\nFnGanhoMax). A análise ainda é parcial: há mais fundo a usar.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Pistas para o IARA}
+    \footnotesize
+    \begin{columns}[T]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que a UniqueShip sugere testar}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item \textbf{Relatar sempre o split por navio}, não só por gravação.
+                    \item \textbf{Fundo do IARA}: todo da campanha E. Avaliar se o modelo reconhece fundo de outras campanhas ou datas; pedir ao PMPAS-BS fundo gravado nas campanhas dos navios.
+                    \item \textbf{MIX\_SMALL\_MEDIUM} como problema principal enquanto não houver mais navios MEDIUM.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{block}{\small O que não vale repetir}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Misturar as bases no treino (piora o SMALL do IARA).
+                    \item Trocar só o modelo ou a extração: as 16 combinações têm o mesmo padrão de erro.
+                \end{itemize}
+            \end{block}
+            \begin{block}{\small Em aberto}
+                \scriptsize
+                \begin{itemize}
+                    \setlength{\itemsep}{1pt}
+                    \item Tamanho \textbf{dentro do mesmo tipo} (rebocadores de 10--50 m na UniqueShip).
+                    \item Data e AIS das gravações do IARA, para ver estação e distância.
+                    \item \textbf{Usar o restante do fundo da UniqueShip} e ver até onde o ganho continua.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Referências}
+    \scriptsize
+    \begin{itemize}
+        \setlength{\itemsep}{6pt}
+        \item[] Hashemi, C., Stout, T., Hoogs, A. \& Parham, J. (2026). UniqueShip: Mitigating Data Leakage in Acoustic Ship Classification Benchmark Datasets. \textit{OCEANS 2026}. arXiv:2609.13659. Dados: \url{https://uniqueshipdata.org}.
+        \item[] Hill, M. O. (1973). Diversity and evenness: a unifying notation and its consequences. \textit{Ecology}, 54(2), 427--432. doi: 10.2307/1934352.
+        \item[] Sarno Filho, E. P., Santos, A. D., Simas Filho, E. F., Fernandes, A. C. L., de Seixas, J. M. \& de Moura, N. N. (2025). Hilbert--Huang Transform With Intelligent Noise Reduction for Passive SONAR Signal Processing. \textit{IEEE Journal of Oceanic Engineering}, 50(2), 1387--1402. doi: 10.1109/JOE.2024.3519737.
+        \item[] Shannon, C. E. (1948). A mathematical theory of communication. \textit{Bell System Technical Journal}, 27(3), 379--423 e 27(4), 623--656. doi: 10.1002/j.1538-7305.1948.tb01338.x.
+        \item[] Silva, F. O. B. da, Fernandes, J. C. V., Soares Filho, W., Souza Filho, J. B. O. e, Spengler, A. \& Moura Júnior, N. N. (2025). IARA: An Underwater Acoustic Database. \textit{IEEE Access}, 13. doi: 10.1109/ACCESS.2025.3585467.
+        \item[] Simpson, E. H. (1949). Measurement of diversity. \textit{Nature}, 163, 688. doi: 10.1038/163688a0.
+    \end{itemize}
+\end{frame}
+
+\end{document}

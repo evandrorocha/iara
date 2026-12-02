@@ -1,0 +1,19 @@
+\begin{frame}{Acerto por Navio: o Erro Depende do Navio?}
+    \centering
+    \includegraphics[width=0.88\textwidth]{acerto_navio_simples.pdf}\\[-2pt]
+    {\tiny MLP LOFAR, split por navio; navios com 3 passagens ou mais (SMALL \nNavNSmall, MEDIUM \nNavNMedium, LARGE \nNavNLarge). Acerto do navio = \% das suas passagens classificadas certo.\par}
+    \vspace{0.05cm}
+    \begin{block}{\small Como ler}
+        \tiny
+        \textbf{Pergunta:} o modelo erra sempre nos mesmos navios, ou os erros se espalham por todos? A barra cinza é a referência: os acertos e erros da classe são \textbf{sorteados} entre as passagens (300 sorteios), como se nenhum navio fosse mais difícil que outro. Barra colorida \textbf{igual} à cinza: o erro cai ao acaso. Barra colorida \textbf{maior}: há navios que o modelo sempre reconhece ou sempre erra.
+    \end{block}
+    \begin{alertblock}{Leitura}
+        \tiny
+        \begin{itemize}
+            \setlength{\itemsep}{1pt}
+            \item \textbf{SMALL} (acerto de \nNavAcertoSmall\% das passagens): barras parecidas com o sorteio (\nNavTudoSmall\% $\times$ \nNavTudoNuloSmall\%). Os erros parecem espalhados entre os navios.
+            \item \textbf{LARGE} (\nNavAcertoLarge\%): \nNavTudoLarge\% dos navios são quase sempre acertados, contra \nNavTudoNuloLarge\% no sorteio. O acerto tende a se concentrar em alguns navios; os erros, em outros.
+            \item \textbf{MEDIUM} (\nNavAcertoMedium\%): a classe quase nunca acerta; \nNavNadaMedium\% dos navios são quase sempre errados (\nNavNadaNuloMedium\% no sorteio).
+        \end{itemize}
+    \end{alertblock}
+\end{frame}

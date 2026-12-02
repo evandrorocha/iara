@@ -47,6 +47,10 @@ for ax, grp, idx in zip(axs, ["acertada", "errada"], [A, E]):
         ax.plot(FH[sel], r.values[sel], color=COL[grp], lw=.5, alpha=.12)
     ax.plot(FH[sel], X.mean().values[sel], color=COL[grp], lw=2.6, label=f"LARGE {grp} (média)")
     ax.plot(FH[sel], small.mean().values[sel], color=COL["SMALL"], lw=1.6, ls=":", label="SMALL, todas (média)")
+    # MEDIUM e LARGE inteiros como referência (mesmas cores do boxplot)
+    for alvo, nome, cor in [(1, "MEDIUM", "#e08a00"), (2, "LARGE", "#7a4fb0")]:
+        Xr = S.loc[S.index.intersection(m.index[m.Target == alvo])]
+        ax.plot(FH[sel], Xr.mean().values[sel], color=cor, lw=1.6, ls=":", label=f"{nome}, todas (média)")
     ax.set_title(f"LARGE {grp}s pela CNN LOFAR: {len(X)} gravações", fontsize=9.5)
     ax.text(0.98, 0.97, f"31–86 Hz acima do SMALL típico\n({ref:.1f} dB): ".replace(".", ",") +
             f"{100 * (MED.loc[idx] > ref).mean():.0f}% das gravações", transform=ax.transAxes, ha="right", va="top",
@@ -68,5 +72,6 @@ axb.set_ylabel("dB rel. ao máximo"); axb.grid(axis="y", alpha=.25, lw=.6)
 axb.set_title("Energia média em 31–86 Hz\npor gravação", fontsize=9.5)
 axb.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
 h0, l0 = axs[0].get_legend_handles_labels(); h1, l1 = axs[1].get_legend_handles_labels()
-fig.legend([h0[0], h1[0], h0[1]], [l0[0], l1[0], l0[1]], fontsize=8, frameon=False, loc="lower center", ncol=3)
+fig.legend([h0[0], h1[0], h0[1], h0[2], h0[3]], [l0[0], l1[0], l0[1], l0[2], l0[3]], fontsize=8, frameon=False,
+           loc="lower center", ncol=5)
 fig.tight_layout(rect=(0, 0.07, 1, 1)); fig.savefig(OUT + "large_uma_linha_hht.png", dpi=200); plt.close(fig)

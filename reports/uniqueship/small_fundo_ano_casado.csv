@@ -1,0 +1,1261 @@
+entrada,rep,ano_teste,treino,AUC,navios_SMALL_teste,dias_fundo_teste
+lofar,0,2016,fundo do piloto,0.946491818365913,74,7
+lofar,0,2016,fundo de todos os anos,0.9471326650205963,74,7
+lofar,0,2016,SMALL só dos anos do fundo do piloto,0.9620977736741286,74,7
+lofar,0,2017,fundo do piloto,0.8998807273379459,97,24
+lofar,0,2017,fundo de todos os anos,0.9145460822410147,97,24
+lofar,0,2017,SMALL só dos anos do fundo do piloto,0.8848440682618122,97,24
+lofar,0,2018,fundo do piloto,0.7331052829776785,107,134
+lofar,0,2018,fundo de todos os anos,0.8705381259811358,107,134
+lofar,0,2018,SMALL só dos anos do fundo do piloto,0.7926459490730007,107,134
+lofar,0,2019,fundo do piloto,0.6697029915044459,41,72
+lofar,0,2019,fundo de todos os anos,0.923755942230482,41,72
+lofar,0,2019,SMALL só dos anos do fundo do piloto,0.8155958633366898,41,72
+lofar,0,2021,fundo do piloto,0.667257194582776,37,43
+lofar,0,2021,fundo de todos os anos,0.9431225053318075,37,43
+lofar,0,2021,SMALL só dos anos do fundo do piloto,0.7197091881684906,37,43
+lofar,0,2022,fundo do piloto,0.5292457380467185,66,73
+lofar,0,2022,fundo de todos os anos,0.7825446954572111,66,73
+lofar,0,2022,SMALL só dos anos do fundo do piloto,0.6256507789003117,66,73
+lofar,0,2023,fundo do piloto,0.3711968628137666,121,53
+lofar,0,2023,fundo de todos os anos,0.7771560548658422,121,53
+lofar,0,2023,SMALL só dos anos do fundo do piloto,0.347022461871646,121,53
+lofar,1,2016,fundo do piloto,0.9355247278615465,86,7
+lofar,1,2016,fundo de todos os anos,0.914691115699275,86,7
+lofar,1,2016,SMALL só dos anos do fundo do piloto,0.9145807925002281,86,7
+lofar,1,2017,fundo do piloto,0.8985684534855269,101,24
+lofar,1,2017,fundo de todos os anos,0.8889798627030865,101,24
+lofar,1,2017,SMALL só dos anos do fundo do piloto,0.8827937518402116,101,24
+lofar,1,2018,fundo do piloto,0.6585655946761597,105,134
+lofar,1,2018,fundo de todos os anos,0.8579044233481999,105,134
+lofar,1,2018,SMALL só dos anos do fundo do piloto,0.7485212236599659,105,134
+lofar,1,2019,fundo do piloto,0.6184784701499161,39,72
+lofar,1,2019,fundo de todos os anos,0.9130958634487085,39,72
+lofar,1,2019,SMALL só dos anos do fundo do piloto,0.7862994157402051,39,72
+lofar,1,2021,fundo do piloto,0.74840401671797,37,43
+lofar,1,2021,fundo de todos os anos,0.9290683572660315,37,43
+lofar,1,2021,SMALL só dos anos do fundo do piloto,0.8184076630297556,37,43
+lofar,1,2022,fundo do piloto,0.5996960288051747,63,73
+lofar,1,2022,fundo de todos os anos,0.8427710492073492,63,73
+lofar,1,2022,SMALL só dos anos do fundo do piloto,0.7346091016255016,63,73
+lofar,1,2023,fundo do piloto,0.3708527844506012,112,53
+lofar,1,2023,fundo de todos os anos,0.803903240999169,112,53
+lofar,1,2023,SMALL só dos anos do fundo do piloto,0.5123920489111831,112,53
+lofar,2,2016,fundo do piloto,0.9486591338627867,82,7
+lofar,2,2016,fundo de todos os anos,0.9377119044281579,82,7
+lofar,2,2016,SMALL só dos anos do fundo do piloto,0.963486917067207,82,7
+lofar,2,2017,fundo do piloto,0.902082718978494,97,24
+lofar,2,2017,fundo de todos os anos,0.8805444826977764,97,24
+lofar,2,2017,SMALL só dos anos do fundo do piloto,0.8777678945474771,97,24
+lofar,2,2018,fundo do piloto,0.7125604152587888,115,134
+lofar,2,2018,fundo de todos os anos,0.851839640906296,115,134
+lofar,2,2018,SMALL só dos anos do fundo do piloto,0.7865138175423767,115,134
+lofar,2,2019,fundo do piloto,0.7054403224496425,43,72
+lofar,2,2019,fundo de todos os anos,0.9090515573494458,43,72
+lofar,2,2019,SMALL só dos anos do fundo do piloto,0.7862593674647427,43,72
+lofar,2,2021,fundo do piloto,0.6527562446167097,36,43
+lofar,2,2021,fundo de todos os anos,0.9553725236864772,36,43
+lofar,2,2021,SMALL só dos anos do fundo do piloto,0.7298660457938558,36,43
+lofar,2,2022,fundo do piloto,0.5225792986005802,63,73
+lofar,2,2022,fundo de todos os anos,0.7986504081130628,63,73
+lofar,2,2022,SMALL só dos anos do fundo do piloto,0.6167167149941936,63,73
+lofar,2,2023,fundo do piloto,0.37373279462023684,114,53
+lofar,2,2023,fundo de todos os anos,0.78106894370568,114,53
+lofar,2,2023,SMALL só dos anos do fundo do piloto,0.5448356438533031,114,53
+lofar,3,2016,fundo do piloto,0.9371016991271395,73,7
+lofar,3,2016,fundo de todos os anos,0.9268314152144876,73,7
+lofar,3,2016,SMALL só dos anos do fundo do piloto,0.9396421582331562,73,7
+lofar,3,2017,fundo do piloto,0.8874398925629887,102,24
+lofar,3,2017,fundo de todos os anos,0.8553058804243445,102,24
+lofar,3,2017,SMALL só dos anos do fundo do piloto,0.8636120811191932,102,24
+lofar,3,2018,fundo do piloto,0.7359403910390914,111,134
+lofar,3,2018,fundo de todos os anos,0.8543872278391886,111,134
+lofar,3,2018,SMALL só dos anos do fundo do piloto,0.8068608672888017,111,134
+lofar,3,2019,fundo do piloto,0.7480043963054875,42,72
+lofar,3,2019,fundo de todos os anos,0.9190832563600421,42,72
+lofar,3,2019,SMALL só dos anos do fundo do piloto,0.8915759794108009,42,72
+lofar,3,2021,fundo do piloto,0.6948510411916705,34,43
+lofar,3,2021,fundo de todos os anos,0.9187262501899983,34,43
+lofar,3,2021,SMALL só dos anos do fundo do piloto,0.7978131174950601,34,43
+lofar,3,2022,fundo do piloto,0.5792974467517121,61,73
+lofar,3,2022,fundo de todos os anos,0.8235283823416882,61,73
+lofar,3,2022,SMALL só dos anos do fundo do piloto,0.61094623272631,61,73
+lofar,3,2023,fundo do piloto,0.4050526153766292,108,53
+lofar,3,2023,fundo de todos os anos,0.8164850785736386,108,53
+lofar,3,2023,SMALL só dos anos do fundo do piloto,0.4363614395306065,108,53
+lofar,4,2016,fundo do piloto,0.9231432602896361,77,7
+lofar,4,2016,fundo de todos os anos,0.9295695722683761,77,7
+lofar,4,2016,SMALL só dos anos do fundo do piloto,0.9372616229653528,77,7
+lofar,4,2017,fundo do piloto,0.9038353071915017,103,24
+lofar,4,2017,fundo de todos os anos,0.9053344738486288,103,24
+lofar,4,2017,SMALL só dos anos do fundo do piloto,0.8862533254388248,103,24
+lofar,4,2018,fundo do piloto,0.7254820909247112,100,134
+lofar,4,2018,fundo de todos os anos,0.8631784694392046,100,134
+lofar,4,2018,SMALL só dos anos do fundo do piloto,0.806725982933367,100,134
+lofar,4,2019,fundo do piloto,0.7554044303598854,36,72
+lofar,4,2019,fundo de todos os anos,0.9349579365577475,36,72
+lofar,4,2019,SMALL só dos anos do fundo do piloto,0.8640439149249151,36,72
+lofar,4,2021,fundo do piloto,0.7727986055421902,29,43
+lofar,4,2021,fundo de todos os anos,0.9288798672369243,29,43
+lofar,4,2021,SMALL só dos anos do fundo do piloto,0.8018288336451931,29,43
+lofar,4,2022,fundo do piloto,0.4496254202418586,65,73
+lofar,4,2022,fundo de todos os anos,0.7975325739709301,65,73
+lofar,4,2022,SMALL só dos anos do fundo do piloto,0.6034398573268435,65,73
+lofar,4,2023,fundo do piloto,0.35013000325666754,119,53
+lofar,4,2023,fundo de todos os anos,0.8067333009551383,119,53
+lofar,4,2023,SMALL só dos anos do fundo do piloto,0.3594378167057168,119,53
+lofar,5,2016,fundo do piloto,0.9306144823325581,76,7
+lofar,5,2016,fundo de todos os anos,0.9491845035049714,76,7
+lofar,5,2016,SMALL só dos anos do fundo do piloto,0.9126117714175811,76,7
+lofar,5,2017,fundo do piloto,0.8903895154147454,103,24
+lofar,5,2017,fundo de todos os anos,0.8747336245104104,103,24
+lofar,5,2017,SMALL só dos anos do fundo do piloto,0.8660960970877308,103,24
+lofar,5,2018,fundo do piloto,0.721979046322376,108,134
+lofar,5,2018,fundo de todos os anos,0.8679447439452391,108,134
+lofar,5,2018,SMALL só dos anos do fundo do piloto,0.8018969781634465,108,134
+lofar,5,2019,fundo do piloto,0.6575900851793708,35,72
+lofar,5,2019,fundo de todos os anos,0.9175023681124872,35,72
+lofar,5,2019,SMALL só dos anos do fundo do piloto,0.848527993996744,35,72
+lofar,5,2021,fundo do piloto,0.7534547964780524,37,43
+lofar,5,2021,fundo de todos os anos,0.9213064137482742,37,43
+lofar,5,2021,SMALL só dos anos do fundo do piloto,0.8094172884870559,37,43
+lofar,5,2022,fundo do piloto,0.6166692246786657,64,73
+lofar,5,2022,fundo de todos os anos,0.7794732353571261,64,73
+lofar,5,2022,SMALL só dos anos do fundo do piloto,0.7167864549492844,64,73
+lofar,5,2023,fundo do piloto,0.3828882546452373,118,53
+lofar,5,2023,fundo de todos os anos,0.8254874587197707,118,53
+lofar,5,2023,SMALL só dos anos do fundo do piloto,0.5870975809393468,118,53
+lofar,6,2016,fundo do piloto,0.9289158163265306,80,7
+lofar,6,2016,fundo de todos os anos,0.9036648951247167,80,7
+lofar,6,2016,SMALL só dos anos do fundo do piloto,0.9342261904761904,80,7
+lofar,6,2017,fundo do piloto,0.8794071914903103,98,24
+lofar,6,2017,fundo de todos os anos,0.885972967803776,98,24
+lofar,6,2017,SMALL só dos anos do fundo do piloto,0.8782325055086123,98,24
+lofar,6,2018,fundo do piloto,0.6879951770994189,109,134
+lofar,6,2018,fundo de todos os anos,0.8411211306556694,109,134
+lofar,6,2018,SMALL só dos anos do fundo do piloto,0.7670140948665625,109,134
+lofar,6,2019,fundo do piloto,0.7532105907960149,43,72
+lofar,6,2019,fundo de todos os anos,0.9516252552366637,43,72
+lofar,6,2019,SMALL só dos anos do fundo do piloto,0.8223214640349865,43,72
+lofar,6,2021,fundo do piloto,0.7525942973011772,36,43
+lofar,6,2021,fundo de todos os anos,0.9155047731840367,36,43
+lofar,6,2021,SMALL só dos anos do fundo do piloto,0.7882052110249784,36,43
+lofar,6,2022,fundo do piloto,0.564651064390376,72,73
+lofar,6,2022,fundo de todos os anos,0.8057614595281951,72,73
+lofar,6,2022,SMALL só dos anos do fundo do piloto,0.6898598787868582,72,73
+lofar,6,2023,fundo do piloto,0.3082276067383157,118,53
+lofar,6,2023,fundo de todos os anos,0.807016492042982,118,53
+lofar,6,2023,SMALL só dos anos do fundo do piloto,0.3402427382003867,118,53
+lofar,7,2016,fundo do piloto,0.9424154752810217,85,7
+lofar,7,2016,fundo de todos os anos,0.9439526719778822,85,7
+lofar,7,2016,SMALL só dos anos do fundo do piloto,0.9413849236664364,85,7
+lofar,7,2017,fundo do piloto,0.9102273005785368,101,24
+lofar,7,2017,fundo de todos os anos,0.900723648304822,101,24
+lofar,7,2017,SMALL só dos anos do fundo do piloto,0.8816147155647485,101,24
+lofar,7,2018,fundo do piloto,0.6523177550119217,119,134
+lofar,7,2018,fundo de todos os anos,0.840432517491291,119,134
+lofar,7,2018,SMALL só dos anos do fundo do piloto,0.7506962965798243,119,134
+lofar,7,2019,fundo do piloto,0.7122761150314004,39,72
+lofar,7,2019,fundo de todos os anos,0.9092029321955097,39,72
+lofar,7,2019,SMALL só dos anos do fundo do piloto,0.7851143963478082,39,72
+lofar,7,2021,fundo do piloto,0.7474298634182355,28,43
+lofar,7,2021,fundo de todos os anos,0.9411614064230344,28,43
+lofar,7,2021,SMALL só dos anos do fundo do piloto,0.7608181063122924,28,43
+lofar,7,2022,fundo do piloto,0.5273824791714792,67,73
+lofar,7,2022,fundo de todos os anos,0.7796273835449745,67,73
+lofar,7,2022,SMALL só dos anos do fundo do piloto,0.6430845544338437,67,73
+lofar,7,2023,fundo do piloto,0.4500981892518707,107,53
+lofar,7,2023,fundo de todos os anos,0.7464118829547671,107,53
+lofar,7,2023,SMALL só dos anos do fundo do piloto,0.6192935644921737,107,53
+lofar,8,2016,fundo do piloto,0.9094959317060158,85,7
+lofar,8,2016,fundo de todos os anos,0.8975215752967856,85,7
+lofar,8,2016,SMALL só dos anos do fundo do piloto,0.9128667466986797,85,7
+lofar,8,2017,fundo do piloto,0.8922533046509921,91,24
+lofar,8,2017,fundo de todos os anos,0.868633994418948,91,24
+lofar,8,2017,SMALL só dos anos do fundo do piloto,0.8663607480401867,91,24
+lofar,8,2018,fundo do piloto,0.7068395138505006,105,134
+lofar,8,2018,fundo de todos os anos,0.8629791706621841,105,134
+lofar,8,2018,SMALL só dos anos do fundo do piloto,0.8121918728980444,105,134
+lofar,8,2019,fundo do piloto,0.7697660961892505,36,72
+lofar,8,2019,fundo de todos os anos,0.9138393142261318,36,72
+lofar,8,2019,SMALL só dos anos do fundo do piloto,0.8010320519762527,36,72
+lofar,8,2021,fundo do piloto,0.8002943444194381,31,43
+lofar,8,2021,fundo de todos os anos,0.9359397140951904,31,43
+lofar,8,2021,SMALL só dos anos do fundo do piloto,0.8215965449695757,31,43
+lofar,8,2022,fundo do piloto,0.5947197130125957,60,73
+lofar,8,2022,fundo de todos os anos,0.8634371760086471,60,73
+lofar,8,2022,SMALL só dos anos do fundo do piloto,0.7706630793241128,60,73
+lofar,8,2023,fundo do piloto,0.34833261474561084,118,53
+lofar,8,2023,fundo de todos os anos,0.8307466792681257,118,53
+lofar,8,2023,SMALL só dos anos do fundo do piloto,0.4535629842403514,118,53
+lofar,9,2016,fundo do piloto,0.9312500688885796,70,7
+lofar,9,2016,fundo de todos os anos,0.9462224776908825,70,7
+lofar,9,2016,SMALL só dos anos do fundo do piloto,0.9414912313634222,70,7
+lofar,9,2017,fundo do piloto,0.8778113939513813,98,24
+lofar,9,2017,fundo de todos os anos,0.861678303743928,98,24
+lofar,9,2017,SMALL só dos anos do fundo do piloto,0.8615526401553493,98,24
+lofar,9,2018,fundo do piloto,0.7596930767238879,102,134
+lofar,9,2018,fundo de todos os anos,0.8715881957949021,102,134
+lofar,9,2018,SMALL só dos anos do fundo do piloto,0.8019535245065318,102,134
+lofar,9,2019,fundo do piloto,0.7538920495180409,47,72
+lofar,9,2019,fundo de todos os anos,0.9237126615771866,47,72
+lofar,9,2019,SMALL só dos anos do fundo do piloto,0.8182890478738974,47,72
+lofar,9,2021,fundo do piloto,0.7180130885875987,38,43
+lofar,9,2021,fundo de todos os anos,0.917386708983251,38,43
+lofar,9,2021,SMALL só dos anos do fundo do piloto,0.7285422485850881,38,43
+lofar,9,2022,fundo do piloto,0.5315783587040843,82,73
+lofar,9,2022,fundo de todos os anos,0.725307024980879,82,73
+lofar,9,2022,SMALL só dos anos do fundo do piloto,0.620993076099602,82,73
+lofar,9,2023,fundo do piloto,0.4141124901538801,120,53
+lofar,9,2023,fundo de todos os anos,0.8218255837082435,120,53
+lofar,9,2023,SMALL só dos anos do fundo do piloto,0.5575917790605571,120,53
+lofar,10,2016,fundo do piloto,0.9514229964265153,77,7
+lofar,10,2016,fundo de todos os anos,0.9366044581737758,77,7
+lofar,10,2016,SMALL só dos anos do fundo do piloto,0.9548009754730377,77,7
+lofar,10,2017,fundo do piloto,0.8828497938813245,94,24
+lofar,10,2017,fundo de todos os anos,0.8746170700377622,94,24
+lofar,10,2017,SMALL só dos anos do fundo do piloto,0.8659835339786635,94,24
+lofar,10,2018,fundo do piloto,0.722869446995259,92,134
+lofar,10,2018,fundo de todos os anos,0.8564504581870801,92,134
+lofar,10,2018,SMALL só dos anos do fundo do piloto,0.7841508703493112,92,134
+lofar,10,2019,fundo do piloto,0.6778606177722131,40,72
+lofar,10,2019,fundo de todos os anos,0.9386909800218463,40,72
+lofar,10,2019,SMALL só dos anos do fundo do piloto,0.828859838281439,40,72
+lofar,10,2021,fundo do piloto,0.7827595082364343,32,43
+lofar,10,2021,fundo de todos os anos,0.9460059350775195,32,43
+lofar,10,2021,SMALL só dos anos do fundo do piloto,0.8352773740310078,32,43
+lofar,10,2022,fundo do piloto,0.5528842423748244,66,73
+lofar,10,2022,fundo de todos os anos,0.7466813025888369,66,73
+lofar,10,2022,SMALL só dos anos do fundo do piloto,0.7447201754992849,66,73
+lofar,10,2023,fundo do piloto,0.33006602171835664,119,53
+lofar,10,2023,fundo de todos os anos,0.826384589568748,119,53
+lofar,10,2023,SMALL só dos anos do fundo do piloto,0.46773009629123435,119,53
+lofar,11,2016,fundo do piloto,0.9312108038028064,78,7
+lofar,11,2016,fundo de todos os anos,0.9433341898504173,78,7
+lofar,11,2016,SMALL só dos anos do fundo do piloto,0.9410217691556436,78,7
+lofar,11,2017,fundo do piloto,0.9012621592585288,95,24
+lofar,11,2017,fundo de todos os anos,0.890185784342926,95,24
+lofar,11,2017,SMALL só dos anos do fundo do piloto,0.869153147588678,95,24
+lofar,11,2018,fundo do piloto,0.6646933716156624,93,134
+lofar,11,2018,fundo de todos os anos,0.8590130890218746,93,134
+lofar,11,2018,SMALL só dos anos do fundo do piloto,0.7709750915737468,93,134
+lofar,11,2019,fundo do piloto,0.7668955413747081,37,72
+lofar,11,2019,fundo de todos os anos,0.9205651335859669,37,72
+lofar,11,2019,SMALL só dos anos do fundo do piloto,0.9114524494732829,37,72
+lofar,11,2021,fundo do piloto,0.796386323711905,37,43
+lofar,11,2021,fundo de todos os anos,0.9578448752867357,37,43
+lofar,11,2021,SMALL só dos anos do fundo do piloto,0.8385167367725506,37,43
+lofar,11,2022,fundo do piloto,0.5929400751884732,62,73
+lofar,11,2022,fundo de todos os anos,0.8280659277262237,62,73
+lofar,11,2022,SMALL só dos anos do fundo do piloto,0.713399126037217,62,73
+lofar,11,2023,fundo do piloto,0.4092163408562921,112,53
+lofar,11,2023,fundo de todos os anos,0.7930874686338271,112,53
+lofar,11,2023,SMALL só dos anos do fundo do piloto,0.5606594800460146,112,53
+lofar,12,2016,fundo do piloto,0.940517469401418,77,7
+lofar,12,2016,fundo de todos os anos,0.9289941003203113,77,7
+lofar,12,2016,SMALL só dos anos do fundo do piloto,0.9423386741280673,77,7
+lofar,12,2017,fundo do piloto,0.8819129568213369,102,24
+lofar,12,2017,fundo de todos os anos,0.905443523812929,102,24
+lofar,12,2017,SMALL só dos anos do fundo do piloto,0.8287795682218971,102,24
+lofar,12,2018,fundo do piloto,0.6443599138791809,103,134
+lofar,12,2018,fundo de todos os anos,0.8172196079853936,103,134
+lofar,12,2018,SMALL só dos anos do fundo do piloto,0.7397833178988608,103,134
+lofar,12,2019,fundo do piloto,0.7570296978708083,43,72
+lofar,12,2019,fundo de todos os anos,0.9206222350124073,43,72
+lofar,12,2019,SMALL só dos anos do fundo do piloto,0.872893424272963,43,72
+lofar,12,2021,fundo do piloto,0.8095041989664082,38,43
+lofar,12,2021,fundo de todos os anos,0.9039256935944512,38,43
+lofar,12,2021,SMALL só dos anos do fundo do piloto,0.8225664694682443,38,43
+lofar,12,2022,fundo do piloto,0.6382563282252456,68,73
+lofar,12,2022,fundo de todos os anos,0.8449463487476857,68,73
+lofar,12,2022,SMALL só dos anos do fundo do piloto,0.7450036486588244,68,73
+lofar,12,2023,fundo do piloto,0.3757199717337237,120,53
+lofar,12,2023,fundo de todos os anos,0.8018795154963261,120,53
+lofar,12,2023,SMALL só dos anos do fundo do piloto,0.6003609301639075,120,53
+lofar,13,2016,fundo do piloto,0.9350492636078824,82,7
+lofar,13,2016,fundo de todos os anos,0.9328381535541048,82,7
+lofar,13,2016,SMALL só dos anos do fundo do piloto,0.9152173064347694,82,7
+lofar,13,2017,fundo do piloto,0.8906265549492876,101,24
+lofar,13,2017,fundo de todos os anos,0.8796366593886191,101,24
+lofar,13,2017,SMALL só dos anos do fundo do piloto,0.8753802909371481,101,24
+lofar,13,2018,fundo do piloto,0.6796411069626475,108,134
+lofar,13,2018,fundo de todos os anos,0.8574065090377012,108,134
+lofar,13,2018,SMALL só dos anos do fundo do piloto,0.7609845002869131,108,134
+lofar,13,2019,fundo do piloto,0.6744381698548364,40,72
+lofar,13,2019,fundo de todos os anos,0.920648089853819,40,72
+lofar,13,2019,SMALL só dos anos do fundo do piloto,0.8213594343542259,40,72
+lofar,13,2021,fundo do piloto,0.7220512509938382,32,43
+lofar,13,2021,fundo de todos os anos,0.9176594178592725,32,43
+lofar,13,2021,SMALL só dos anos do fundo do piloto,0.7768146864440468,32,43
+lofar,13,2022,fundo do piloto,0.5638215663359147,66,73
+lofar,13,2022,fundo de todos os anos,0.7847265145440468,66,73
+lofar,13,2022,SMALL só dos anos do fundo do piloto,0.6614526700566143,66,73
+lofar,13,2023,fundo do piloto,0.4880603910175339,118,53
+lofar,13,2023,fundo de todos os anos,0.8182991236877353,118,53
+lofar,13,2023,SMALL só dos anos do fundo do piloto,0.5799420962198499,118,53
+lofar,14,2016,fundo do piloto,0.9248577341622454,76,7
+lofar,14,2016,fundo de todos os anos,0.9325830980318763,76,7
+lofar,14,2016,SMALL só dos anos do fundo do piloto,0.91505752041646,76,7
+lofar,14,2017,fundo do piloto,0.9036780243333391,108,24
+lofar,14,2017,fundo de todos os anos,0.9009345476779411,108,24
+lofar,14,2017,SMALL só dos anos do fundo do piloto,0.894336176828485,108,24
+lofar,14,2018,fundo do piloto,0.721262057742586,107,134
+lofar,14,2018,fundo de todos os anos,0.8888635696275201,107,134
+lofar,14,2018,SMALL só dos anos do fundo do piloto,0.8144247798548819,107,134
+lofar,14,2019,fundo do piloto,0.6843422549151715,37,72
+lofar,14,2019,fundo de todos os anos,0.9192387728846061,37,72
+lofar,14,2019,SMALL só dos anos do fundo do piloto,0.8878195102153436,37,72
+lofar,14,2021,fundo do piloto,0.6809636138295506,34,43
+lofar,14,2021,fundo de todos os anos,0.9343993709588784,34,43
+lofar,14,2021,SMALL só dos anos do fundo do piloto,0.7872095946309351,34,43
+lofar,14,2022,fundo do piloto,0.5479284142627743,72,73
+lofar,14,2022,fundo de todos os anos,0.7901123967095156,72,73
+lofar,14,2022,SMALL só dos anos do fundo do piloto,0.6625583638029041,72,73
+lofar,14,2023,fundo do piloto,0.3589635461165396,109,53
+lofar,14,2023,fundo de todos os anos,0.7795040301368804,109,53
+lofar,14,2023,SMALL só dos anos do fundo do piloto,0.481820736462692,109,53
+lofar,15,2016,fundo do piloto,0.9391942893106003,81,7
+lofar,15,2016,fundo de todos os anos,0.94098884409731,81,7
+lofar,15,2016,SMALL só dos anos do fundo do piloto,0.9296673284043292,81,7
+lofar,15,2017,fundo do piloto,0.8846947253893221,106,24
+lofar,15,2017,fundo de todos os anos,0.8834956757145397,106,24
+lofar,15,2017,SMALL só dos anos do fundo do piloto,0.8259866811486601,106,24
+lofar,15,2018,fundo do piloto,0.7226099302522513,114,134
+lofar,15,2018,fundo de todos os anos,0.8677300724613223,114,134
+lofar,15,2018,SMALL só dos anos do fundo do piloto,0.7932283980737924,114,134
+lofar,15,2019,fundo do piloto,0.6326882357163364,43,72
+lofar,15,2019,fundo de todos os anos,0.9074653122860487,43,72
+lofar,15,2019,SMALL só dos anos do fundo do piloto,0.7496785036937651,43,72
+lofar,15,2021,fundo do piloto,0.7357152322268602,39,43
+lofar,15,2021,fundo de todos os anos,0.9420261048168023,39,43
+lofar,15,2021,SMALL só dos anos do fundo do piloto,0.7890164314582917,39,43
+lofar,15,2022,fundo do piloto,0.6002641558144876,73,73
+lofar,15,2022,fundo de todos os anos,0.8033865414361643,73,73
+lofar,15,2022,SMALL só dos anos do fundo do piloto,0.6839903144648712,73,73
+lofar,15,2023,fundo do piloto,0.3699573137201734,117,53
+lofar,15,2023,fundo de todos os anos,0.8508620123701001,117,53
+lofar,15,2023,SMALL só dos anos do fundo do piloto,0.5905217006668414,117,53
+lofar,16,2016,fundo do piloto,0.9264124257853614,85,7
+lofar,16,2016,fundo de todos os anos,0.9271564346741834,85,7
+lofar,16,2016,SMALL só dos anos do fundo do piloto,0.9345543546572236,85,7
+lofar,16,2017,fundo do piloto,0.8822074251648104,102,24
+lofar,16,2017,fundo de todos os anos,0.8728325132647012,102,24
+lofar,16,2017,SMALL só dos anos do fundo do piloto,0.8341050131140524,102,24
+lofar,16,2018,fundo do piloto,0.7595884005592278,109,134
+lofar,16,2018,fundo de todos os anos,0.866238485810412,109,134
+lofar,16,2018,SMALL só dos anos do fundo do piloto,0.8117166411385917,109,134
+lofar,16,2019,fundo do piloto,0.6827202111586951,39,72
+lofar,16,2019,fundo de todos os anos,0.9212393525132503,39,72
+lofar,16,2019,SMALL só dos anos do fundo do piloto,0.8227086219228031,39,72
+lofar,16,2021,fundo do piloto,0.7582198356302039,36,43
+lofar,16,2021,fundo de todos os anos,0.9451882357163364,36,43
+lofar,16,2021,SMALL só dos anos do fundo do piloto,0.8005262166236002,36,43
+lofar,16,2022,fundo do piloto,0.4962935086222755,65,73
+lofar,16,2022,fundo de todos os anos,0.7869564871962131,65,73
+lofar,16,2022,SMALL só dos anos do fundo do piloto,0.6373367119942459,65,73
+lofar,16,2023,fundo do piloto,0.3639571706496797,101,53
+lofar,16,2023,fundo de todos os anos,0.8073228026980594,101,53
+lofar,16,2023,SMALL só dos anos do fundo do piloto,0.40739084353179283,101,53
+lofar,17,2016,fundo do piloto,0.906374860021528,86,7
+lofar,17,2016,fundo de todos os anos,0.9065453565146993,86,7
+lofar,17,2016,SMALL só dos anos do fundo do piloto,0.8993496410191987,86,7
+lofar,17,2017,fundo do piloto,0.8772260624064265,104,24
+lofar,17,2017,fundo de todos os anos,0.8936196613104667,104,24
+lofar,17,2017,SMALL só dos anos do fundo do piloto,0.8627572911814884,104,24
+lofar,17,2018,fundo do piloto,0.699974732610305,110,134
+lofar,17,2018,fundo de todos os anos,0.8450146925247559,110,134
+lofar,17,2018,SMALL só dos anos do fundo do piloto,0.7825107190632126,110,134
+lofar,17,2019,fundo do piloto,0.7210025801034574,44,72
+lofar,17,2019,fundo de todos os anos,0.9215578732711407,44,72
+lofar,17,2019,SMALL só dos anos do fundo do piloto,0.8190955410938964,44,72
+lofar,17,2021,fundo do piloto,0.6706162235317504,34,43
+lofar,17,2021,fundo de todos os anos,0.9612384466308885,34,43
+lofar,17,2021,SMALL só dos anos do fundo do piloto,0.7392623455166204,34,43
+lofar,17,2022,fundo do piloto,0.557148293107197,75,73
+lofar,17,2022,fundo de todos os anos,0.816515395309916,75,73
+lofar,17,2022,SMALL só dos anos do fundo do piloto,0.6939343335507717,75,73
+lofar,17,2023,fundo do piloto,0.33091063493442313,112,53
+lofar,17,2023,fundo de todos os anos,0.807929298831515,112,53
+lofar,17,2023,SMALL só dos anos do fundo do piloto,0.31356508800592775,112,53
+lofar,18,2016,fundo do piloto,0.9231385468515877,81,7
+lofar,18,2016,fundo de todos os anos,0.9306629662714321,81,7
+lofar,18,2016,SMALL só dos anos do fundo do piloto,0.9223413866107613,81,7
+lofar,18,2017,fundo do piloto,0.9082629674959546,104,24
+lofar,18,2017,fundo de todos os anos,0.9132369478716492,104,24
+lofar,18,2017,SMALL só dos anos do fundo do piloto,0.8887666305432944,104,24
+lofar,18,2018,fundo do piloto,0.7346529628325125,116,134
+lofar,18,2018,fundo de todos os anos,0.8594289999540149,116,134
+lofar,18,2018,SMALL só dos anos do fundo do piloto,0.7789171422260823,116,134
+lofar,18,2019,fundo do piloto,0.7213070181284392,44,72
+lofar,18,2019,fundo de todos os anos,0.8932638155443926,44,72
+lofar,18,2019,SMALL só dos anos do fundo do piloto,0.8293970826843755,44,72
+lofar,18,2021,fundo do piloto,0.640275183567762,34,43
+lofar,18,2021,fundo de todos os anos,0.8962472011762368,34,43
+lofar,18,2021,SMALL só dos anos do fundo do piloto,0.7142623820547895,34,43
+lofar,18,2022,fundo do piloto,0.5709140130768309,67,73
+lofar,18,2022,fundo de todos os anos,0.836651065603742,67,73
+lofar,18,2022,SMALL só dos anos do fundo do piloto,0.6533472034604327,67,73
+lofar,18,2023,fundo do piloto,0.3729750931925926,112,53
+lofar,18,2023,fundo de todos os anos,0.7463249088810469,112,53
+lofar,18,2023,SMALL só dos anos do fundo do piloto,0.5113296880502706,112,53
+lofar,19,2016,fundo do piloto,0.9265466816920329,84,7
+lofar,19,2016,fundo de todos os anos,0.951420568880635,84,7
+lofar,19,2016,SMALL só dos anos do fundo do piloto,0.9285649788912431,84,7
+lofar,19,2017,fundo do piloto,0.9416047959566132,108,24
+lofar,19,2017,fundo de todos os anos,0.9014011546438244,108,24
+lofar,19,2017,SMALL só dos anos do fundo do piloto,0.9086280766956197,108,24
+lofar,19,2018,fundo do piloto,0.7603157843731523,116,134
+lofar,19,2018,fundo de todos os anos,0.8719435179343782,116,134
+lofar,19,2018,SMALL só dos anos do fundo do piloto,0.8099512333424669,116,134
+lofar,19,2019,fundo do piloto,0.7588751010634948,46,72
+lofar,19,2019,fundo de todos os anos,0.9050025438671987,46,72
+lofar,19,2019,SMALL só dos anos do fundo do piloto,0.9050246501148722,46,72
+lofar,19,2021,fundo do piloto,0.759384251849062,38,43
+lofar,19,2021,fundo de todos os anos,0.9383729430164559,38,43
+lofar,19,2021,SMALL só dos anos do fundo do piloto,0.8203761023757964,38,43
+lofar,19,2022,fundo do piloto,0.5999523875788662,66,73
+lofar,19,2022,fundo de todos os anos,0.8203284868641344,66,73
+lofar,19,2022,SMALL só dos anos do fundo do piloto,0.69471451724818,66,73
+lofar,19,2023,fundo do piloto,0.2996297929678885,121,53
+lofar,19,2023,fundo de todos os anos,0.7824220683099421,121,53
+lofar,19,2023,SMALL só dos anos do fundo do piloto,0.394753248265629,121,53
+mel,0,2016,fundo do piloto,0.9941664643490201,74,7
+mel,0,2016,fundo de todos os anos,0.9940585507269079,74,7
+mel,0,2016,SMALL só dos anos do fundo do piloto,0.995524798922365,74,7
+mel,0,2017,fundo do piloto,0.9413285763418826,97,24
+mel,0,2017,fundo de todos os anos,0.9683792203086568,97,24
+mel,0,2017,SMALL só dos anos do fundo do piloto,0.9406289864746155,97,24
+mel,0,2018,fundo do piloto,0.9132515363544902,107,134
+mel,0,2018,fundo de todos os anos,0.9506178964693323,107,134
+mel,0,2018,SMALL só dos anos do fundo do piloto,0.9458064906998391,107,134
+mel,0,2019,fundo do piloto,0.894451452800832,41,72
+mel,0,2019,fundo de todos os anos,0.9540735763764754,41,72
+mel,0,2019,SMALL só dos anos do fundo do piloto,0.928610636122938,41,72
+mel,0,2021,fundo do piloto,0.9484336639859895,37,43
+mel,0,2021,fundo de todos os anos,0.9836449821914939,37,43
+mel,0,2021,SMALL só dos anos do fundo do piloto,0.9572189586724472,37,43
+mel,0,2022,fundo do piloto,0.924800203507979,66,73
+mel,0,2022,fundo de todos os anos,0.9736825358264493,66,73
+mel,0,2022,SMALL só dos anos do fundo do piloto,0.9455605907485578,66,73
+mel,0,2023,fundo do piloto,0.7526036668513923,121,53
+mel,0,2023,fundo de todos os anos,0.9253978839420438,121,53
+mel,0,2023,SMALL só dos anos do fundo do piloto,0.7486662702805208,121,53
+mel,1,2016,fundo do piloto,0.9751508587931297,86,7
+mel,1,2016,fundo de todos os anos,0.9778456964181023,86,7
+mel,1,2016,SMALL só dos anos do fundo do piloto,0.9863946974138491,86,7
+mel,1,2017,fundo do piloto,0.9284622306439002,101,24
+mel,1,2017,fundo de todos os anos,0.9549196805064468,101,24
+mel,1,2017,SMALL só dos anos do fundo do piloto,0.9284571465479688,101,24
+mel,1,2018,fundo do piloto,0.9139847973661934,105,134
+mel,1,2018,fundo de todos os anos,0.9636854863169769,105,134
+mel,1,2018,SMALL só dos anos do fundo do piloto,0.9592101294029027,105,134
+mel,1,2019,fundo do piloto,0.8702227503340862,39,72
+mel,1,2019,fundo de todos os anos,0.9515552718178674,39,72
+mel,1,2019,SMALL só dos anos do fundo do piloto,0.9256161050477568,39,72
+mel,1,2021,fundo do piloto,0.9511639322685835,37,43
+mel,1,2021,fundo de todos os anos,0.9902626015998109,37,43
+mel,1,2021,SMALL só dos anos do fundo do piloto,0.9595292967385991,37,43
+mel,1,2022,fundo do piloto,0.934595119296277,63,73
+mel,1,2022,fundo de todos os anos,0.9831121531219378,63,73
+mel,1,2022,SMALL só dos anos do fundo do piloto,0.9486281357591695,63,73
+mel,1,2023,fundo do piloto,0.7532408839619603,112,53
+mel,1,2023,fundo de todos os anos,0.9194443102960506,112,53
+mel,1,2023,SMALL só dos anos do fundo do piloto,0.7328335925848468,112,53
+mel,2,2016,fundo do piloto,0.9869884370905637,82,7
+mel,2,2016,fundo de todos os anos,0.9828584110964265,82,7
+mel,2,2016,SMALL só dos anos do fundo do piloto,0.9912713431321506,82,7
+mel,2,2017,fundo do piloto,0.940816729784848,97,24
+mel,2,2017,fundo de todos os anos,0.9545064531737328,97,24
+mel,2,2017,SMALL só dos anos do fundo do piloto,0.9463121642144172,97,24
+mel,2,2018,fundo do piloto,0.9109596340758815,115,134
+mel,2,2018,fundo de todos os anos,0.9529710784901981,115,134
+mel,2,2018,SMALL só dos anos do fundo do piloto,0.9422033405868465,115,134
+mel,2,2019,fundo do piloto,0.8763578641370868,43,72
+mel,2,2019,fundo de todos os anos,0.9486338012073682,43,72
+mel,2,2019,SMALL só dos anos do fundo do piloto,0.918675052186884,43,72
+mel,2,2021,fundo do piloto,0.9278154608096469,36,43
+mel,2,2021,fundo de todos os anos,0.9955004665518231,36,43
+mel,2,2021,SMALL só dos anos do fundo do piloto,0.9188110106230261,36,43
+mel,2,2022,fundo do piloto,0.9047931037065902,63,73
+mel,2,2022,fundo de todos os anos,0.9646572149915268,63,73
+mel,2,2022,SMALL só dos anos do fundo do piloto,0.9182166567909392,63,73
+mel,2,2023,fundo do piloto,0.7577436401616446,114,53
+mel,2,2023,fundo de todos os anos,0.9084246701236501,114,53
+mel,2,2023,SMALL só dos anos do fundo do piloto,0.7433308109052503,114,53
+mel,3,2016,fundo do piloto,0.9792128723635573,73,7
+mel,3,2016,fundo de todos os anos,0.9880952380952381,73,7
+mel,3,2016,SMALL só dos anos do fundo do piloto,0.9840671885192434,73,7
+mel,3,2017,fundo do piloto,0.9152149189177957,102,24
+mel,3,2017,fundo de todos os anos,0.9606159945578421,102,24
+mel,3,2017,SMALL só dos anos do fundo do piloto,0.9317143303082261,102,24
+mel,3,2018,fundo do piloto,0.9064431541969258,111,134
+mel,3,2018,fundo de todos os anos,0.9625526863619,111,134
+mel,3,2018,SMALL só dos anos do fundo do piloto,0.9419290120315238,111,134
+mel,3,2019,fundo do piloto,0.8748709238292571,42,72
+mel,3,2019,fundo de todos os anos,0.9646562670868226,42,72
+mel,3,2019,SMALL só dos anos do fundo do piloto,0.9245788988348511,42,72
+mel,3,2021,fundo do piloto,0.8958200334397325,34,43
+mel,3,2021,fundo de todos os anos,0.9685932512539899,34,43
+mel,3,2021,SMALL só dos anos do fundo do piloto,0.9315549475604195,34,43
+mel,3,2022,fundo do piloto,0.9093883809284362,61,73
+mel,3,2022,fundo de todos os anos,0.969124015207414,61,73
+mel,3,2022,SMALL só dos anos do fundo do piloto,0.9298323987590474,61,73
+mel,3,2023,fundo do piloto,0.7895986075618896,108,53
+mel,3,2023,fundo de todos os anos,0.9187446618036691,108,53
+mel,3,2023,SMALL só dos anos do fundo do piloto,0.7782990906645295,108,53
+mel,4,2016,fundo do piloto,0.9816996495567923,77,7
+mel,4,2016,fundo de todos os anos,0.9832706374085686,77,7
+mel,4,2016,SMALL só dos anos do fundo do piloto,0.9910355490158448,77,7
+mel,4,2017,fundo do piloto,0.9409117663632198,103,24
+mel,4,2017,fundo de todos os anos,0.9750287719029539,103,24
+mel,4,2017,SMALL só dos anos do fundo do piloto,0.9523047833901007,103,24
+mel,4,2018,fundo do piloto,0.929090351578391,100,134
+mel,4,2018,fundo de todos os anos,0.9520962090847734,100,134
+mel,4,2018,SMALL só dos anos do fundo do piloto,0.9494411233014708,100,134
+mel,4,2019,fundo do piloto,0.842271685339424,36,72
+mel,4,2019,fundo de todos os anos,0.9376883914887996,36,72
+mel,4,2019,SMALL só dos anos do fundo do piloto,0.8933308602800257,36,72
+mel,4,2021,fundo do piloto,0.9736133386794973,29,43
+mel,4,2021,fundo de todos os anos,0.9928105230330571,29,43
+mel,4,2021,SMALL só dos anos do fundo do piloto,0.9657845495856723,29,43
+mel,4,2022,fundo do piloto,0.9025975651061267,65,73
+mel,4,2022,fundo de todos os anos,0.9788792505059629,65,73
+mel,4,2022,SMALL só dos anos do fundo do piloto,0.9283466828072992,65,73
+mel,4,2023,fundo do piloto,0.7447658881199091,119,53
+mel,4,2023,fundo de todos os anos,0.921255501279709,119,53
+mel,4,2023,SMALL só dos anos do fundo do piloto,0.7380682053733195,119,53
+mel,5,2016,fundo do piloto,0.982426909057634,76,7
+mel,5,2016,fundo de todos os anos,0.9949610906068417,76,7
+mel,5,2016,SMALL só dos anos do fundo do piloto,0.9828279624009314,76,7
+mel,5,2017,fundo do piloto,0.9425716349488331,103,24
+mel,5,2017,fundo de todos os anos,0.9591432904846819,103,24
+mel,5,2017,SMALL só dos anos do fundo do piloto,0.9494883927288519,103,24
+mel,5,2018,fundo do piloto,0.9139948657331075,108,134
+mel,5,2018,fundo de todos os anos,0.9441502117937648,108,134
+mel,5,2018,SMALL só dos anos do fundo do piloto,0.9388212567823772,108,134
+mel,5,2019,fundo do piloto,0.8061749895827275,35,72
+mel,5,2019,fundo de todos os anos,0.9118944294241912,35,72
+mel,5,2019,SMALL só dos anos do fundo do piloto,0.8663340104560342,35,72
+mel,5,2021,fundo do piloto,0.9618809328111654,37,43
+mel,5,2021,fundo de todos os anos,0.9847768161721651,37,43
+mel,5,2021,SMALL só dos anos do fundo do piloto,0.9608199433780829,37,43
+mel,5,2022,fundo do piloto,0.8921290170541025,64,73
+mel,5,2022,fundo de todos os anos,0.9746350896594368,64,73
+mel,5,2022,SMALL só dos anos do fundo do piloto,0.9089108950184355,64,73
+mel,5,2023,fundo do piloto,0.770739928044265,118,53
+mel,5,2023,fundo de todos os anos,0.9283633949084577,118,53
+mel,5,2023,SMALL só dos anos do fundo do piloto,0.7600723249584384,118,53
+mel,6,2016,fundo do piloto,0.9865674603174603,80,7
+mel,6,2016,fundo de todos os anos,0.988219246031746,80,7
+mel,6,2016,SMALL só dos anos do fundo do piloto,0.9890476190476191,80,7
+mel,6,2017,fundo do piloto,0.9570636994056876,98,24
+mel,6,2017,fundo de todos os anos,0.9721208687566569,98,24
+mel,6,2017,SMALL só dos anos do fundo do piloto,0.9553207957761007,98,24
+mel,6,2018,fundo do piloto,0.9082174602573849,109,134
+mel,6,2018,fundo de todos os anos,0.9573497160521545,109,134
+mel,6,2018,SMALL só dos anos do fundo do piloto,0.9460544178282474,109,134
+mel,6,2019,fundo do piloto,0.8706439314214202,43,72
+mel,6,2019,fundo de todos os anos,0.9713163515457222,43,72
+mel,6,2019,SMALL só dos anos do fundo do piloto,0.9321113655033483,43,72
+mel,6,2021,fundo do piloto,0.9590892370083262,36,43
+mel,6,2021,fundo de todos os anos,0.9850209948320412,36,43
+mel,6,2021,SMALL só dos anos do fundo do piloto,0.9667151162790698,36,43
+mel,6,2022,fundo do piloto,0.9100310340714168,72,73
+mel,6,2022,fundo de todos os anos,0.9587629727023992,72,73
+mel,6,2022,SMALL só dos anos do fundo do piloto,0.9267845038316985,72,73
+mel,6,2023,fundo do piloto,0.7421957654013734,118,53
+mel,6,2023,fundo de todos os anos,0.9171077662088403,118,53
+mel,6,2023,SMALL só dos anos do fundo do piloto,0.740169320653218,118,53
+mel,7,2016,fundo do piloto,0.9940784313725489,85,7
+mel,7,2016,fundo de todos os anos,0.9903501400560224,85,7
+mel,7,2016,SMALL só dos anos do fundo do piloto,0.9993109243697479,85,7
+mel,7,2017,fundo do piloto,0.9502028664058576,101,24
+mel,7,2017,fundo de todos os anos,0.966832692222483,101,24
+mel,7,2017,SMALL só dos anos do fundo do piloto,0.948137333684859,101,24
+mel,7,2018,fundo do piloto,0.9190079609080082,119,134
+mel,7,2018,fundo de todos os anos,0.9685374340849874,119,134
+mel,7,2018,SMALL só dos anos do fundo do piloto,0.956811644117264,119,134
+mel,7,2019,fundo do piloto,0.8648637249148942,39,72
+mel,7,2019,fundo de todos os anos,0.9403606329775919,39,72
+mel,7,2019,SMALL só dos anos do fundo do piloto,0.9130474245352787,39,72
+mel,7,2021,fundo do piloto,0.9725809800664452,28,43
+mel,7,2021,fundo de todos os anos,0.9749734680693983,28,43
+mel,7,2021,SMALL só dos anos do fundo do piloto,0.9578857511997046,28,43
+mel,7,2022,fundo do piloto,0.9183676532978822,67,73
+mel,7,2022,fundo de todos os anos,0.9778367251685591,67,73
+mel,7,2022,SMALL só dos anos do fundo do piloto,0.9266291786117743,67,73
+mel,7,2023,fundo do piloto,0.7914011605608424,107,53
+mel,7,2023,fundo de todos os anos,0.9254121484258581,107,53
+mel,7,2023,SMALL só dos anos do fundo do piloto,0.79007935927724,107,53
+mel,8,2016,fundo do piloto,0.9885508870214752,85,7
+mel,8,2016,fundo de todos os anos,0.9850830999066293,85,7
+mel,8,2016,SMALL só dos anos do fundo do piloto,0.9892128851540617,85,7
+mel,8,2017,fundo do piloto,0.9313966578572181,91,24
+mel,8,2017,fundo de todos os anos,0.9720359326838939,91,24
+mel,8,2017,SMALL só dos anos do fundo do piloto,0.9352941668937059,91,24
+mel,8,2018,fundo do piloto,0.8976738155092514,105,134
+mel,8,2018,fundo de todos os anos,0.9528289603569455,105,134
+mel,8,2018,SMALL só dos anos do fundo do piloto,0.934222187124343,105,134
+mel,8,2019,fundo do piloto,0.8835726723077478,36,72
+mel,8,2019,fundo de todos os anos,0.947798348702954,36,72
+mel,8,2019,SMALL só dos anos do fundo do piloto,0.9194272456029278,36,72
+mel,8,2021,fundo do piloto,0.9778022630657665,31,43
+mel,8,2021,fundo de todos os anos,0.9972545219638242,31,43
+mel,8,2021,SMALL só dos anos do fundo do piloto,0.9858105151287823,31,43
+mel,8,2022,fundo do piloto,0.886657264024,60,73
+mel,8,2022,fundo de todos os anos,0.9601845509893454,60,73
+mel,8,2022,SMALL só dos anos do fundo do piloto,0.9050254781285155,60,73
+mel,8,2023,fundo do piloto,0.7509257038458353,118,53
+mel,8,2023,fundo de todos os anos,0.9088851177574396,118,53
+mel,8,2023,SMALL só dos anos do fundo do piloto,0.747965640614346,118,53
+mel,9,2016,fundo do piloto,0.9762444403048575,70,7
+mel,9,2016,fundo de todos os anos,0.971165243108738,70,7
+mel,9,2016,SMALL só dos anos do fundo do piloto,0.9811073141900439,70,7
+mel,9,2017,fundo do piloto,0.9252074373145347,98,24
+mel,9,2017,fundo de todos os anos,0.9461783000694034,98,24
+mel,9,2017,SMALL só dos anos do fundo do piloto,0.9243991536484247,98,24
+mel,9,2018,fundo do piloto,0.945658850767852,102,134
+mel,9,2018,fundo de todos os anos,0.9621879259426597,102,134
+mel,9,2018,SMALL só dos anos do fundo do piloto,0.95960990610984,102,134
+mel,9,2019,fundo do piloto,0.8541377090491732,47,72
+mel,9,2019,fundo de todos os anos,0.9303721843726276,47,72
+mel,9,2019,SMALL só dos anos do fundo do piloto,0.9008616024095214,47,72
+mel,9,2021,fundo do piloto,0.9828331450271475,38,43
+mel,9,2021,fundo de todos os anos,0.9855687500653841,38,43
+mel,9,2021,SMALL só dos anos do fundo do piloto,0.9785184487754865,38,43
+mel,9,2022,fundo do piloto,0.9106214615988555,82,73
+mel,9,2022,fundo de todos os anos,0.9732957453273607,82,73
+mel,9,2022,SMALL só dos anos do fundo do piloto,0.9354470519674837,82,73
+mel,9,2023,fundo do piloto,0.7663005214851777,120,53
+mel,9,2023,fundo de todos os anos,0.8906568940134157,120,53
+mel,9,2023,SMALL só dos anos do fundo do piloto,0.7597883040017985,120,53
+mel,10,2016,fundo do piloto,0.9862171326210736,77,7
+mel,10,2016,fundo de todos os anos,0.9894154777898622,77,7
+mel,10,2016,SMALL só dos anos do fundo do piloto,0.9868659501418123,77,7
+mel,10,2017,fundo do piloto,0.9405237460419931,94,24
+mel,10,2017,fundo de todos os anos,0.9621275311526518,94,24
+mel,10,2017,SMALL só dos anos do fundo do piloto,0.9374465695679156,94,24
+mel,10,2018,fundo do piloto,0.9223334921721242,92,134
+mel,10,2018,fundo de todos os anos,0.964720056643069,92,134
+mel,10,2018,SMALL só dos anos do fundo do piloto,0.9483310186816263,92,134
+mel,10,2019,fundo do piloto,0.8581418426237503,40,72
+mel,10,2019,fundo de todos os anos,0.950375748662481,40,72
+mel,10,2019,SMALL só dos anos do fundo do piloto,0.9060879680849525,40,72
+mel,10,2021,fundo do piloto,0.9516331556847545,32,43
+mel,10,2021,fundo de todos os anos,0.9917484253875971,32,43
+mel,10,2021,SMALL só dos anos do fundo do piloto,0.945248909883721,32,43
+mel,10,2022,fundo do piloto,0.859154488253375,66,73
+mel,10,2022,fundo de todos os anos,0.9652996245890081,66,73
+mel,10,2022,SMALL só dos anos do fundo do piloto,0.8883797356721157,66,73
+mel,10,2023,fundo do piloto,0.7518574194667579,119,53
+mel,10,2023,fundo de todos os anos,0.9259176710535203,119,53
+mel,10,2023,SMALL só dos anos do fundo do piloto,0.743296557720593,119,53
+mel,11,2016,fundo do piloto,0.9842110858490167,78,7
+mel,11,2016,fundo de todos os anos,0.9890195273511704,78,7
+mel,11,2016,SMALL só dos anos do fundo do piloto,0.9924183192286641,78,7
+mel,11,2017,fundo do piloto,0.9312038647913261,95,24
+mel,11,2017,fundo de todos os anos,0.9690339636703248,95,24
+mel,11,2017,SMALL só dos anos do fundo do piloto,0.9409226799029431,95,24
+mel,11,2018,fundo do piloto,0.8827013054013488,93,134
+mel,11,2018,fundo de todos os anos,0.9536161476172345,93,134
+mel,11,2018,SMALL só dos anos do fundo do piloto,0.9344695584193129,93,134
+mel,11,2019,fundo do piloto,0.867544776919777,37,72
+mel,11,2019,fundo de todos os anos,0.9723920348920349,37,72
+mel,11,2019,SMALL só dos anos do fundo do piloto,0.9297145732041565,37,72
+mel,11,2021,fundo do piloto,0.9428105207174974,37,43
+mel,11,2021,fundo de todos os anos,0.9800104218708869,37,43
+mel,11,2021,SMALL só dos anos do fundo do piloto,0.9511204854228109,37,43
+mel,11,2022,fundo do piloto,0.8895210528841218,62,73
+mel,11,2022,fundo de todos os anos,0.9817404602811143,62,73
+mel,11,2022,SMALL só dos anos do fundo do piloto,0.9170845454657043,62,73
+mel,11,2023,fundo do piloto,0.7562491222604334,112,53
+mel,11,2023,fundo de todos os anos,0.9098664562795222,112,53
+mel,11,2023,SMALL só dos anos do fundo do piloto,0.7538676270946982,112,53
+mel,12,2016,fundo do piloto,0.9893424036281179,77,7
+mel,12,2016,fundo de todos os anos,0.9946537862794022,77,7
+mel,12,2016,SMALL só dos anos do fundo do piloto,0.9924375706395411,77,7
+mel,12,2017,fundo do piloto,0.9337011316845439,102,24
+mel,12,2017,fundo de todos os anos,0.9610921759680949,102,24
+mel,12,2017,SMALL só dos anos do fundo do piloto,0.9340836869542883,102,24
+mel,12,2018,fundo do piloto,0.8970379995687576,103,134
+mel,12,2018,fundo de todos os anos,0.9453784181231497,103,134
+mel,12,2018,SMALL só dos anos do fundo do piloto,0.9392302968850338,103,134
+mel,12,2019,fundo do piloto,0.8895415512472324,43,72
+mel,12,2019,fundo de todos os anos,0.9753439124002158,43,72
+mel,12,2019,SMALL só dos anos do fundo do piloto,0.9371554671113522,43,72
+mel,12,2021,fundo do piloto,0.9656182000543996,38,43
+mel,12,2021,fundo de todos os anos,0.9797234122127023,38,43
+mel,12,2021,SMALL só dos anos do fundo do piloto,0.9665599925200598,38,43
+mel,12,2022,fundo do piloto,0.917745886363055,68,73
+mel,12,2022,fundo de todos os anos,0.9801735736843513,68,73
+mel,12,2022,SMALL só dos anos do fundo do piloto,0.9408805531232111,68,73
+mel,12,2023,fundo do piloto,0.7487367930604265,120,53
+mel,12,2023,fundo de todos os anos,0.889294247953556,120,53
+mel,12,2023,SMALL só dos anos do fundo do piloto,0.7254899477730123,120,53
+mel,13,2016,fundo do piloto,0.9883094782628498,82,7
+mel,13,2016,fundo de todos os anos,0.9814913058719422,82,7
+mel,13,2016,SMALL só dos anos do fundo do piloto,0.9896506000774294,82,7
+mel,13,2017,fundo do piloto,0.9261575322931629,101,24
+mel,13,2017,fundo de todos os anos,0.9562757687006274,101,24
+mel,13,2017,SMALL só dos anos do fundo do piloto,0.9371773297775553,101,24
+mel,13,2018,fundo do piloto,0.9154184991780844,108,134
+mel,13,2018,fundo de todos os anos,0.9453911951969658,108,134
+mel,13,2018,SMALL só dos anos do fundo do piloto,0.9441655110078313,108,134
+mel,13,2019,fundo do piloto,0.8493022698751864,40,72
+mel,13,2019,fundo de todos os anos,0.9360504320139735,40,72
+mel,13,2019,SMALL só dos anos do fundo do piloto,0.9028263316544564,40,72
+mel,13,2021,fundo do piloto,0.9542523852116876,32,43
+mel,13,2021,fundo de todos os anos,0.9892348688133571,32,43
+mel,13,2021,SMALL só dos anos do fundo do piloto,0.9561840029318227,32,43
+mel,13,2022,fundo do piloto,0.9035303892869271,66,73
+mel,13,2022,fundo de todos os anos,0.967421873101661,66,73
+mel,13,2022,SMALL só dos anos do fundo do piloto,0.9264483130488328,66,73
+mel,13,2023,fundo do piloto,0.7755097505811124,118,53
+mel,13,2023,fundo de todos os anos,0.9164370493608938,118,53
+mel,13,2023,SMALL só dos anos do fundo do piloto,0.7544474619741797,118,53
+mel,14,2016,fundo do piloto,0.9779986117253918,76,7
+mel,14,2016,fundo de todos os anos,0.9857078357658853,76,7
+mel,14,2016,SMALL só dos anos do fundo do piloto,0.9824503046832768,76,7
+mel,14,2017,fundo do piloto,0.9437329550474536,108,24
+mel,14,2017,fundo de todos os anos,0.9680284674228143,108,24
+mel,14,2017,SMALL só dos anos do fundo do piloto,0.943955351505368,108,24
+mel,14,2018,fundo do piloto,0.925926616003733,107,134
+mel,14,2018,fundo de todos os anos,0.9562769392859969,107,134
+mel,14,2018,SMALL só dos anos do fundo do piloto,0.9546201547321419,107,134
+mel,14,2019,fundo do piloto,0.8177976568601567,37,72
+mel,14,2019,fundo de todos os anos,0.9178588902547234,37,72
+mel,14,2019,SMALL só dos anos do fundo do piloto,0.8798071537654871,37,72
+mel,14,2021,fundo do piloto,0.9201344312322424,34,43
+mel,14,2021,fundo de todos os anos,0.9766842634489693,34,43
+mel,14,2021,SMALL só dos anos do fundo do piloto,0.9502255135805068,34,43
+mel,14,2022,fundo do piloto,0.9341606019973602,72,73
+mel,14,2022,fundo de todos os anos,0.9796789222267248,72,73
+mel,14,2022,SMALL só dos anos do fundo do piloto,0.9567664166123072,72,73
+mel,14,2023,fundo do piloto,0.7541087545256973,109,53
+mel,14,2023,fundo de todos os anos,0.9001639946576804,109,53
+mel,14,2023,SMALL só dos anos do fundo do piloto,0.7627407472160761,109,53
+mel,15,2016,fundo do piloto,0.976956354274362,81,7
+mel,15,2016,fundo de todos os anos,0.9824693385229786,81,7
+mel,15,2016,SMALL só dos anos do fundo do piloto,0.9823284477690608,81,7
+mel,15,2017,fundo do piloto,0.928197401062707,106,24
+mel,15,2017,fundo de todos os anos,0.961905165062334,106,24
+mel,15,2017,SMALL só dos anos do fundo do piloto,0.9359105859347779,106,24
+mel,15,2018,fundo do piloto,0.9307705240747383,114,134
+mel,15,2018,fundo de todos os anos,0.9629673167123267,114,134
+mel,15,2018,SMALL só dos anos do fundo do piloto,0.9560010022590941,114,134
+mel,15,2019,fundo do piloto,0.8448605451754674,43,72
+mel,15,2019,fundo de todos os anos,0.9545212736588705,43,72
+mel,15,2019,SMALL só dos anos do fundo do piloto,0.9137561355705732,43,72
+mel,15,2021,fundo do piloto,0.9419250645994831,39,43
+mel,15,2021,fundo de todos os anos,0.9949976810441927,39,43
+mel,15,2021,SMALL só dos anos do fundo do piloto,0.9515305108328365,39,43
+mel,15,2022,fundo do piloto,0.9089817371995182,73,73
+mel,15,2022,fundo de todos os anos,0.9839256300506066,73,73
+mel,15,2022,SMALL só dos anos do fundo do piloto,0.937369841596841,73,73
+mel,15,2023,fundo do piloto,0.7714709117240056,117,53
+mel,15,2023,fundo de todos os anos,0.9123966181387965,117,53
+mel,15,2023,SMALL só dos anos do fundo do piloto,0.7510015878628404,117,53
+mel,16,2016,fundo do piloto,0.9938191828455519,85,7
+mel,16,2016,fundo de todos os anos,0.9879857287742685,85,7
+mel,16,2016,SMALL só dos anos do fundo do piloto,0.9974654689461995,85,7
+mel,16,2017,fundo do piloto,0.919111070105204,102,24
+mel,16,2017,fundo de todos os anos,0.9620654945770414,102,24
+mel,16,2017,SMALL só dos anos do fundo do piloto,0.9304846522911367,102,24
+mel,16,2018,fundo do piloto,0.9264555972807005,109,134
+mel,16,2018,fundo de todos os anos,0.9502770652959053,109,134
+mel,16,2018,SMALL só dos anos do fundo do piloto,0.9520750177997424,109,134
+mel,16,2019,fundo do piloto,0.8436931551978785,39,72
+mel,16,2019,fundo de todos os anos,0.9260136035720831,39,72
+mel,16,2019,SMALL só dos anos do fundo do piloto,0.8762697358809031,39,72
+mel,16,2021,fundo do piloto,0.9476017441860465,36,43
+mel,16,2021,fundo de todos os anos,0.9888969638242893,36,43
+mel,16,2021,SMALL só dos anos do fundo do piloto,0.9537391436979616,36,43
+mel,16,2022,fundo do piloto,0.9204135514409485,65,73
+mel,16,2022,fundo de todos os anos,0.9671365848763109,65,73
+mel,16,2022,SMALL só dos anos do fundo do piloto,0.9247603157877131,65,73
+mel,16,2023,fundo do piloto,0.7854027889311845,101,53
+mel,16,2023,fundo de todos os anos,0.9347365851814291,101,53
+mel,16,2023,SMALL só dos anos do fundo do piloto,0.781563286045586,101,53
+mel,17,2016,fundo do piloto,0.9870120296180489,86,7
+mel,17,2016,fundo de todos os anos,0.9877066136532132,86,7
+mel,17,2016,SMALL só dos anos do fundo do piloto,0.991608527131783,86,7
+mel,17,2017,fundo do piloto,0.9518468666970872,104,24
+mel,17,2017,fundo de todos os anos,0.9768748474752346,104,24
+mel,17,2017,SMALL só dos anos do fundo do piloto,0.9419018661014888,104,24
+mel,17,2018,fundo do piloto,0.9060265735937096,110,134
+mel,17,2018,fundo de todos os anos,0.9560722367810507,110,134
+mel,17,2018,SMALL só dos anos do fundo do piloto,0.9425273202014497,110,134
+mel,17,2019,fundo do piloto,0.855250315392859,44,72
+mel,17,2019,fundo de todos os anos,0.9556708941440298,44,72
+mel,17,2019,SMALL só dos anos do fundo do piloto,0.9182731660801834,44,72
+mel,17,2021,fundo do piloto,0.9689293658727652,34,43
+mel,17,2021,fundo de todos os anos,0.998038996457259,34,43
+mel,17,2021,SMALL só dos anos do fundo do piloto,0.9735723806517238,34,43
+mel,17,2022,fundo do piloto,0.914633490811573,75,73
+mel,17,2022,fundo de todos os anos,0.9746612834147079,75,73
+mel,17,2022,SMALL só dos anos do fundo do piloto,0.9314142995512856,75,73
+mel,17,2023,fundo do piloto,0.7318793118096031,112,53
+mel,17,2023,fundo de todos os anos,0.9110049071070945,112,53
+mel,17,2023,SMALL só dos anos do fundo do piloto,0.7229550978530208,112,53
+mel,18,2016,fundo do piloto,0.99302693917073,81,7
+mel,18,2016,fundo de todos os anos,0.9832585071065464,81,7
+mel,18,2016,SMALL só dos anos do fundo do piloto,0.9929830203686414,81,7
+mel,18,2017,fundo do piloto,0.9482954861914771,104,24
+mel,18,2017,fundo de todos os anos,0.9675501802916381,104,24
+mel,18,2017,SMALL só dos anos do fundo do piloto,0.950366132328701,104,24
+mel,18,2018,fundo do piloto,0.9401522050768011,116,134
+mel,18,2018,fundo de todos os anos,0.9667213308452158,116,134
+mel,18,2018,SMALL só dos anos do fundo do piloto,0.9683523639280953,116,134
+mel,18,2019,fundo do piloto,0.8583604832907065,44,72
+mel,18,2019,fundo de todos os anos,0.9386586474729417,44,72
+mel,18,2019,SMALL só dos anos do fundo do piloto,0.9121661427133915,44,72
+mel,18,2021,fundo do piloto,0.9172192699381482,34,43
+mel,18,2021,fundo de todos os anos,0.9861655529832685,34,43
+mel,18,2021,SMALL só dos anos do fundo do piloto,0.9464002961053235,34,43
+mel,18,2022,fundo do piloto,0.893952700342945,67,73
+mel,18,2022,fundo de todos os anos,0.9769219729644489,67,73
+mel,18,2022,SMALL só dos anos do fundo do piloto,0.9245034980467408,67,73
+mel,18,2023,fundo do piloto,0.7541752291055414,112,53
+mel,18,2023,fundo de todos os anos,0.9297314710831969,112,53
+mel,18,2023,SMALL só dos anos do fundo do piloto,0.7564674370790999,112,53
+mel,19,2016,fundo do piloto,0.9849867533220187,84,7
+mel,19,2016,fundo de todos os anos,0.9870796953839008,84,7
+mel,19,2016,SMALL só dos anos do fundo do piloto,0.9852462536738834,84,7
+mel,19,2017,fundo do piloto,0.9498819605447828,108,24
+mel,19,2017,fundo de todos os anos,0.9556256458501347,108,24
+mel,19,2017,SMALL só dos anos do fundo do piloto,0.9414169109504689,108,24
+mel,19,2018,fundo do piloto,0.9417296364819466,116,134
+mel,19,2018,fundo de todos os anos,0.9599553949274601,116,134
+mel,19,2018,SMALL só dos anos do fundo do piloto,0.9612047271167748,116,134
+mel,19,2019,fundo do piloto,0.8216656038857602,46,72
+mel,19,2019,fundo de todos os anos,0.9163293953482741,46,72
+mel,19,2019,SMALL só dos anos do fundo do piloto,0.8783839625551582,46,72
+mel,19,2021,fundo do piloto,0.9795731595685694,38,43
+mel,19,2021,fundo de todos os anos,0.9933442263231125,38,43
+mel,19,2021,SMALL só dos anos do fundo do piloto,0.981927575348628,38,43
+mel,19,2022,fundo do piloto,0.9269961510602077,66,73
+mel,19,2022,fundo de todos os anos,0.9710056921510066,66,73
+mel,19,2022,SMALL só dos anos do fundo do piloto,0.944885252670511,66,73
+mel,19,2023,fundo do piloto,0.7567432197595331,121,53
+mel,19,2023,fundo de todos os anos,0.9076992924442633,121,53
+mel,19,2023,SMALL só dos anos do fundo do piloto,0.7266936454581883,121,53
+mel6k,0,2016,fundo do piloto,0.9447610600012079,74,7
+mel6k,0,2016,fundo de todos os anos,0.9268466168344829,74,7
+mel6k,0,2016,SMALL só dos anos do fundo do piloto,0.9659532993584721,74,7
+mel6k,0,2017,fundo do piloto,0.8214294298984767,97,24
+mel6k,0,2017,fundo de todos os anos,0.8536627153443873,97,24
+mel6k,0,2017,SMALL só dos anos do fundo do piloto,0.8188295579378112,97,24
+mel6k,0,2018,fundo do piloto,0.7898416510334865,107,134
+mel6k,0,2018,fundo de todos os anos,0.8935831997879751,107,134
+mel6k,0,2018,SMALL só dos anos do fundo do piloto,0.8379754570007749,107,134
+mel6k,0,2019,fundo do piloto,0.7539698913722767,41,72
+mel6k,0,2019,fundo de todos os anos,0.9129264507580723,41,72
+mel6k,0,2019,SMALL só dos anos do fundo do piloto,0.8004715644177289,41,72
+mel6k,0,2021,fundo do piloto,0.872371465830768,37,43
+mel6k,0,2021,fundo de todos os anos,0.9348081757965477,37,43
+mel6k,0,2021,SMALL só dos anos do fundo do piloto,0.8533065265623404,37,43
+mel6k,0,2022,fundo do piloto,0.8047370282990611,66,73
+mel6k,0,2022,fundo de todos os anos,0.8869003316125436,66,73
+mel6k,0,2022,SMALL só dos anos do fundo do piloto,0.8149527332230864,66,73
+mel6k,0,2023,fundo do piloto,0.615847045862457,121,53
+mel6k,0,2023,fundo de todos os anos,0.823186471039003,121,53
+mel6k,0,2023,SMALL só dos anos do fundo do piloto,0.6045401071475057,121,53
+mel6k,1,2016,fundo do piloto,0.928060749082344,86,7
+mel6k,1,2016,fundo de todos os anos,0.9031480605514465,86,7
+mel6k,1,2016,SMALL só dos anos do fundo do piloto,0.9386296919519513,86,7
+mel6k,1,2017,fundo do piloto,0.8299854069772294,101,24
+mel6k,1,2017,fundo de todos os anos,0.8524534795739392,101,24
+mel6k,1,2017,SMALL só dos anos do fundo do piloto,0.8311758142514393,101,24
+mel6k,1,2018,fundo do piloto,0.7373016687396977,105,134
+mel6k,1,2018,fundo de todos os anos,0.850329203400888,105,134
+mel6k,1,2018,SMALL só dos anos do fundo do piloto,0.7818990499389153,105,134
+mel6k,1,2019,fundo do piloto,0.7179663279711072,39,72
+mel6k,1,2019,fundo de todos os anos,0.8817695541622242,39,72
+mel6k,1,2019,SMALL só dos anos do fundo do piloto,0.778141501207178,39,72
+mel6k,1,2021,fundo do piloto,0.931042804880014,37,43
+mel6k,1,2021,fundo de todos os anos,0.9568553347623114,37,43
+mel6k,1,2021,SMALL só dos anos do fundo do piloto,0.9201667230736996,37,43
+mel6k,1,2022,fundo do piloto,0.8199763209765089,63,73
+mel6k,1,2022,fundo de todos os anos,0.8766610814000311,63,73
+mel6k,1,2022,SMALL só dos anos do fundo do piloto,0.8360796423548131,63,73
+mel6k,1,2023,fundo do piloto,0.6309649830255551,112,53
+mel6k,1,2023,fundo de todos os anos,0.8330653952920948,112,53
+mel6k,1,2023,SMALL só dos anos do fundo do piloto,0.6062951145423937,112,53
+mel6k,2,2016,fundo do piloto,0.9573067040720684,82,7
+mel6k,2,2016,fundo de todos os anos,0.9319056280220376,82,7
+mel6k,2,2016,SMALL só dos anos do fundo do piloto,0.9640306304854096,82,7
+mel6k,2,2017,fundo do piloto,0.8266262733365364,97,24
+mel6k,2,2017,fundo de todos os anos,0.8308683107526972,97,24
+mel6k,2,2017,SMALL só dos anos do fundo do piloto,0.8331454750878999,97,24
+mel6k,2,2018,fundo do piloto,0.7532444536652179,115,134
+mel6k,2,2018,fundo de todos os anos,0.8701074337978931,115,134
+mel6k,2,2018,SMALL só dos anos do fundo do piloto,0.811421615505358,115,134
+mel6k,2,2019,fundo do piloto,0.7020712209302324,43,72
+mel6k,2,2019,fundo de todos os anos,0.8904043660507858,43,72
+mel6k,2,2019,SMALL só dos anos do fundo do piloto,0.7351065692466522,43,72
+mel6k,2,2021,fundo do piloto,0.8267800746482918,36,43
+mel6k,2,2021,fundo de todos os anos,0.9375551787252369,36,43
+mel6k,2,2021,SMALL só dos anos do fundo do piloto,0.7760214793281655,36,43
+mel6k,2,2022,fundo do piloto,0.7701898412494466,63,73
+mel6k,2,2022,fundo de todos os anos,0.8628122953669267,63,73
+mel6k,2,2022,SMALL só dos anos do fundo do piloto,0.7683205715638036,63,73
+mel6k,2,2023,fundo do piloto,0.6203711539915344,114,53
+mel6k,2,2023,fundo de todos os anos,0.8213200160457517,114,53
+mel6k,2,2023,SMALL só dos anos do fundo do piloto,0.622401514848451,114,53
+mel6k,3,2016,fundo do piloto,0.9146100601580054,73,7
+mel6k,3,2016,fundo de todos os anos,0.9065410829476389,73,7
+mel6k,3,2016,SMALL só dos anos do fundo do piloto,0.947392549104878,73,7
+mel6k,3,2017,fundo do piloto,0.8147995101789742,102,24
+mel6k,3,2017,fundo de todos os anos,0.804767190459884,102,24
+mel6k,3,2017,SMALL só dos anos do fundo do piloto,0.834178910757787,102,24
+mel6k,3,2018,fundo do piloto,0.7634040117020713,111,134
+mel6k,3,2018,fundo de todos os anos,0.8919881381177056,111,134
+mel6k,3,2018,SMALL só dos anos do fundo do piloto,0.8211786512911603,111,134
+mel6k,3,2019,fundo do piloto,0.7214534817585412,42,72
+mel6k,3,2019,fundo de todos os anos,0.8937261266254322,42,72
+mel6k,3,2019,SMALL só dos anos do fundo do piloto,0.779274284284205,42,72
+mel6k,3,2021,fundo do piloto,0.8612289101687187,34,43
+mel6k,3,2021,fundo de todos os anos,0.9121371029031767,34,43
+mel6k,3,2021,SMALL só dos anos do fundo do piloto,0.8646488828089376,34,43
+mel6k,3,2022,fundo do piloto,0.8151874733793433,61,73
+mel6k,3,2022,fundo de todos os anos,0.8669494647378543,61,73
+mel6k,3,2022,SMALL só dos anos do fundo do piloto,0.8270104534187767,61,73
+mel6k,3,2023,fundo do piloto,0.6156002083915267,108,53
+mel6k,3,2023,fundo de todos os anos,0.8514084787910935,108,53
+mel6k,3,2023,SMALL só dos anos do fundo do piloto,0.614855745849994,108,53
+mel6k,4,2016,fundo do piloto,0.9278620781048649,77,7
+mel6k,4,2016,fundo de todos os anos,0.9197826764681093,77,7
+mel6k,4,2016,SMALL só dos anos do fundo do piloto,0.9488706355806991,77,7
+mel6k,4,2017,fundo do piloto,0.840671457562847,103,24
+mel6k,4,2017,fundo de todos os anos,0.8823457063463922,103,24
+mel6k,4,2017,SMALL só dos anos do fundo do piloto,0.8545969704577542,103,24
+mel6k,4,2018,fundo do piloto,0.7718320171139451,100,134
+mel6k,4,2018,fundo de todos os anos,0.8768607788749804,100,134
+mel6k,4,2018,SMALL só dos anos do fundo do piloto,0.8203037764447352,100,134
+mel6k,4,2019,fundo do piloto,0.719865400625406,36,72
+mel6k,4,2019,fundo de todos os anos,0.8967426060167134,36,72
+mel6k,4,2019,SMALL só dos anos do fundo do piloto,0.757169167716804,36,72
+mel6k,4,2021,fundo do piloto,0.9523807137129109,29,43
+mel6k,4,2021,fundo de todos os anos,0.950971776708545,29,43
+mel6k,4,2021,SMALL só dos anos do fundo do piloto,0.9343034393655885,29,43
+mel6k,4,2022,fundo do piloto,0.7859155836553096,65,73
+mel6k,4,2022,fundo de todos os anos,0.8768070452188603,65,73
+mel6k,4,2022,SMALL só dos anos do fundo do piloto,0.815856054618897,65,73
+mel6k,4,2023,fundo do piloto,0.5866217875813029,119,53
+mel6k,4,2023,fundo de todos os anos,0.8211651184672754,119,53
+mel6k,4,2023,SMALL só dos anos do fundo do piloto,0.5783491630055397,119,53
+mel6k,5,2016,fundo do piloto,0.925514443779125,76,7
+mel6k,5,2016,fundo de todos os anos,0.922268430638035,76,7
+mel6k,5,2016,SMALL só dos anos do fundo do piloto,0.9486620817917814,76,7
+mel6k,5,2017,fundo do piloto,0.8117300190276562,103,24
+mel6k,5,2017,fundo de todos os anos,0.8094358283676335,103,24
+mel6k,5,2017,SMALL só dos anos do fundo do piloto,0.8121505085645265,103,24
+mel6k,5,2018,fundo do piloto,0.7387128818600512,108,134
+mel6k,5,2018,fundo de todos os anos,0.8690337530172212,108,134
+mel6k,5,2018,SMALL só dos anos do fundo do piloto,0.7857379072212602,108,134
+mel6k,5,2019,fundo do piloto,0.6525974893162392,35,72
+mel6k,5,2019,fundo de todos os anos,0.8412115287710522,35,72
+mel6k,5,2019,SMALL só dos anos do fundo do piloto,0.700999164801248,35,72
+mel6k,5,2021,fundo do piloto,0.8963209184139417,37,43
+mel6k,5,2021,fundo de todos os anos,0.9338945833131879,37,43
+mel6k,5,2021,SMALL só dos anos do fundo do piloto,0.8955102687660826,37,43
+mel6k,5,2022,fundo do piloto,0.8149946356949107,64,73
+mel6k,5,2022,fundo de todos os anos,0.8732922173736323,64,73
+mel6k,5,2022,SMALL só dos anos do fundo do piloto,0.8096345935672614,64,73
+mel6k,5,2023,fundo do piloto,0.6225841211380472,118,53
+mel6k,5,2023,fundo de todos os anos,0.8368361913088264,118,53
+mel6k,5,2023,SMALL só dos anos do fundo do piloto,0.6198925635974244,118,53
+mel6k,6,2016,fundo do piloto,0.9224168792517009,80,7
+mel6k,6,2016,fundo de todos os anos,0.9128497378117916,80,7
+mel6k,6,2016,SMALL só dos anos do fundo do piloto,0.9396644699546487,80,7
+mel6k,6,2017,fundo do piloto,0.848603252304981,98,24
+mel6k,6,2017,fundo de todos os anos,0.838170334677364,98,24
+mel6k,6,2017,SMALL só dos anos do fundo do piloto,0.8761611185462135,98,24
+mel6k,6,2018,fundo do piloto,0.7717598666293208,109,134
+mel6k,6,2018,fundo de todos os anos,0.8797441985225097,109,134
+mel6k,6,2018,SMALL só dos anos do fundo do piloto,0.8283407531144393,109,134
+mel6k,6,2019,fundo do piloto,0.7632336268052554,43,72
+mel6k,6,2019,fundo de todos os anos,0.9133583888524474,43,72
+mel6k,6,2019,SMALL só dos anos do fundo do piloto,0.8199628596042047,43,72
+mel6k,6,2021,fundo do piloto,0.8761376686764283,36,43
+mel6k,6,2021,fundo de todos os anos,0.9250785063163938,36,43
+mel6k,6,2021,SMALL só dos anos do fundo do piloto,0.8745029428653459,36,43
+mel6k,6,2022,fundo do piloto,0.803596163891502,72,73
+mel6k,6,2022,fundo de todos os anos,0.889999515941491,72,73
+mel6k,6,2022,SMALL só dos anos do fundo do piloto,0.8209957216892614,72,73
+mel6k,6,2023,fundo do piloto,0.5900216987448176,118,53
+mel6k,6,2023,fundo de todos os anos,0.830766343607518,118,53
+mel6k,6,2023,SMALL só dos anos do fundo do piloto,0.5569060889652516,118,53
+mel6k,7,2016,fundo do piloto,0.9539371324287292,85,7
+mel6k,7,2016,fundo de todos os anos,0.9517760164671929,85,7
+mel6k,7,2016,SMALL só dos anos do fundo do piloto,0.9567718481331929,85,7
+mel6k,7,2017,fundo do piloto,0.8718796341574384,101,24
+mel6k,7,2017,fundo de todos os anos,0.8751882885021045,101,24
+mel6k,7,2017,SMALL só dos anos do fundo do piloto,0.8667387570599416,101,24
+mel6k,7,2018,fundo do piloto,0.7599219424704784,119,134
+mel6k,7,2018,fundo de todos os anos,0.8730755261455241,119,134
+mel6k,7,2018,SMALL só dos anos do fundo do piloto,0.8020068251431601,119,134
+mel6k,7,2019,fundo do piloto,0.6745138493641359,39,72
+mel6k,7,2019,fundo de todos os anos,0.8591725630742443,39,72
+mel6k,7,2019,SMALL só dos anos do fundo do piloto,0.6952031163260355,39,72
+mel6k,7,2021,fundo do piloto,0.9132746170173496,28,43
+mel6k,7,2021,fundo de todos os anos,0.9332081718346255,28,43
+mel6k,7,2021,SMALL só dos anos do fundo do piloto,0.8917231912144704,28,43
+mel6k,7,2022,fundo do piloto,0.8200550799824338,67,73
+mel6k,7,2022,fundo de todos os anos,0.9059685934209931,67,73
+mel6k,7,2022,SMALL só dos anos do fundo do piloto,0.8256762557225141,67,73
+mel6k,7,2023,fundo do piloto,0.6124879518404758,107,53
+mel6k,7,2023,fundo de todos os anos,0.7998300049951017,107,53
+mel6k,7,2023,SMALL só dos anos do fundo do piloto,0.6053250133606475,107,53
+mel6k,8,2016,fundo do piloto,0.9351965008225515,85,7
+mel6k,8,2016,fundo de todos os anos,0.9184956871637544,85,7
+mel6k,8,2016,SMALL só dos anos do fundo do piloto,0.9420888799964432,85,7
+mel6k,8,2017,fundo do piloto,0.7786253997475264,91,24
+mel6k,8,2017,fundo de todos os anos,0.8430996763719033,91,24
+mel6k,8,2017,SMALL só dos anos do fundo do piloto,0.8072101112377079,91,24
+mel6k,8,2018,fundo do piloto,0.7491519492171294,105,134
+mel6k,8,2018,fundo de todos os anos,0.8779379477329903,105,134
+mel6k,8,2018,SMALL só dos anos do fundo do piloto,0.8031813233216635,105,134
+mel6k,8,2019,fundo do piloto,0.7152003960072307,36,72
+mel6k,8,2019,fundo de todos os anos,0.8803452211864736,36,72
+mel6k,8,2019,SMALL só dos anos do fundo do piloto,0.7700127871911497,36,72
+mel6k,8,2021,fundo do piloto,0.920997957822789,31,43
+mel6k,8,2021,fundo de todos os anos,0.9315110027506875,31,43
+mel6k,8,2021,SMALL só dos anos do fundo do piloto,0.9109053304992915,31,43
+mel6k,8,2022,fundo do piloto,0.7921544597754395,60,73
+mel6k,8,2022,fundo de todos os anos,0.8841177232920832,60,73
+mel6k,8,2022,SMALL só dos anos do fundo do piloto,0.8127634394370548,60,73
+mel6k,8,2023,fundo do piloto,0.6252711545034467,118,53
+mel6k,8,2023,fundo de todos os anos,0.835915601316745,118,53
+mel6k,8,2023,SMALL só dos anos do fundo do piloto,0.6312278131413896,118,53
+mel6k,9,2016,fundo do piloto,0.9467928914412957,70,7
+mel6k,9,2016,fundo de todos os anos,0.9300770910792543,70,7
+mel6k,9,2016,SMALL só dos anos do fundo do piloto,0.9602828920641256,70,7
+mel6k,9,2017,fundo do piloto,0.8136636913901513,98,24
+mel6k,9,2017,fundo de todos os anos,0.8055768284629358,98,24
+mel6k,9,2017,SMALL só dos anos do fundo do piloto,0.8182957524711503,98,24
+mel6k,9,2018,fundo do piloto,0.7979169787052951,102,134
+mel6k,9,2018,fundo de todos os anos,0.8859260156833276,102,134
+mel6k,9,2018,SMALL só dos anos do fundo do piloto,0.8373826211770612,102,134
+mel6k,9,2019,fundo do piloto,0.7136924834666528,47,72
+mel6k,9,2019,fundo de todos os anos,0.8579389499721829,47,72
+mel6k,9,2019,SMALL só dos anos do fundo do piloto,0.7657256035615495,47,72
+mel6k,9,2021,fundo do piloto,0.8464740974379897,38,43
+mel6k,9,2021,fundo de todos os anos,0.9131497544173491,38,43
+mel6k,9,2021,SMALL só dos anos do fundo do piloto,0.8248027035014489,38,43
+mel6k,9,2022,fundo do piloto,0.8030502333164842,82,73
+mel6k,9,2022,fundo de todos os anos,0.8695470828586233,82,73
+mel6k,9,2022,SMALL só dos anos do fundo do piloto,0.8108335369199715,82,73
+mel6k,9,2023,fundo do piloto,0.618370510026277,120,53
+mel6k,9,2023,fundo de todos os anos,0.7805660682369638,120,53
+mel6k,9,2023,SMALL só dos anos do fundo do piloto,0.6142033439161435,120,53
+mel6k,10,2016,fundo do piloto,0.9566370729512886,77,7
+mel6k,10,2016,fundo de todos os anos,0.9320471567489516,77,7
+mel6k,10,2016,SMALL só dos anos do fundo do piloto,0.9610200705151446,77,7
+mel6k,10,2017,fundo do piloto,0.8266350530240246,94,24
+mel6k,10,2017,fundo de todos os anos,0.8512837438638107,94,24
+mel6k,10,2017,SMALL só dos anos do fundo do piloto,0.8238647474578413,94,24
+mel6k,10,2018,fundo do piloto,0.7579861374865803,92,134
+mel6k,10,2018,fundo de todos os anos,0.8702784295572962,92,134
+mel6k,10,2018,SMALL só dos anos do fundo do piloto,0.7989350430267147,92,134
+mel6k,10,2019,fundo do piloto,0.7305521781357851,40,72
+mel6k,10,2019,fundo de todos os anos,0.8979027453013197,40,72
+mel6k,10,2019,SMALL só dos anos do fundo do piloto,0.7456380358696694,40,72
+mel6k,10,2021,fundo do piloto,0.9114891190245479,32,43
+mel6k,10,2021,fundo de todos os anos,0.9459574854651164,32,43
+mel6k,10,2021,SMALL só dos anos do fundo do piloto,0.8814261345284238,32,43
+mel6k,10,2022,fundo do piloto,0.7549677095481889,66,73
+mel6k,10,2022,fundo de todos os anos,0.851121512540605,66,73
+mel6k,10,2022,SMALL só dos anos do fundo do piloto,0.7553448656081361,66,73
+mel6k,10,2023,fundo do piloto,0.6224913978433689,119,53
+mel6k,10,2023,fundo de todos os anos,0.867325314387898,119,53
+mel6k,10,2023,SMALL só dos anos do fundo do piloto,0.5955209078705521,119,53
+mel6k,11,2016,fundo do piloto,0.9517809325321642,78,7
+mel6k,11,2016,fundo de todos os anos,0.9140506092652212,78,7
+mel6k,11,2016,SMALL só dos anos do fundo do piloto,0.9690192016977733,78,7
+mel6k,11,2017,fundo do piloto,0.8343508050516382,95,24
+mel6k,11,2017,fundo de todos os anos,0.880803538367255,95,24
+mel6k,11,2017,SMALL só dos anos do fundo do piloto,0.8449111260444282,95,24
+mel6k,11,2018,fundo do piloto,0.7519822274654259,93,134
+mel6k,11,2018,fundo de todos os anos,0.8732655423748701,93,134
+mel6k,11,2018,SMALL só dos anos do fundo do piloto,0.8206497278024604,93,134
+mel6k,11,2019,fundo do piloto,0.7400049230778397,37,72
+mel6k,11,2019,fundo de todos os anos,0.8962192475213309,37,72
+mel6k,11,2019,SMALL só dos anos do fundo do piloto,0.7885524289170124,37,72
+mel6k,11,2021,fundo do piloto,0.9253497236055374,37,43
+mel6k,11,2021,fundo de todos os anos,0.9490069676116188,37,43
+mel6k,11,2021,SMALL só dos anos do fundo do piloto,0.9045591656056771,37,43
+mel6k,11,2022,fundo do piloto,0.8195100028120355,62,73
+mel6k,11,2022,fundo de todos os anos,0.8975839161053754,62,73
+mel6k,11,2022,SMALL só dos anos do fundo do piloto,0.8429338680664354,62,73
+mel6k,11,2023,fundo do piloto,0.6227698189543966,112,53
+mel6k,11,2023,fundo de todos os anos,0.8282190938988627,112,53
+mel6k,11,2023,SMALL só dos anos do fundo do piloto,0.6124230751206415,112,53
+mel6k,12,2016,fundo do piloto,0.9306400406697893,77,7
+mel6k,12,2016,fundo de todos os anos,0.9464834725591397,77,7
+mel6k,12,2016,SMALL só dos anos do fundo do piloto,0.9543133216546626,77,7
+mel6k,12,2017,fundo do piloto,0.8145624934217299,102,24
+mel6k,12,2017,fundo de todos os anos,0.8452021974857672,102,24
+mel6k,12,2017,SMALL só dos anos do fundo do piloto,0.8184069862337471,102,24
+mel6k,12,2018,fundo do piloto,0.7303620145234965,103,134
+mel6k,12,2018,fundo de todos os anos,0.8491573095129457,103,134
+mel6k,12,2018,SMALL só dos anos do fundo do piloto,0.7804120182277694,103,134
+mel6k,12,2019,fundo do piloto,0.7885152239197779,43,72
+mel6k,12,2019,fundo de todos os anos,0.9181059628931669,43,72
+mel6k,12,2019,SMALL só dos anos do fundo do piloto,0.8101917330057626,43,72
+mel6k,12,2021,fundo do piloto,0.88562449000408,38,43
+mel6k,12,2021,fundo de todos os anos,0.9085194818441453,38,43
+mel6k,12,2021,SMALL só dos anos do fundo do piloto,0.8606652896776825,38,43
+mel6k,12,2022,fundo do piloto,0.8019395942744596,68,73
+mel6k,12,2022,fundo de todos os anos,0.8687121831147814,68,73
+mel6k,12,2022,SMALL só dos anos do fundo do piloto,0.8025468862667342,68,73
+mel6k,12,2023,fundo do piloto,0.5858707075018896,120,53
+mel6k,12,2023,fundo de todos os anos,0.8435734968485015,120,53
+mel6k,12,2023,SMALL só dos anos do fundo do piloto,0.579679450990713,120,53
+mel6k,13,2016,fundo do piloto,0.9272731734970412,82,7
+mel6k,13,2016,fundo de todos os anos,0.9094059791938458,82,7
+mel6k,13,2016,SMALL só dos anos do fundo do piloto,0.9488906633113953,82,7
+mel6k,13,2017,fundo do piloto,0.8300480394307748,101,24
+mel6k,13,2017,fundo de todos os anos,0.8450294772739961,101,24
+mel6k,13,2017,SMALL só dos anos do fundo do piloto,0.8526928220196432,101,24
+mel6k,13,2018,fundo do piloto,0.7675874305447059,108,134
+mel6k,13,2018,fundo de todos os anos,0.8628741726810879,108,134
+mel6k,13,2018,SMALL só dos anos do fundo do piloto,0.8036018868136593,108,134
+mel6k,13,2019,fundo do piloto,0.6690455098528013,40,72
+mel6k,13,2019,fundo de todos os anos,0.8731516882037714,40,72
+mel6k,13,2019,SMALL só dos anos do fundo do piloto,0.7432387481345812,40,72
+mel6k,13,2021,fundo do piloto,0.886554921983701,32,43
+mel6k,13,2021,fundo de todos os anos,0.9391969787318624,32,43
+mel6k,13,2021,SMALL só dos anos do fundo do piloto,0.8731523926654741,32,43
+mel6k,13,2022,fundo do piloto,0.7789100595576988,66,73
+mel6k,13,2022,fundo de todos os anos,0.8659315919860618,66,73
+mel6k,13,2022,SMALL só dos anos do fundo do piloto,0.7923863296819331,66,73
+mel6k,13,2023,fundo do piloto,0.6442510183720566,118,53
+mel6k,13,2023,fundo de todos os anos,0.8534273948490977,118,53
+mel6k,13,2023,SMALL só dos anos do fundo do piloto,0.6370013271890153,118,53
+mel6k,14,2016,fundo do piloto,0.9341234127888263,76,7
+mel6k,14,2016,fundo de todos os anos,0.8970177937602475,76,7
+mel6k,14,2016,SMALL só dos anos do fundo do piloto,0.9382440928258599,76,7
+mel6k,14,2017,fundo do piloto,0.8454604149514737,108,24
+mel6k,14,2017,fundo de todos os anos,0.8440639233592381,108,24
+mel6k,14,2017,SMALL só dos anos do fundo do piloto,0.845682085179241,108,24
+mel6k,14,2018,fundo do piloto,0.7632792834203107,107,134
+mel6k,14,2018,fundo de todos os anos,0.8909352788351473,107,134
+mel6k,14,2018,SMALL só dos anos do fundo do piloto,0.8285307050860923,107,134
+mel6k,14,2019,fundo do piloto,0.7521671625838291,37,72
+mel6k,14,2019,fundo de todos os anos,0.8920762480658314,37,72
+mel6k,14,2019,SMALL só dos anos do fundo do piloto,0.8176351603434935,37,72
+mel6k,14,2021,fundo do piloto,0.9250454534825256,34,43
+mel6k,14,2021,fundo de todos os anos,0.9218973248214014,34,43
+mel6k,14,2021,SMALL só dos anos do fundo do piloto,0.9078114221240074,34,43
+mel6k,14,2022,fundo do piloto,0.8545852879200173,72,73
+mel6k,14,2022,fundo de todos os anos,0.8993013497407545,72,73
+mel6k,14,2022,SMALL só dos anos do fundo do piloto,0.8742753226293777,72,73
+mel6k,14,2023,fundo do piloto,0.5918183244442927,109,53
+mel6k,14,2023,fundo de todos os anos,0.7917108434298069,109,53
+mel6k,14,2023,SMALL só dos anos do fundo do piloto,0.5950405266512022,109,53
+mel6k,15,2016,fundo do piloto,0.940723996553225,81,7
+mel6k,15,2016,fundo de todos os anos,0.9333198824765148,81,7
+mel6k,15,2016,SMALL só dos anos do fundo do piloto,0.955522771656233,81,7
+mel6k,15,2017,fundo do piloto,0.8252349841190489,106,24
+mel6k,15,2017,fundo de todos os anos,0.8396730018970066,106,24
+mel6k,15,2017,SMALL só dos anos do fundo do piloto,0.8304370014593153,106,24
+mel6k,15,2018,fundo do piloto,0.796050128698266,114,134
+mel6k,15,2018,fundo de todos os anos,0.8955494314805508,114,134
+mel6k,15,2018,SMALL só dos anos do fundo do piloto,0.8374598474013558,114,134
+mel6k,15,2019,fundo do piloto,0.6913319709467963,43,72
+mel6k,15,2019,fundo de todos os anos,0.8913095060624128,43,72
+mel6k,15,2019,SMALL só dos anos do fundo do piloto,0.7350164569944122,43,72
+mel6k,15,2021,fundo do piloto,0.8604833366461272,39,43
+mel6k,15,2021,fundo de todos os anos,0.943571523222686,39,43
+mel6k,15,2021,SMALL só dos anos do fundo do piloto,0.8238388656993307,39,43
+mel6k,15,2022,fundo do piloto,0.8258055555231794,73,73
+mel6k,15,2022,fundo de todos os anos,0.914005560985045,73,73
+mel6k,15,2022,SMALL só dos anos do fundo do piloto,0.8280968444405076,73,73
+mel6k,15,2023,fundo do piloto,0.6132234750358666,117,53
+mel6k,15,2023,fundo de todos os anos,0.8285713721498608,117,53
+mel6k,15,2023,SMALL só dos anos do fundo do piloto,0.5956485929613181,117,53
+mel6k,16,2016,fundo do piloto,0.9438583897508849,85,7
+mel6k,16,2016,fundo de todos os anos,0.9202351354334841,85,7
+mel6k,16,2016,SMALL só dos anos do fundo do piloto,0.9542468042598441,85,7
+mel6k,16,2017,fundo do piloto,0.8032271620718318,102,24
+mel6k,16,2017,fundo de todos os anos,0.8299364223703979,102,24
+mel6k,16,2017,SMALL só dos anos do fundo do piloto,0.8150955881119974,102,24
+mel6k,16,2018,fundo do piloto,0.7781054269894501,109,134
+mel6k,16,2018,fundo de todos os anos,0.880432541591185,109,134
+mel6k,16,2018,SMALL só dos anos do fundo do piloto,0.8345158615925328,109,134
+mel6k,16,2019,fundo do piloto,0.7233713704438793,39,72
+mel6k,16,2019,fundo de todos os anos,0.8650626773532192,39,72
+mel6k,16,2019,SMALL só dos anos do fundo do piloto,0.760144502022735,39,72
+mel6k,16,2021,fundo do piloto,0.8694386125466551,36,43
+mel6k,16,2021,fundo de todos os anos,0.9183570198105083,36,43
+mel6k,16,2021,SMALL só dos anos do fundo do piloto,0.8360133146712604,36,43
+mel6k,16,2022,fundo do piloto,0.7818437954739323,65,73
+mel6k,16,2022,fundo de todos os anos,0.88112047769582,65,73
+mel6k,16,2022,SMALL só dos anos do fundo do piloto,0.7859335223376318,65,73
+mel6k,16,2023,fundo do piloto,0.6219510512371997,101,53
+mel6k,16,2023,fundo de todos os anos,0.8394161821842566,101,53
+mel6k,16,2023,SMALL só dos anos do fundo do piloto,0.6226132577880434,101,53
+mel6k,17,2016,fundo do piloto,0.913378286715203,86,7
+mel6k,17,2016,fundo de todos os anos,0.9126225108906613,86,7
+mel6k,17,2016,SMALL só dos anos do fundo do piloto,0.9311202956634852,86,7
+mel6k,17,2017,fundo do piloto,0.8441130330571611,104,24
+mel6k,17,2017,fundo de todos os anos,0.8590225246525117,104,24
+mel6k,17,2017,SMALL só dos anos do fundo do piloto,0.8458667012373744,104,24
+mel6k,17,2018,fundo do piloto,0.7512988755919278,110,134
+mel6k,17,2018,fundo de todos os anos,0.8699720251857296,110,134
+mel6k,17,2018,SMALL só dos anos do fundo do piloto,0.8038570471095067,110,134
+mel6k,17,2019,fundo do piloto,0.7021746845280288,44,72
+mel6k,17,2019,fundo de todos os anos,0.8926749942512002,44,72
+mel6k,17,2019,SMALL só dos anos do fundo do piloto,0.7612320237937015,44,72
+mel6k,17,2021,fundo do piloto,0.8997179618716897,34,43
+mel6k,17,2021,fundo de todos os anos,0.950460673237691,34,43
+mel6k,17,2021,SMALL só dos anos do fundo do piloto,0.870267759011774,34,43
+mel6k,17,2022,fundo do piloto,0.8285477541230964,75,73
+mel6k,17,2022,fundo de todos os anos,0.8783827577800181,75,73
+mel6k,17,2022,SMALL só dos anos do fundo do piloto,0.8378724755711056,75,73
+mel6k,17,2023,fundo do piloto,0.6003162968986642,112,53
+mel6k,17,2023,fundo de todos os anos,0.8336905222196169,112,53
+mel6k,17,2023,SMALL só dos anos do fundo do piloto,0.5775541505358048,112,53
+mel6k,18,2016,fundo do piloto,0.9498470342121137,81,7
+mel6k,18,2016,fundo de todos os anos,0.9467274924061159,81,7
+mel6k,18,2016,SMALL só dos anos do fundo do piloto,0.9693229006280155,81,7
+mel6k,18,2017,fundo do piloto,0.8439427288888213,104,24
+mel6k,18,2017,fundo de todos os anos,0.8669289322035502,104,24
+mel6k,18,2017,SMALL só dos anos do fundo do piloto,0.8546326028601241,104,24
+mel6k,18,2018,fundo do piloto,0.7775174305486647,116,134
+mel6k,18,2018,fundo de todos os anos,0.8795919557376285,116,134
+mel6k,18,2018,SMALL só dos anos do fundo do piloto,0.8220733405482616,116,134
+mel6k,18,2019,fundo do piloto,0.7332192467278938,44,72
+mel6k,18,2019,fundo de todos os anos,0.8653525904893401,44,72
+mel6k,18,2019,SMALL só dos anos do fundo do piloto,0.775329796069678,44,72
+mel6k,18,2021,fundo do piloto,0.868044813333801,34,43
+mel6k,18,2021,fundo de todos os anos,0.9431747065254246,34,43
+mel6k,18,2021,SMALL só dos anos do fundo do piloto,0.8729313915488677,34,43
+mel6k,18,2022,fundo do piloto,0.8008295500732389,67,73
+mel6k,18,2022,fundo de todos os anos,0.8841736888528411,67,73
+mel6k,18,2022,SMALL só dos anos do fundo do piloto,0.8047607520126085,67,73
+mel6k,18,2023,fundo do piloto,0.6035125665499133,112,53
+mel6k,18,2023,fundo de todos os anos,0.8174531011570505,112,53
+mel6k,18,2023,SMALL só dos anos do fundo do piloto,0.5598660921885963,112,53
+mel6k,19,2016,fundo do piloto,0.9454121067245629,84,7
+mel6k,19,2016,fundo de todos os anos,0.9464130952487977,84,7
+mel6k,19,2016,SMALL só dos anos do fundo do piloto,0.969543054197347,84,7
+mel6k,19,2017,fundo do piloto,0.8337845055111611,108,24
+mel6k,19,2017,fundo de todos os anos,0.8580698937734321,108,24
+mel6k,19,2017,SMALL só dos anos do fundo do piloto,0.8422070823521718,108,24
+mel6k,19,2018,fundo do piloto,0.7695904635910276,116,134
+mel6k,19,2018,fundo de todos os anos,0.8732148823641335,116,134
+mel6k,19,2018,SMALL só dos anos do fundo do piloto,0.8213959701065012,116,134
+mel6k,19,2019,fundo do piloto,0.7086315513538886,46,72
+mel6k,19,2019,fundo de todos os anos,0.8628437324229538,46,72
+mel6k,19,2019,SMALL só dos anos do fundo do piloto,0.763877667321484,46,72
+mel6k,19,2021,fundo do piloto,0.9121158684576677,38,43
+mel6k,19,2021,fundo de todos os anos,0.9406081309041835,38,43
+mel6k,19,2021,SMALL só dos anos do fundo do piloto,0.8927050641287178,38,43
+mel6k,19,2022,fundo do piloto,0.8620153923897695,66,73
+mel6k,19,2022,fundo de todos os anos,0.896379737600161,66,73
+mel6k,19,2022,SMALL só dos anos do fundo do piloto,0.8776499039234482,66,73
+mel6k,19,2023,fundo do piloto,0.5842821972049874,121,53
+mel6k,19,2023,fundo de todos os anos,0.8175339503151716,121,53
+mel6k,19,2023,SMALL só dos anos do fundo do piloto,0.5525695742341756,121,53

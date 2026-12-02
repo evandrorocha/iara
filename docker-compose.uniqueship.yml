@@ -1,7 +1,12 @@
-# Monta os áudios da UniqueShip (fora do repositório, por serem grandes) em /workspace/uniqueship.
-# Uso:  docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.uniqueship.yml up -d
-# Pasta no host: variável UNIQUESHIP_DIR (padrão N:/uniqueship_piloto, onde scratch/uniqueship/baixar_piloto.py baixa).
+# OPCIONAL: monta os áudios da UniqueShip (fora do repositório, por serem grandes) em /workspace/uniqueship.
+# Sem este arquivo, o container sobe normalmente:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+# Com a UniqueShip:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.uniqueship.yml up -d
+# Pasta no host: variável UNIQUESHIP_DIR, definida no .env local (ignorado pelo git), por exemplo
+#   UNIQUESHIP_DIR=N:/uniqueship_piloto
+# Sem a variável, usa ./data/uniqueship_audio dentro do repositório (data/ é ignorado pelo git).
 services:
   iara:
     volumes:
-      - ${UNIQUESHIP_DIR:-N:/uniqueship_piloto}:/workspace/uniqueship
+      - ${UNIQUESHIP_DIR:-./data/uniqueship_audio}:/workspace/uniqueship
